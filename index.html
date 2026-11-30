@@ -201,6 +201,18 @@
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scroll::-webkit-scrollbar-track { background: transparent; }
     .custom-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Mobile Planet Scale & Safe Touch Spacing */
+    :root { --planet-scale: 0.72; }
+    @media (min-width: 640px) {
+      :root { --planet-scale: 1; }
+    }
+    .planet-sphere-wrap {
+      transform: scale(var(--planet-scale));
+      transform-origin: center;
+    }
 
     /* Surface Helpers */
     .surface-card {
@@ -405,6 +417,37 @@
     .modal-closed .modal-panel { transform: scale(0.94) translateY(10px); opacity: 0; }
     .modal-open { opacity: 1; pointer-events: auto; }
     .modal-open .modal-panel { transform: scale(1) translateY(0); opacity: 1; }
+
+    /* =====================================================================
+     * PRINTABLE ATS-FRIENDLY EXECUTIVE PDF CV
+     * ===================================================================== */
+    #print-cv { display: none; }
+    @media print {
+      @page { margin: 14mm 15mm; size: A4; }
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      #top-nav, .app-view, #planet-modal, #toast {
+        display: none !important;
+      }
+      #print-cv {
+        display: block !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        font-size: 10pt;
+        line-height: 1.42;
+      }
+      #print-cv * {
+        color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-section { page-break-inside: avoid; break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
@@ -418,9 +461,9 @@
   <!-- ===================================================================== -->
   <!-- FIXED 56PX TOP NAVIGATION BAR                                         -->
   <!-- ===================================================================== -->
-  <header id="top-nav" class="px-2.5 sm:px-5 flex items-center justify-between gap-2">
+  <header id="top-nav" class="px-2 sm:px-5 flex items-center justify-between gap-1.5 sm:gap-2">
     <!-- Left: Brand / Home Button -->
-    <button id="btn-nav-home" type="button" class="flex items-center gap-2 group focus:outline-none rounded-xl px-1.5 py-1 hover:bg-slate-500/10 transition-colors shrink-0">
+    <button id="btn-nav-home" type="button" class="flex items-center gap-2 group focus:outline-none rounded-xl px-1 sm:px-1.5 py-1 hover:bg-slate-500/10 transition-colors shrink-0">
       <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-mono text-[10px] sm:text-[11px] font-extrabold border" style="background: var(--emblem-core-bg); border-color: var(--emblem-ring-1); color: var(--text-primary);">
         Ali
       </div>
@@ -431,130 +474,38 @@
     </button>
 
     <!-- Center: 4-Mode View Switcher Pills -->
-    <nav id="nav-mode-switcher" class="flex items-center p-0.5 rounded-xl border border-theme overflow-x-auto max-w-[52vw] sm:max-w-none" style="background: var(--bg-chip);" aria-label="View Modes">
-      <button data-view-btn="dev" type="button" class="mode-btn font-mono text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg transition-all whitespace-nowrap">&gt;_ Dev</button>
-      <button data-view-btn="solar" type="button" class="mode-btn text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg transition-all whitespace-nowrap">&#9737; Solar</button>
-      <button data-view-btn="arch" type="button" class="mode-btn text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg transition-all whitespace-nowrap">&#9672; Arch</button>
-      <button data-view-btn="bento" type="button" class="mode-btn text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg transition-all whitespace-nowrap">&#9638; Bento</button>
+    <nav id="nav-mode-switcher" class="no-scrollbar flex items-center p-0.5 rounded-xl border border-theme overflow-x-auto min-w-0 flex-1 sm:flex-initial justify-start sm:justify-center" style="background: var(--bg-chip);" aria-label="View Modes">
+      <button data-view-btn="solar" type="button" class="mode-btn text-[10px] sm:text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg transition-all whitespace-nowrap shrink-0">&#9737; Solar</button>
+      <button data-view-btn="bento" type="button" class="mode-btn text-[10px] sm:text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg transition-all whitespace-nowrap shrink-0">&#9638; Bento</button>
+      <button data-view-btn="arch" type="button" class="mode-btn text-[10px] sm:text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg transition-all whitespace-nowrap shrink-0">&#9672; Arch</button>
+      <button data-view-btn="dev" type="button" class="mode-btn font-mono text-[10px] sm:text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg transition-all whitespace-nowrap shrink-0">&gt;_ Dev</button>
     </nav>
 
-    <!-- Right: Global Theme Switcher + Language Toggle -->
-    <div class="flex items-center gap-1.5 shrink-0">
+    <!-- Right: Global Theme Switcher + Language Toggle + Print PDF CV -->
+    <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
       <div class="hidden sm:flex items-center p-0.5 rounded-xl border border-theme" style="background: var(--bg-chip);" role="group" aria-label="Theme">
         <button data-theme-btn="dark" type="button" class="theme-btn text-[11px] font-medium px-2 py-1 rounded-lg transition-all">Dark</button>
         <button data-theme-btn="light" type="button" class="theme-btn text-[11px] font-medium px-2 py-1 rounded-lg transition-all">Light</button>
         <button data-theme-btn="solar" type="button" class="theme-btn text-[11px] font-medium px-2 py-1 rounded-lg transition-all">Solar</button>
       </div>
       <!-- Compact mobile theme cycle -->
-      <button id="btn-theme-cycle-mobile" type="button" class="sm:hidden text-[11px] font-semibold px-2 py-1 rounded-lg border border-theme text-theme-primary" style="background: var(--bg-chip);">
-        Theme
+      <button id="btn-theme-cycle-mobile" type="button" title="Switch Theme" class="sm:hidden text-[10px] font-bold px-1.5 py-1 rounded-lg border border-theme text-theme-primary" style="background: var(--bg-chip);">
+        D
       </button>
 
       <div class="flex items-center p-0.5 rounded-xl border border-theme" style="background: var(--bg-chip);" role="group" aria-label="Language">
-        <button data-lang-btn="en" type="button" class="lang-btn text-[11px] font-bold px-2 py-1 rounded-lg transition-all">EN</button>
-        <button data-lang-btn="de" type="button" class="lang-btn text-[11px] font-bold px-2 py-1 rounded-lg transition-all">DE</button>
+        <button data-lang-btn="en" type="button" class="lang-btn text-[10px] sm:text-[11px] font-bold px-1.5 sm:px-2 py-1 rounded-lg transition-all">EN</button>
+        <button data-lang-btn="de" type="button" class="lang-btn text-[10px] sm:text-[11px] font-bold px-1.5 sm:px-2 py-1 rounded-lg transition-all">DE</button>
       </div>
+
+      <button id="btn-nav-print" type="button" title="Print / Save PDF CV" class="flex items-center gap-1 text-[11px] font-bold px-2 sm:px-2.5 py-1 rounded-xl border transition-all hover:opacity-90" style="background: var(--accent-dev-soft); border-color: var(--accent-dev); color: var(--accent-dev);">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+        </svg>
+        <span id="nav-print-label" class="hidden md:inline">PDF CV</span>
+      </button>
     </div>
   </header>
-
-  <!-- ===================================================================== -->
-  <!-- VIEW 0: ANIMATED ENTRY SCREEN (2x2 GRID)                              -->
-  <!-- ===================================================================== -->
-  <section id="entryView" class="app-view view-active flex-col items-center justify-center px-4 py-3">
-    <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
-    <canvas id="entry-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
-
-    <div class="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center">
-      <!-- Futuristic Geometric Ali Monogram Emblem (NO PHOTO) -->
-      <div class="as-emblem w-20 h-20 sm:w-24 sm:h-24 mb-2.5 sm:mb-3 shrink-0">
-        <div class="as-ring-outer"></div>
-        <div class="as-ring-inner"></div>
-        <div class="as-emblem-core">
-          <span class="font-mono text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-br from-sky-400 via-emerald-400 to-amber-400 bg-clip-text text-transparent">Ali</span>
-        </div>
-      </div>
-
-      <!-- Identity Badge & Prompt -->
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme text-[11px] sm:text-xs font-medium text-theme-secondary mb-1.5" style="background: var(--bg-elevated);">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="entry-badge">Aliakbar Salehi · Engineering Manager @ SAP · Berlin, Germany</span>
-      </div>
-
-      <h1 id="entry-title" class="text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-theme-primary mb-1.5">
-        Who's visiting? Choose your experience
-      </h1>
-      <p id="entry-desc" class="text-xs sm:text-sm text-theme-secondary max-w-2xl mb-4 sm:mb-5">
-        Explore 18+ years of software engineering, technical leadership, and cloud architecture across four interactive modes.
-      </p>
-
-      <!-- 2x2 Interactive Mode Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 w-full text-left">
-        <!-- 1. Developer / Engineer -->
-        <button data-enter-view="dev" type="button" class="entry-card entry-card-dev surface-card group rounded-2xl p-4 sm:p-5 flex flex-col justify-between focus:outline-none">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md border" style="background: var(--accent-dev-soft); border-color: var(--accent-dev); color: var(--accent-dev);">&gt;_ CLI / IDE</span>
-              <span class="font-mono text-[11px] text-theme-muted">./terminal.sh</span>
-            </div>
-            <h2 id="card-dev-title" class="text-base sm:text-lg font-bold text-theme-primary">Developer / Engineer</h2>
-            <p id="card-dev-desc" class="text-xs text-theme-secondary mt-1 leading-relaxed">Matrix rain, compact TypeScript IDE, interactive shell commands, and developer easter eggs.</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-theme flex items-center justify-between font-mono text-[11px] text-theme-muted">
-            <span>init --mode=dev</span>
-            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-          </div>
-        </button>
-
-        <!-- 2. Solar Explorer -->
-        <button data-enter-view="solar" type="button" class="entry-card entry-card-solar surface-card group rounded-2xl p-4 sm:p-5 flex flex-col justify-between focus:outline-none">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold px-2 py-0.5 rounded-md border" style="background: var(--accent-solar-soft); border-color: var(--accent-solar); color: var(--accent-solar);">&#9737; ORBITAL</span>
-              <span class="font-mono text-[11px] text-theme-muted">6 Planets</span>
-            </div>
-            <h2 id="card-solar-title" class="text-base sm:text-lg font-bold text-theme-primary">Solar Explorer</h2>
-            <p id="card-solar-desc" class="text-xs text-theme-secondary mt-1 leading-relaxed">Interactive 3D-styled orbital system around the glowing Ali core with rich detail modals.</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-theme flex items-center justify-between text-[11px] font-medium text-theme-muted">
-            <span id="card-solar-cta">Enter Orbital View</span>
-            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-          </div>
-        </button>
-
-        <!-- 3. System Architecture -->
-        <button data-enter-view="arch" type="button" class="entry-card entry-card-arch surface-card group rounded-2xl p-4 sm:p-5 flex flex-col justify-between focus:outline-none">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md border" style="background: var(--accent-arch-soft); border-color: var(--accent-arch); color: var(--accent-arch);">&#9672; BLUEPRINT</span>
-              <span class="font-mono text-[11px] text-theme-muted">Node Graph</span>
-            </div>
-            <h2 id="card-arch-title" class="text-base sm:text-lg font-bold text-theme-primary">System Architecture</h2>
-            <p id="card-arch-desc" class="text-xs text-theme-secondary mt-1 leading-relaxed">Interactive technical blueprint mapping leadership, SAP BTP, AWS, and career layers with live inspector.</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-theme flex items-center justify-between text-[11px] font-medium text-theme-muted">
-            <span id="card-arch-cta">Inspect Blueprint</span>
-            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-          </div>
-        </button>
-
-        <!-- 4. Executive Bento -->
-        <button data-enter-view="bento" type="button" class="entry-card entry-card-bento surface-card group rounded-2xl p-4 sm:p-5 flex flex-col justify-between focus:outline-none">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold px-2 py-0.5 rounded-md border" style="background: var(--accent-bento-soft); border-color: var(--accent-bento); color: var(--accent-bento);">&#9638; EXECUTIVE</span>
-              <span class="font-mono text-[11px] text-theme-muted">10s Scan</span>
-            </div>
-            <h2 id="card-bento-title" class="text-base sm:text-lg font-bold text-theme-primary">Executive Bento</h2>
-            <p id="card-bento-desc" class="text-xs text-theme-secondary mt-1 leading-relaxed">High-signal management dashboard for CTOs, VPs &amp; HR: impact metrics, timeline, stack &amp; contact at a glance.</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-theme flex items-center justify-between text-[11px] font-medium text-theme-muted">
-            <span id="card-bento-cta">Open Dashboard</span>
-            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-          </div>
-        </button>
-      </div>
-    </div>
-  </section>
 
   <!-- ===================================================================== -->
   <!-- VIEW 1: DEVELOPER / TERMINAL MODE                                     -->
@@ -562,9 +513,15 @@
   <section id="devView" class="app-view view-hidden flex-col p-2.5 sm:p-4">
     <canvas id="matrix-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
+    <!-- Mobile Tab Switcher (prevents IDE & Terminal vertical squishing on phones) -->
+    <div class="relative z-10 flex lg:hidden items-center gap-1.5 mb-2 shrink-0 p-1 rounded-xl border border-theme" style="background: var(--bg-elevated);">
+      <button id="dev-tab-term" type="button" class="flex-1 font-mono text-xs font-bold py-1.5 rounded-lg transition-all">&gt;_ Terminal</button>
+      <button id="dev-tab-ide" type="button" class="flex-1 font-mono text-xs font-bold py-1.5 rounded-lg transition-all">aliakbar.profile.ts</button>
+    </div>
+
     <div class="relative z-10 flex-1 min-h-0 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
       <!-- Left Panel: TypeScript IDE -->
-      <div class="lg:col-span-5 surface-glass-dev rounded-2xl shadow-2xl flex flex-col min-h-0 overflow-hidden">
+      <div id="dev-panel-ide" class="hidden lg:flex lg:col-span-5 surface-glass-dev rounded-2xl shadow-2xl flex-col min-h-0 overflow-hidden">
         <div class="surface-panel-header px-3 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full bg-rose-500/85 shrink-0"></span>
@@ -593,7 +550,7 @@
       </div>
 
       <!-- Right Panel: Interactive CLI Terminal -->
-      <div class="lg:col-span-7 surface-glass-dev rounded-2xl shadow-2xl flex flex-col min-h-0 overflow-hidden">
+      <div id="dev-panel-term" class="flex lg:col-span-7 surface-glass-dev rounded-2xl shadow-2xl flex-col min-h-0 overflow-hidden">
         <div class="surface-panel-header px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2">
             <span id="term-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -624,44 +581,119 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: SOLAR SYSTEM EXPLORER (GEOMETRIC AS CORE, NO PHOTO)           -->
+  <!-- VIEW 2: SOLAR SYSTEM EXPLORER (DEFAULT HOME + SIDE PERSPECTIVE RAIL)  -->
   <!-- ===================================================================== -->
-  <section id="solarView" class="app-view view-hidden flex-col justify-between items-center px-3 py-2">
+  <section id="solarView" class="app-view view-active flex-col lg:flex-row overflow-hidden">
     <canvas id="stars-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <div class="relative z-10 text-center pt-1 shrink-0">
-      <p id="solar-hint" class="text-[11px] sm:text-xs text-theme-secondary">
-        Hover a planet to pause · Click any planet to inspect details
-      </p>
+    <!-- Left/Center Main Stage (~70% desktop): Solar System -->
+    <div class="relative z-10 flex-1 min-w-0 min-h-0 flex flex-col justify-between items-center px-3 py-2">
+      <!-- Top Hint + Compact Mobile Perspective Strip (< lg) -->
+      <div class="w-full flex flex-col items-center gap-1.5 pt-0.5 shrink-0">
+        <p id="solar-hint" class="text-[11px] sm:text-xs text-theme-secondary text-center">
+          Hover a planet to pause · Click any planet to inspect details
+        </p>
+        <div class="flex lg:hidden flex-wrap items-center justify-center gap-1.5">
+          <button data-enter-view="bento" type="button" class="text-[10px] font-bold px-2 py-0.5 rounded-full border transition-opacity hover:opacity-85" style="background: var(--accent-bento-soft); border-color: var(--accent-bento); color: var(--accent-bento);">
+            <span id="mob-badge-bento">&#9889; Fastest · HR</span>
+          </button>
+          <button data-enter-view="dev" type="button" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full border transition-opacity hover:opacity-85" style="background: var(--accent-dev-soft); border-color: var(--accent-dev); color: var(--accent-dev);">
+            <span id="mob-badge-dev">&#8984; Engineers</span>
+          </button>
+          <button data-enter-view="arch" type="button" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full border transition-opacity hover:opacity-85" style="background: var(--accent-arch-soft); border-color: var(--accent-arch); color: var(--accent-arch);">
+            <span id="mob-badge-arch">&#9672; CTOs &amp; Leads</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Orbital Stage -->
+      <div class="relative flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden">
+        <div id="solar-stage" class="relative aspect-square w-[min(calc(100vw-24px),calc(100dvh-235px))] sm:w-[min(calc(100vw-40px),calc(100dvh-215px))] lg:w-[min(calc(100vw-390px),calc(100dvh-165px))] flex items-center justify-center select-none">
+          <svg id="orbit-tracks-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 1000"></svg>
+
+          <!-- Center Sun: Glowing Animated Geometric Ali Monogram Core -->
+          <button id="sun-center-btn" type="button" title="About Aliakbar Salehi" class="as-emblem relative z-20 w-16 h-16 sm:w-28 sm:h-28 lg:w-32 lg:h-32 cursor-pointer transition-transform duration-300 hover:scale-105 focus:outline-none">
+            <div class="as-ring-outer"></div>
+            <div class="as-ring-inner"></div>
+            <div class="as-emblem-core flex-col">
+              <span class="font-mono text-base sm:text-xl lg:text-2xl font-extrabold tracking-tight bg-gradient-to-br from-amber-300 via-emerald-300 to-sky-400 bg-clip-text text-transparent">Ali</span>
+              <span class="font-mono text-[7px] sm:text-[9px] tracking-widest uppercase text-theme-secondary mt-0.5">BERLIN</span>
+            </div>
+          </button>
+
+          <div id="planets-layer" class="absolute inset-0 pointer-events-none"></div>
+        </div>
+      </div>
+
+      <!-- Compact Bottom Quick-Access Planet Bar -->
+      <div class="relative z-20 pb-1 pt-1 shrink-0 w-full flex justify-center">
+        <div class="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-2xl border border-theme shadow-xl backdrop-blur-xl max-w-full" style="background: var(--bg-elevated);">
+          <div id="solar-dock" class="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5"></div>
+          <div class="w-px h-5 mx-0.5 hidden sm:block" style="background: var(--border-strong);"></div>
+          <button id="btn-orbit-toggle" type="button" class="font-mono text-[10px] sm:text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-xl border border-theme text-theme-secondary hover:text-theme-primary transition-colors">
+            Orbit: Running
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="relative z-10 flex-1 min-h-0 w-full flex items-center justify-center">
-      <div id="solar-stage" class="relative aspect-square h-full max-h-[calc(100dvh-168px)] max-w-[calc(100vw-24px)] flex items-center justify-center select-none">
-        <svg id="orbit-tracks-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 1000"></svg>
-
-        <!-- Center Sun: Glowing Animated Geometric Ali Monogram Core -->
-        <button id="sun-center-btn" type="button" title="About Aliakbar Salehi" class="as-emblem relative z-20 w-24 h-24 sm:w-32 sm:h-32 cursor-pointer transition-transform duration-300 hover:scale-105 focus:outline-none">
-          <div class="as-ring-outer"></div>
-          <div class="as-ring-inner"></div>
-          <div class="as-emblem-core flex-col">
-            <span class="font-mono text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-br from-amber-300 via-emerald-300 to-sky-400 bg-clip-text text-transparent">Ali</span>
-            <span class="font-mono text-[8px] sm:text-[9px] tracking-widest uppercase text-theme-secondary mt-0.5">BERLIN</span>
+    <!-- Right Side Rail (~30% desktop): Docked Perspective Mode-Selector Cards -->
+    <aside id="solar-side-rail" class="hidden lg:flex relative z-20 w-[310px] xl:w-[348px] shrink-0 h-full p-3.5 pl-0">
+      <div class="surface-card rounded-2xl w-full h-full p-4 flex flex-col justify-between min-h-0 overflow-hidden shadow-2xl">
+        <!-- Rail Header -->
+        <div class="shrink-0 pb-3 border-b border-theme">
+          <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-theme text-[10px] font-mono text-theme-secondary mb-1.5" style="background: var(--bg-chip);">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="rail-status">SAP · Berlin · German Citizen (EU)</span>
           </div>
-        </button>
+          <h1 id="rail-title" class="text-base font-extrabold text-theme-primary tracking-tight">Choose your perspective</h1>
+          <p id="rail-subtitle" class="text-[11px] text-theme-secondary mt-0.5 leading-snug">Switch views anytime for an experience tailored to your role.</p>
+        </div>
 
-        <div id="planets-layer" class="absolute inset-0 pointer-events-none"></div>
-      </div>
-    </div>
+        <!-- Compact Interactive Mode Cards -->
+        <div class="flex-1 min-h-0 overflow-y-auto custom-scroll py-3 space-y-2.5">
+          <!-- 1. Executive Bento Dashboard -->
+          <button data-enter-view="bento" type="button" class="entry-card entry-card-bento w-full text-left rounded-xl p-3 border border-theme flex flex-col gap-1 focus:outline-none" style="background: var(--bg-chip);">
+            <div class="flex items-center justify-between gap-1.5">
+              <span id="badge-bento" class="text-[10px] font-bold px-2 py-0.5 rounded-full border" style="background: var(--accent-bento-soft); border-color: var(--accent-bento); color: var(--accent-bento);">&#9889; Fastest Overview · HR</span>
+              <span class="text-xs text-theme-muted">&rarr;</span>
+            </div>
+            <div id="card-bento-title" class="text-sm font-bold text-theme-primary mt-0.5">Executive Bento Dashboard</div>
+            <p id="card-bento-desc" class="text-[11px] text-theme-secondary leading-snug">10-second executive scan: impact metrics, career timeline, tech stack &amp; direct contact.</p>
+          </button>
 
-    <div class="relative z-20 pb-1.5 pt-1 shrink-0 w-full flex justify-center">
-      <div class="flex flex-wrap items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-2xl border border-theme shadow-xl backdrop-blur-xl max-w-full" style="background: var(--bg-elevated);">
-        <div id="solar-dock" class="flex flex-wrap items-center justify-center gap-1.5"></div>
-        <div class="w-px h-5 mx-0.5 hidden sm:block" style="background: var(--border-strong);"></div>
-        <button id="btn-orbit-toggle" type="button" class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-xl border border-theme text-theme-secondary hover:text-theme-primary transition-colors">
-          Orbit: Running
-        </button>
+          <!-- 2. Dev Terminal -->
+          <button data-enter-view="dev" type="button" class="entry-card entry-card-dev w-full text-left rounded-xl p-3 border border-theme flex flex-col gap-1 focus:outline-none" style="background: var(--bg-chip);">
+            <div class="flex items-center justify-between gap-1.5">
+              <span id="badge-dev" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full border" style="background: var(--accent-dev-soft); border-color: var(--accent-dev); color: var(--accent-dev);">&#8984; For Engineers</span>
+              <span class="text-xs text-theme-muted">&rarr;</span>
+            </div>
+            <div id="card-dev-title" class="text-sm font-bold text-theme-primary mt-0.5">Dev Terminal &amp; IDE</div>
+            <p id="card-dev-desc" class="text-[11px] text-theme-secondary leading-snug">Matrix rain, compact TypeScript profile IDE, interactive CLI shell &amp; easter eggs.</p>
+          </button>
+
+          <!-- 3. System Architecture -->
+          <button data-enter-view="arch" type="button" class="entry-card entry-card-arch w-full text-left rounded-xl p-3 border border-theme flex flex-col gap-1 focus:outline-none" style="background: var(--bg-chip);">
+            <div class="flex items-center justify-between gap-1.5">
+              <span id="badge-arch" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full border" style="background: var(--accent-arch-soft); border-color: var(--accent-arch); color: var(--accent-arch);">&#9672; For CTOs &amp; Leads</span>
+              <span class="text-xs text-theme-muted">&rarr;</span>
+            </div>
+            <div id="card-arch-title" class="text-sm font-bold text-theme-primary mt-0.5">System Architecture</div>
+            <p id="card-arch-desc" class="text-[11px] text-theme-secondary leading-snug">4-layer org &amp; platform topology connecting OKRs, SAP BTP, AWS &amp; engineering roots.</p>
+          </button>
+        </div>
+
+        <!-- Bottom Action: Quick Print / Save PDF CV -->
+        <div class="shrink-0 pt-3 border-t border-theme">
+          <button id="btn-rail-print" type="button" class="w-full py-2.5 px-3.5 rounded-xl font-bold text-xs text-slate-950 flex items-center justify-center gap-2 transition-opacity hover:opacity-90 shadow-lg" style="background: var(--accent-solar);">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+            </svg>
+            <span id="rail-print-label">Print / Save PDF CV</span>
+          </button>
+        </div>
       </div>
-    </div>
+    </aside>
   </section>
 
   <!-- ===================================================================== -->
@@ -670,39 +702,41 @@
   <section id="archView" class="app-view view-hidden flex-col p-2.5 sm:p-4">
     <div class="absolute inset-0 bg-blueprint-grid pointer-events-none"></div>
 
-    <div class="relative z-10 flex-1 min-h-0 w-full max-w-[1440px] mx-auto flex flex-col gap-2.5">
+    <div class="relative z-10 flex-1 min-h-0 w-full max-w-[1440px] mx-auto flex flex-col gap-2.5 overflow-y-auto lg:overflow-hidden custom-scroll pb-3 lg:pb-0">
       <!-- Top Filter Bar -->
-      <div class="surface-card rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-          <span id="arch-header-title" class="font-mono text-xs sm:text-sm font-bold text-theme-primary">SYSTEM ARCHITECTURE // LEADERSHIP &amp; PLATFORM TOPOLOGY</span>
+      <div class="surface-card rounded-2xl px-3 sm:px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse shrink-0"></span>
+          <span id="arch-header-title" class="font-mono text-[11px] sm:text-sm font-bold text-theme-primary truncate">SYSTEM ARCHITECTURE // TOPOLOGY</span>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5" id="arch-filters">
-          <button data-arch-filter="all" type="button" class="arch-filter-btn font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-theme transition-all">All</button>
-          <button data-arch-filter="leadership" type="button" class="arch-filter-btn font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-theme transition-all">Leadership</button>
-          <button data-arch-filter="cloud" type="button" class="arch-filter-btn font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-theme transition-all">Cloud &amp; DevOps</button>
-          <button data-arch-filter="engineering" type="button" class="arch-filter-btn font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-theme transition-all">Engineering</button>
+        <div class="flex flex-wrap items-center gap-1 sm:gap-1.5" id="arch-filters">
+          <button data-arch-filter="all" type="button" class="arch-filter-btn font-mono text-[10px] sm:text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg border border-theme transition-all">All</button>
+          <button data-arch-filter="leadership" type="button" class="arch-filter-btn font-mono text-[10px] sm:text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg border border-theme transition-all">Leadership</button>
+          <button data-arch-filter="cloud" type="button" class="arch-filter-btn font-mono text-[10px] sm:text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg border border-theme transition-all">Cloud &amp; DevOps</button>
+          <button data-arch-filter="engineering" type="button" class="arch-filter-btn font-mono text-[10px] sm:text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg border border-theme transition-all">Engineering</button>
         </div>
       </div>
 
       <!-- Main Split: Interactive Node Graph + Right Inspector Drawer -->
       <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3">
-        <!-- Interactive Graph Canvas -->
-        <div class="lg:col-span-8 surface-card rounded-2xl relative min-h-[260px] overflow-hidden select-none">
-          <!-- Layer Watermarks -->
-          <div class="absolute left-3 top-2.5 font-mono text-[10px] uppercase tracking-widest text-theme-muted opacity-65 pointer-events-none">L1 // Strategy &amp; Leadership</div>
-          <div class="absolute left-3 top-[29%] font-mono text-[10px] uppercase tracking-widest text-theme-muted opacity-65 pointer-events-none">L2 // Platform &amp; Cloud</div>
-          <div class="absolute left-3 top-[55%] font-mono text-[10px] uppercase tracking-widest text-theme-muted opacity-65 pointer-events-none">L3 // Frontend &amp; Systems</div>
-          <div class="absolute left-3 top-[80%] font-mono text-[10px] uppercase tracking-widest text-theme-muted opacity-65 pointer-events-none">L4 // Career Foundation</div>
+        <!-- Interactive Graph Canvas (horizontally pannable on small phones so nodes never overlap) -->
+        <div class="lg:col-span-8 surface-card rounded-2xl relative h-[390px] lg:h-full overflow-x-auto lg:overflow-hidden custom-scroll select-none shrink-0">
+          <div class="relative w-[620px] h-full lg:w-full min-h-[370px] lg:min-h-0">
+            <!-- Layer Watermarks -->
+            <div class="absolute left-3 top-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-theme-muted opacity-65 pointer-events-none">L1 // Strategy &amp; Leadership</div>
+            <div class="absolute left-3 top-[28%] font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-theme-muted opacity-65 pointer-events-none">L2 // Platform &amp; Cloud</div>
+            <div class="absolute left-3 top-[53%] font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-theme-muted opacity-65 pointer-events-none">L3 // Frontend &amp; Systems</div>
+            <div class="absolute left-3 top-[78%] font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-theme-muted opacity-65 pointer-events-none">L4 // Career Foundation</div>
 
-          <!-- SVG Edges -->
-          <svg id="arch-edges-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 600" preserveAspectRatio="none"></svg>
-          <!-- HTML Nodes -->
-          <div id="arch-nodes-layer" class="absolute inset-0"></div>
+            <!-- SVG Edges -->
+            <svg id="arch-edges-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 600" preserveAspectRatio="none"></svg>
+            <!-- HTML Nodes -->
+            <div id="arch-nodes-layer" class="absolute inset-0"></div>
+          </div>
         </div>
 
         <!-- Right Inspector Drawer -->
-        <aside class="lg:col-span-4 surface-card rounded-2xl flex flex-col min-h-0 overflow-hidden">
+        <aside class="lg:col-span-4 surface-card rounded-2xl flex flex-col min-h-[260px] lg:min-h-0 overflow-hidden shrink-0">
           <div class="surface-panel-header px-4 py-2.5 flex items-center justify-between shrink-0">
             <span id="arch-inspector-badge" class="font-mono text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-arch);">NODE INSPECTOR</span>
             <span id="arch-inspector-layer" class="font-mono text-[10px] px-2 py-0.5 rounded border border-theme text-theme-secondary">LAYER</span>
@@ -720,7 +754,7 @@
     <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
 
     <div class="relative z-10 flex-1 min-h-0 w-full max-w-[1440px] mx-auto overflow-y-auto lg:overflow-hidden custom-scroll">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-6 gap-3 h-full min-h-0">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-6 gap-3 h-auto lg:h-full pb-4 lg:pb-0 min-h-0">
 
         <!-- 1. Hero Identity Card (Top-Left, 5 cols x 3 rows) -->
         <div class="lg:col-span-5 lg:row-span-3 surface-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-0 overflow-hidden">
@@ -814,8 +848,11 @@
             </div>
           </div>
           <div class="pt-2.5 border-t border-theme flex items-center gap-1.5 shrink-0">
-            <button id="bento-copy-email" type="button" class="flex-1 py-1.5 px-3 rounded-xl font-semibold text-xs text-slate-950 transition-opacity hover:opacity-90" style="background: var(--accent-dev);">
+            <button id="bento-copy-email" type="button" class="flex-1 py-1.5 px-2.5 rounded-xl font-semibold text-xs text-slate-950 transition-opacity hover:opacity-90" style="background: var(--accent-dev);">
               Copy Email
+            </button>
+            <button id="bento-print-cv" type="button" class="py-1.5 px-2.5 rounded-xl border text-xs font-bold transition-opacity hover:opacity-90" style="background: var(--accent-solar-soft); border-color: var(--accent-solar); color: var(--accent-solar);">
+              PDF CV
             </button>
             <button id="bento-open-contact" type="button" class="py-1.5 px-2.5 rounded-xl border border-theme text-xs font-semibold text-theme-primary" style="background: var(--bg-chip);">
               All
@@ -828,40 +865,46 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- GLASSMORPHIC DETAIL MODAL (SHARED BY SOLAR, DEV, AND BENTO)           -->
+  <!-- SHARED PLANET / SECTION DETAIL MODAL                                  -->
   <!-- ===================================================================== -->
-  <div id="planet-modal" class="modal-backdrop modal-closed fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-panel relative w-full max-w-3xl max-h-[86dvh] rounded-3xl shadow-2xl backdrop-blur-xl flex flex-col overflow-hidden">
-      <div class="surface-panel-header px-5 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3 shrink-0">
+  <div id="planet-modal" class="modal-backdrop modal-closed fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel w-full max-w-2xl max-h-[88dvh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="surface-panel-header px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3 min-w-0">
-          <div id="modal-planet-dot" class="w-7 h-7 rounded-full planet-sphere shrink-0"></div>
+          <div id="modal-planet-dot" class="w-7 h-7 rounded-full planet-sphere shrink-0 planet-amber"></div>
           <div class="min-w-0">
-            <h3 id="modal-title" class="text-base sm:text-lg font-bold text-theme-primary truncate">Title</h3>
-            <p id="modal-subtitle" class="text-xs text-theme-secondary truncate">Subtitle</p>
+            <h3 id="modal-title" class="text-base sm:text-lg font-extrabold text-theme-primary truncate">Section</h3>
+            <p id="modal-subtitle" class="text-xs text-theme-secondary truncate">Details</p>
           </div>
         </div>
-        <button id="btn-modal-close" type="button" aria-label="Close" class="w-8 h-8 rounded-xl border border-theme flex items-center justify-center text-theme-secondary hover:text-theme-primary transition-colors shrink-0" style="background: var(--bg-chip);">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <button id="btn-modal-close" type="button" aria-label="Close modal" class="w-8 h-8 rounded-xl border border-theme flex items-center justify-center text-theme-secondary hover:text-theme-primary transition-colors shrink-0" style="background: var(--bg-chip);">
+          &#10005;
         </button>
       </div>
 
-      <div id="modal-body" class="flex-1 min-h-0 overflow-y-auto custom-scroll px-5 sm:px-6 py-4 sm:py-5 text-sm leading-relaxed text-theme-secondary"></div>
+      <!-- Modal Scrollable Content -->
+      <div id="modal-body" class="flex-1 min-h-0 overflow-y-auto custom-scroll p-4 sm:p-6 text-xs sm:text-sm"></div>
 
-      <div class="surface-panel-header px-5 sm:px-6 py-3 border-t border-theme flex items-center justify-between gap-2 shrink-0" style="border-bottom: none;">
-        <button id="btn-modal-prev" type="button" class="px-3 py-1.5 rounded-xl border border-theme text-xs font-medium text-theme-primary hover:opacity-85 transition-opacity flex items-center gap-1.5" style="background: var(--bg-chip);">
+      <!-- Modal Footer Navigation -->
+      <div class="surface-panel-header px-4 sm:px-6 py-3 border-t border-theme flex items-center justify-between gap-2 shrink-0" style="border-bottom: none;">
+        <button id="btn-modal-prev" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-theme text-xs font-semibold text-theme-primary hover:opacity-85 transition-opacity" style="background: var(--bg-chip);">
           <span>&larr;</span>
           <span id="modal-prev-label">Prev</span>
         </button>
         <span id="modal-step-indicator" class="font-mono text-xs text-theme-muted">1 / 6</span>
-        <button id="btn-modal-next" type="button" class="px-3 py-1.5 rounded-xl border border-theme text-xs font-medium text-theme-primary hover:opacity-85 transition-opacity flex items-center gap-1.5" style="background: var(--bg-chip);">
+        <button id="btn-modal-next" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-theme text-xs font-semibold text-theme-primary hover:opacity-85 transition-opacity" style="background: var(--bg-chip);">
           <span id="modal-next-label">Next</span>
           <span>&rarr;</span>
         </button>
       </div>
     </div>
   </div>
+
+  <!-- ===================================================================== -->
+  <!-- PRINTABLE ATS-FRIENDLY EXECUTIVE CV (VISIBLE ONLY IN @media print)    -->
+  <!-- ===================================================================== -->
+  <article id="print-cv" aria-hidden="true"></article>
 
   <!-- ===================================================================== -->
   <!-- APPLICATION LOGIC                                                     -->
@@ -873,7 +916,7 @@
       /* -------------------------------------------------------------------
        * 1. STATE & PERSISTENCE
        * ------------------------------------------------------------------- */
-      let currentView = 'entry';
+      let currentView = 'solar';
       let currentTheme = localStorage.getItem('as_theme') || 'dark';
       let currentLang = localStorage.getItem('as_lang') || 'en';
       if (!['dark', 'light', 'solar'].includes(currentTheme)) currentTheme = 'dark';
@@ -896,20 +939,23 @@
       const I18N = {
         en: {
           navSubtitle: 'Engineering Manager · Berlin',
-          entryBadge: 'Aliakbar Salehi · Engineering Manager @ SAP · Berlin, Germany',
-          entryTitle: "Who's visiting? Choose your experience",
-          entryDesc: 'Explore 18+ years of software engineering, technical leadership, and cloud architecture across four interactive modes.',
-          cardDevTitle: 'Developer / Engineer',
-          cardDevDesc: 'Matrix rain, compact TypeScript IDE, interactive shell commands, and developer easter eggs.',
-          cardSolarTitle: 'Solar Explorer',
-          cardSolarDesc: 'Interactive 3D-styled orbital system around the glowing Ali core with rich detail modals.',
-          cardSolarCta: 'Enter Orbital View',
+          navPrint: 'PDF CV',
+          railStatus: 'SAP · Berlin · German Citizen (EU)',
+          railTitle: 'Choose your perspective',
+          railSubtitle: 'Switch views anytime for an experience tailored to your role.',
+          railPrint: 'Print / Save PDF CV',
+          badgeBento: '⚡ Fastest Overview · HR',
+          badgeDev: '⌘ For Engineers',
+          badgeArch: '◈ For CTOs & Leads',
+          mobBadgeBento: '⚡ Fastest · HR',
+          mobBadgeDev: '⌘ Engineers',
+          mobBadgeArch: '◈ CTOs & Leads',
+          cardDevTitle: 'Dev Terminal & IDE',
+          cardDevDesc: 'Matrix rain, compact TypeScript profile IDE, interactive CLI shell & easter eggs.',
           cardArchTitle: 'System Architecture',
-          cardArchDesc: 'Interactive technical blueprint mapping leadership, SAP BTP, AWS, and career layers with live inspector.',
-          cardArchCta: 'Inspect Blueprint',
-          cardBentoTitle: 'Executive Bento',
-          cardBentoDesc: 'High-signal management dashboard for CTOs, VPs & HR: impact metrics, timeline, stack & contact at a glance.',
-          cardBentoCta: 'Open Dashboard',
+          cardArchDesc: '4-layer org & platform topology connecting OKRs, SAP BTP, AWS & engineering roots.',
+          cardBentoTitle: 'Executive Bento Dashboard',
+          cardBentoDesc: '10-second executive scan: impact metrics, career timeline, tech stack & direct contact.',
           warpLabel: 'Quick Modal:',
           termHint: '(Tab autocomplete · ↑/↓ history)',
           solarHint: 'Hover a planet to pause · Click any planet to inspect details',
@@ -945,7 +991,7 @@
           ],
           experience: [
             {
-              company: 'SAP',
+              company: 'SAP (Signavio)',
               role: 'Engineering Manager',
               period: '2025 – Present',
               location: 'Berlin, Germany',
@@ -983,7 +1029,7 @@
               period: '2018 – 2019',
               location: 'Berlin, Germany',
               highlights: [
-                'Supported B2B/B2C React, Redux, and FreeMarker platforms.',
+                'Supported B2B/B2C React, Redux, and Hippo CMS / FreeMarker platforms.',
                 'Engineered Conrad Electronics international storefronts (.fr, .se, .dk, .it) with web performance & TTFB optimization.'
               ]
             },
@@ -1013,9 +1059,9 @@
             badge: 'Certified by ZAB (Germany)'
           },
           languages: [
-            { name: 'English', level: 'Fluent (B2 IELTS)' },
+            { name: 'English', level: 'Fluent (B2 / IELTS)' },
             { name: 'German', level: 'Intermediate (B1)' },
-            { name: 'Persian', level: 'Native' }
+            { name: 'Farsi', level: 'Native' }
           ],
           bento: {
             metricsTitle: 'KEY IMPACT & SCOPE',
@@ -1027,24 +1073,35 @@
             timelineTitle: 'CAREER TIMELINE (CLICK FOR DETAILS)',
             stackTitle: 'CORE TECH STACK',
             contactTitle: 'LANGUAGES & CONTACT'
+          },
+          printHeadings: {
+            summary: 'Executive Summary',
+            experience: 'Professional Experience',
+            leadership: 'Leadership & Management Focus',
+            skills: 'Technical Stack',
+            education: 'Education & Certifications',
+            languages: 'Languages'
           }
         },
         de: {
           navSubtitle: 'Engineering Manager · Berlin',
-          entryBadge: 'Aliakbar Salehi · Engineering Manager @ SAP · Berlin, Deutschland',
-          entryTitle: 'Wer besucht die Seite? Wählen Sie Ihre Ansicht',
-          entryDesc: 'Entdecken Sie über 18 Jahre Erfahrung in Software-Engineering, technischer Führung und Cloud-Architektur in vier interaktiven Modi.',
-          cardDevTitle: 'Entwickler / Engineer',
-          cardDevDesc: 'Matrix-Regen, kompakte TypeScript-IDE, interaktive Shell-Befehle und Entwickler-Easter-Eggs.',
-          cardSolarTitle: 'Solar-Explorer',
-          cardSolarDesc: 'Interaktives 3D-Sonnensystem rund um den leuchtenden Ali-Kern mit Detail-Dialogen.',
-          cardSolarCta: 'Orbit-Ansicht öffnen',
+          navPrint: 'PDF CV',
+          railStatus: 'SAP · Berlin · Deutsch (EU)',
+          railTitle: 'Perspektive wählen',
+          railSubtitle: 'Wechseln Sie jederzeit zur passenden Ansicht für Ihre Rolle.',
+          railPrint: 'Lebenslauf als PDF',
+          badgeBento: '⚡ Schnellübersicht · HR',
+          badgeDev: '⌘ Für Entwickler',
+          badgeArch: '◈ Für CTOs & Leads',
+          mobBadgeBento: '⚡ Schnell · HR',
+          mobBadgeDev: '⌘ Entwickler',
+          mobBadgeArch: '◈ CTOs & Leads',
+          cardDevTitle: 'Dev-Terminal & IDE',
+          cardDevDesc: 'Matrix-Regen, kompakte TypeScript-IDE, interaktive Shell-Befehle & Easter Eggs.',
           cardArchTitle: 'System-Architektur',
-          cardArchDesc: 'Interaktiver Blueprint für Führung, SAP BTP, AWS und Karriere-Ebenen mit Live-Inspektor.',
-          cardArchCta: 'Blueprint inspizieren',
-          cardBentoTitle: 'Executive Bento',
-          cardBentoDesc: 'Kompaktes Management-Dashboard für CTOs, VPs & HR: Kennzahlen, Werdegang, Stack & Kontakt auf einen Blick.',
-          cardBentoCta: 'Dashboard öffnen',
+          cardArchDesc: '4-Ebenen-Topologie aus OKRs, SAP BTP, AWS & technischen Grundlagen.',
+          cardBentoTitle: 'Executive Bento Dashboard',
+          cardBentoDesc: '10-Sekunden-Überblick: Kennzahlen, Karriereverlauf, Tech-Stack & direkter Kontakt.',
           warpLabel: 'Schnellzugriff:',
           termHint: '(Tab-Vervollständigung · ↑/↓ Verlauf)',
           solarHint: 'Maus über Planeten pausiert Orbit · Klick öffnet Details',
@@ -1080,7 +1137,7 @@
           ],
           experience: [
             {
-              company: 'SAP',
+              company: 'SAP (Signavio)',
               role: 'Engineering Manager',
               period: '2025 – Heute',
               location: 'Berlin, Deutschland',
@@ -1118,7 +1175,7 @@
               period: '2018 – 2019',
               location: 'Berlin, Deutschland',
               highlights: [
-                'Unterstützung von B2B/B2C React-, Redux- und FreeMarker-Plattformen.',
+                'Unterstützung von B2B/B2C React-, Redux- und Hippo CMS / FreeMarker-Plattformen.',
                 'Entwicklung internationaler Conrad Electronics Storefronts (.fr, .se, .dk, .it) mit Performance- & TTFB-Optimierung.'
               ]
             },
@@ -1148,7 +1205,7 @@
             badge: 'ZAB-anerkannt (Deutschland)'
           },
           languages: [
-            { name: 'Englisch', level: 'Fließend (B2 IELTS)' },
+            { name: 'Englisch', level: 'Fließend (B2 / IELTS)' },
             { name: 'Deutsch', level: 'Mittelstufe (B1)' },
             { name: 'Persisch', level: 'Muttersprache' }
           ],
@@ -1162,6 +1219,14 @@
             timelineTitle: 'KARRIEREVERLAUF (KLICK FÜR DETAILS)',
             stackTitle: 'KERN-TECH-STACK',
             contactTitle: 'SPRACHEN & KONTAKT'
+          },
+          printHeadings: {
+            summary: 'Kurzprofil',
+            experience: 'Berufserfahrung',
+            leadership: 'Führung & Management',
+            skills: 'Technologien & Architektur',
+            education: 'Ausbildung & Zertifikate',
+            languages: 'Sprachen'
           }
         }
       };
@@ -1203,12 +1268,12 @@
        * 3. PLANET DEFINITIONS (6 Planets; Contact has Saturn Ring)
        * ------------------------------------------------------------------- */
       const PLANET_DEFS = [
-        { id: 'about',      colorClass: 'planet-amber',    dot: '#f59e0b', radiusPct: 19.5, size: 28, speed: 0.0040, angle: 0.4,  saturn: false },
-        { id: 'experience', colorClass: 'planet-sapphire', dot: '#3b82f6', radiusPct: 26.0, size: 32, speed: 0.0031, angle: 1.85, saturn: false },
-        { id: 'leadership', colorClass: 'planet-violet',   dot: '#8b5cf6', radiusPct: 32.5, size: 30, speed: 0.0025, angle: 3.3,  saturn: false },
-        { id: 'skills',     colorClass: 'planet-emerald',  dot: '#10b981', radiusPct: 38.5, size: 28, speed: 0.0020, angle: 4.7,  saturn: false },
-        { id: 'articles',   colorClass: 'planet-coral',    dot: '#f43f5e', radiusPct: 43.5, size: 26, speed: 0.0016, angle: 0.95, saturn: false },
-        { id: 'contact',    colorClass: 'planet-cyan',     dot: '#06b6d4', radiusPct: 48.0, size: 26, speed: 0.0013, angle: 2.6,  saturn: true  }
+        { id: 'about',      colorClass: 'planet-amber',    dot: '#f59e0b', radiusPct: 18.5, size: 28, speed: 0.0040, angle: 0.4,  saturn: false },
+        { id: 'experience', colorClass: 'planet-sapphire', dot: '#3b82f6', radiusPct: 24.0, size: 31, speed: 0.0031, angle: 1.85, saturn: false },
+        { id: 'leadership', colorClass: 'planet-violet',   dot: '#8b5cf6', radiusPct: 29.5, size: 29, speed: 0.0025, angle: 3.3,  saturn: false },
+        { id: 'skills',     colorClass: 'planet-emerald',  dot: '#10b981', radiusPct: 35.0, size: 27, speed: 0.0020, angle: 4.7,  saturn: false },
+        { id: 'articles',   colorClass: 'planet-coral',    dot: '#f43f5e', radiusPct: 40.0, size: 25, speed: 0.0016, angle: 0.95, saturn: false },
+        { id: 'contact',    colorClass: 'planet-cyan',     dot: '#06b6d4', radiusPct: 44.5, size: 25, speed: 0.0013, angle: 2.6,  saturn: true  }
       ];
 
       /* -------------------------------------------------------------------
@@ -1401,7 +1466,8 @@
           btn.style.color = active ? '#0f172a' : 'var(--text-secondary)';
           btn.style.fontWeight = active ? '700' : '500';
         });
-        document.getElementById('btn-theme-cycle-mobile').textContent = theme.charAt(0).toUpperCase() + theme.slice(1);
+        const mobileThemeIcons = { dark: '🌙', light: '☀️', solar: '✦' };
+        document.getElementById('btn-theme-cycle-mobile').textContent = mobileThemeIcons[theme] || '🌙';
         renderOrbitTracks();
         renderArchGraph();
       }
@@ -1420,20 +1486,23 @@
 
         const t = I18N[lang];
         document.getElementById('nav-subtitle').textContent = t.navSubtitle;
-        document.getElementById('entry-badge').textContent = t.entryBadge;
-        document.getElementById('entry-title').textContent = t.entryTitle;
-        document.getElementById('entry-desc').textContent = t.entryDesc;
+        document.getElementById('nav-print-label').textContent = t.navPrint;
+        document.getElementById('rail-status').textContent = t.railStatus;
+        document.getElementById('rail-title').textContent = t.railTitle;
+        document.getElementById('rail-subtitle').textContent = t.railSubtitle;
+        document.getElementById('rail-print-label').textContent = t.railPrint;
+        document.getElementById('badge-bento').textContent = t.badgeBento;
+        document.getElementById('badge-dev').textContent = t.badgeDev;
+        document.getElementById('badge-arch').textContent = t.badgeArch;
+        document.getElementById('mob-badge-bento').textContent = t.mobBadgeBento;
+        document.getElementById('mob-badge-dev').textContent = t.mobBadgeDev;
+        document.getElementById('mob-badge-arch').textContent = t.mobBadgeArch;
         document.getElementById('card-dev-title').textContent = t.cardDevTitle;
         document.getElementById('card-dev-desc').textContent = t.cardDevDesc;
-        document.getElementById('card-solar-title').textContent = t.cardSolarTitle;
-        document.getElementById('card-solar-desc').textContent = t.cardSolarDesc;
-        document.getElementById('card-solar-cta').textContent = t.cardSolarCta;
         document.getElementById('card-arch-title').textContent = t.cardArchTitle;
         document.getElementById('card-arch-desc').textContent = t.cardArchDesc;
-        document.getElementById('card-arch-cta').textContent = t.cardArchCta;
         document.getElementById('card-bento-title').textContent = t.cardBentoTitle;
         document.getElementById('card-bento-desc').textContent = t.cardBentoDesc;
-        document.getElementById('card-bento-cta').textContent = t.cardBentoCta;
         document.getElementById('warp-label').textContent = t.warpLabel;
         document.getElementById('term-hint').textContent = t.termHint;
         document.getElementById('solar-hint').textContent = t.solarHint;
@@ -1445,6 +1514,7 @@
         renderArchGraph();
         renderArchInspector(selectedArchNodeId);
         renderBentoDashboard();
+        renderPrintCV();
         if (isModalOpen) openPlanetModal(activePlanetIndex);
       }
 
@@ -1459,10 +1529,9 @@
       }
 
       /* -------------------------------------------------------------------
-       * 7. VIEW SWITCHING (STRICT ZERO-SCROLL)
+       * 7. VIEW SWITCHING (STRICT ZERO-SCROLL) & PRINT PDF CV
        * ------------------------------------------------------------------- */
       const viewEls = {
-        entry: document.getElementById('entryView'),
         dev:   document.getElementById('devView'),
         solar: document.getElementById('solarView'),
         arch:  document.getElementById('archView'),
@@ -1483,8 +1552,7 @@
         currentView = target;
         updateModeButtons();
 
-        if (target === 'entry') resizeEntryCanvas();
-        else if (target === 'dev') {
+        if (target === 'dev') {
           resizeMatrixCanvas();
           renderIDECode(true);
           setTimeout(() => {
@@ -1502,7 +1570,85 @@
         }
       }
 
-      document.getElementById('btn-nav-home').addEventListener('click', () => switchView('entry'));
+      function renderPrintCV() {
+        const t = I18N[currentLang];
+        const ph = t.printHeadings;
+        document.getElementById('print-cv').innerHTML = `
+          <div style="max-width: 820px; margin: 0 auto; color: #0f172a;">
+            <header style="border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;">
+              <div>
+                <h1 style="font-size: 20pt; font-weight: 800; margin: 0; letter-spacing: -0.02em; color: #0f172a;">Aliakbar Salehi</h1>
+                <div style="font-size: 11pt; font-weight: 600; color: #334155; margin-top: 2px;">Engineering Manager · SAP (Signavio) · ${t.locationValue}</div>
+                <div style="font-size: 9pt; color: #475569; margin-top: 3px;">${t.citizenshipLine}</div>
+              </div>
+              <div style="text-align: right; font-size: 8.8pt; color: #334155; line-height: 1.5;">
+                <div>${STATIC_DATA.email}</div>
+                <div>${STATIC_DATA.phone}</div>
+                <div>linkedin.com/in/salehi186 · github.com/salehi186</div>
+              </div>
+            </header>
+
+            <section class="print-section" style="margin-bottom: 13px;">
+              <h2 style="font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">${ph.summary}</h2>
+              <p style="margin: 0; font-size: 9.4pt; color: #1e293b;">${t.aboutSummary}</p>
+            </section>
+
+            <section style="margin-bottom: 13px;">
+              <h2 style="font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 8px 0;">${ph.experience}</h2>
+              ${t.experience.map(job => `
+                <div class="print-section" style="margin-bottom: 9px;">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                    <div style="font-weight: 700; font-size: 10pt; color: #0f172a;">${job.role} — <span style="color: #334155;">${job.company}</span></div>
+                    <div style="font-size: 8.8pt; font-weight: 600; color: #475569;">${job.period} · ${job.location}</div>
+                  </div>
+                  <ul style="margin: 3px 0 0 16px; padding: 0; font-size: 9.1pt; color: #1e293b;">
+                    ${job.highlights.map(h => `<li style="margin-bottom: 2px;">${h}</li>`).join('')}
+                  </ul>
+                </div>
+              `).join('')}
+            </section>
+
+            <section class="print-section" style="margin-bottom: 13px;">
+              <h2 style="font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">${ph.leadership}</h2>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 9pt; color: #1e293b;">
+                ${t.leadershipPillars.map(p => `<div><strong>${p.title}:</strong> ${p.text}</div>`).join('')}
+              </div>
+            </section>
+
+            <section class="print-section" style="margin-bottom: 13px;">
+              <h2 style="font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">${ph.skills}</h2>
+              <div style="font-size: 9.1pt; color: #1e293b; line-height: 1.55;">
+                ${Object.entries(STATIC_DATA.skills).map(([cat, list]) => `<div><strong>${cat}:</strong> ${list.join(', ')}</div>`).join('')}
+              </div>
+            </section>
+
+            <div class="print-section" style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px;">
+              <section>
+                <h2 style="font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">${ph.education}</h2>
+                <div style="font-size: 9.2pt; font-weight: 700;">${t.education.degree}</div>
+                <div style="font-size: 8.8pt; color: #334155; margin-bottom: 5px;">${t.education.institution} · ${t.education.badge}</div>
+                <div style="font-size: 8.5pt; color: #475569;">${STATIC_DATA.certs.slice(0, 6).join(' · ')}</div>
+              </section>
+              <section>
+                <h2 style="font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">${ph.languages}</h2>
+                <div style="font-size: 9pt; color: #1e293b; line-height: 1.6;">
+                  ${t.languages.map(l => `<div><strong>${l.name}:</strong> ${l.level}</div>`).join('')}
+                </div>
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
+      window.__triggerPrintCV = function () {
+        renderPrintCV();
+        window.print();
+      };
+
+      document.getElementById('btn-nav-home').addEventListener('click', () => switchView('solar'));
+      document.getElementById('btn-nav-print').addEventListener('click', window.__triggerPrintCV);
+      document.getElementById('btn-rail-print').addEventListener('click', window.__triggerPrintCV);
+      document.getElementById('bento-print-cv').addEventListener('click', window.__triggerPrintCV);
       document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => switchView(b.getAttribute('data-view-btn'))));
       document.querySelectorAll('[data-enter-view]').forEach(b => b.addEventListener('click', () => switchView(b.getAttribute('data-enter-view'))));
       document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => applyTheme(b.getAttribute('data-theme-btn'))));
@@ -1512,59 +1658,36 @@
         applyTheme(order[(order.indexOf(currentTheme) + 1) % order.length]);
       });
 
-      /* -------------------------------------------------------------------
-       * 8. ENTRY SCREEN: PARTICLE NETWORK
-       * ------------------------------------------------------------------- */
-      const entryCanvas = document.getElementById('entry-canvas');
-      const entryCtx = entryCanvas.getContext('2d');
-      let entryParticles = [];
-      const mouse = { x: -9999, y: -9999 };
-      window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY - 56; });
+      // Mobile Dev Mode Tab Switcher (Terminal vs IDE)
+      let activeDevMobileTab = 'term';
+      function updateDevMobileTabs() {
+        const idePanel = document.getElementById('dev-panel-ide');
+        const termPanel = document.getElementById('dev-panel-term');
+        const tabIde = document.getElementById('dev-tab-ide');
+        const tabTerm = document.getElementById('dev-tab-term');
 
-      function resizeEntryCanvas() {
-        entryCanvas.width = window.innerWidth;
-        entryCanvas.height = Math.max(1, window.innerHeight - 56);
-        const count = Math.min(55, Math.floor((entryCanvas.width * entryCanvas.height) / 22000));
-        entryParticles = Array.from({ length: count }, () => ({
-          x: Math.random() * entryCanvas.width,
-          y: Math.random() * entryCanvas.height,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45,
-          r: Math.random() * 1.8 + 0.8
-        }));
-      }
-
-      function animateEntry() {
-        if (currentView === 'entry') {
-          entryCtx.clearRect(0, 0, entryCanvas.width, entryCanvas.height);
-          const rgb = currentTheme === 'light' ? '15, 23, 42' : (currentTheme === 'solar' ? '251, 191, 36' : '148, 163, 184');
-          for (let i = 0; i < entryParticles.length; i++) {
-            const p = entryParticles[i];
-            p.x += p.vx; p.y += p.vy;
-            if (p.x < 0 || p.x > entryCanvas.width) p.vx *= -1;
-            if (p.y < 0 || p.y > entryCanvas.height) p.vy *= -1;
-            const mdx = mouse.x - p.x, mdy = mouse.y - p.y, mdist = Math.hypot(mdx, mdy);
-            if (mdist < 140 && mdist > 1) { p.x -= (mdx / mdist) * 0.6; p.y -= (mdy / mdist) * 0.6; }
-            entryCtx.beginPath();
-            entryCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            entryCtx.fillStyle = `rgba(${rgb}, 0.42)`;
-            entryCtx.fill();
-            for (let j = i + 1; j < entryParticles.length; j++) {
-              const q = entryParticles[j];
-              const d = Math.hypot(p.x - q.x, p.y - q.y);
-              if (d < 120) {
-                entryCtx.beginPath();
-                entryCtx.moveTo(p.x, p.y);
-                entryCtx.lineTo(q.x, q.y);
-                entryCtx.strokeStyle = `rgba(${rgb}, ${(1 - d / 120) * 0.16})`;
-                entryCtx.lineWidth = 1;
-                entryCtx.stroke();
-              }
-            }
-          }
+        if (activeDevMobileTab === 'ide') {
+          idePanel.classList.remove('hidden');
+          idePanel.classList.add('flex');
+          termPanel.classList.remove('flex');
+          termPanel.classList.add('hidden', 'lg:flex');
+          tabIde.style.background = 'var(--accent-dev)';
+          tabIde.style.color = '#0f172a';
+          tabTerm.style.background = 'transparent';
+          tabTerm.style.color = 'var(--text-secondary)';
+        } else {
+          termPanel.classList.remove('hidden');
+          termPanel.classList.add('flex');
+          idePanel.classList.remove('flex');
+          idePanel.classList.add('hidden', 'lg:flex');
+          tabTerm.style.background = 'var(--accent-dev)';
+          tabTerm.style.color = '#0f172a';
+          tabIde.style.background = 'transparent';
+          tabIde.style.color = 'var(--text-secondary)';
         }
-        requestAnimationFrame(animateEntry);
       }
+      document.getElementById('dev-tab-ide').addEventListener('click', () => { activeDevMobileTab = 'ide'; updateDevMobileTabs(); });
+      document.getElementById('dev-tab-term').addEventListener('click', () => { activeDevMobileTab = 'term'; updateDevMobileTabs(); });
 
       /* -------------------------------------------------------------------
        * 9. DEVELOPER MODE: MATRIX RAIN + COMPACT IDE + CLI TERMINAL
@@ -1722,13 +1845,13 @@
       let historyIdx = -1;
 
       const ALL_COMMANDS = [
-        'help', 'whoami', 'experience', 'skills', 'articles', 'certs', 'contact',
+        'help', 'whoami', 'experience', 'skills', 'leadership', 'articles', 'certs', 'contact',
         'planets', 'open about', 'open experience', 'open leadership', 'open skills', 'open articles', 'open contact',
         'view solar', 'view arch', 'view bento', 'theme dark', 'theme light', 'theme solar',
-        'lang en', 'lang de', 'sudo hire', 'coffee', 'vim', 'clear'
+        'lang en', 'lang de', 'cv', 'print', 'sudo hire', 'coffee', 'vim', 'clear'
       ];
 
-      const QUICK_CHIPS = ['help', 'whoami', 'experience', 'skills', 'view arch', 'view bento', 'contact', 'sudo hire', 'clear'];
+      const QUICK_CHIPS = ['help', 'whoami', 'experience', 'skills', 'leadership', 'cv', 'view bento', 'sudo hire', 'clear'];
       const chipsWrap = document.getElementById('cli-chips');
       QUICK_CHIPS.forEach(cmd => {
         const b = document.createElement('button');
@@ -1775,9 +1898,11 @@
               <div><span style="color: var(--accent-cyan);">whoami</span> — Profile &amp; citizenship</div>
               <div><span style="color: var(--accent-cyan);">experience</span> — 18+ yr career timeline</div>
               <div><span style="color: var(--accent-cyan);">skills</span> — Tech &amp; leadership stack</div>
+              <div><span style="color: var(--accent-cyan);">leadership</span> — Management pillars &amp; OKRs</div>
               <div><span style="color: var(--accent-cyan);">articles</span> — Dev.to technical articles</div>
               <div><span style="color: var(--accent-cyan);">certs</span> — Education (ZAB) &amp; certs</div>
               <div><span style="color: var(--accent-cyan);">contact</span> — Email, phone, social</div>
+              <div><span style="color: var(--accent-cyan);">cv / print</span> — Print or Save PDF CV</div>
               <div><span style="color: var(--accent-cyan);">planets / open &lt;section&gt;</span> — Open modal</div>
               <div><span style="color: var(--accent-cyan);">view solar|arch|bento</span> — Switch mode</div>
               <div><span style="color: var(--accent-cyan);">theme dark|light|solar</span> — Set theme</div>
@@ -1799,6 +1924,16 @@
         if (cmd === 'skills') {
           const rows = Object.entries(STATIC_DATA.skills).map(([cat, list]) => `<div class="mb-1"><span style="color: var(--accent-dev);" class="font-semibold">${cat}:</span> <span class="text-theme-secondary">${list.join(' · ')}</span></div>`).join('');
           appendTerm(`<div class="pl-2.5 border-l-2 text-xs sm:text-[13px]" style="border-color: var(--accent-dev);">${rows}</div>`);
+          return;
+        }
+        if (cmd === 'leadership') {
+          const rows = t.leadershipPillars.map(p => `<div class="mb-1"><span style="color: var(--accent-solar);" class="font-semibold">${p.title}:</span> <span class="text-theme-secondary">${p.text}</span></div>`).join('');
+          appendTerm(`<div class="pl-2.5 border-l-2 text-xs sm:text-[13px]" style="border-color: var(--accent-solar);">${rows}</div>`);
+          return;
+        }
+        if (cmd === 'cv' || cmd === 'print') {
+          appendTerm(`<div style="color: var(--accent-dev);">Opening print dialog for localized PDF CV (${currentLang.toUpperCase()})...</div>`);
+          setTimeout(() => window.__triggerPrintCV(), 200);
           return;
         }
         if (cmd === 'articles') {
@@ -1955,10 +2090,10 @@
         node.className = 'planet-node pointer-events-auto absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none z-30';
         const ringMarkup = p.saturn ? '<span class="saturn-ring"></span>' : '';
         node.innerHTML = `
-          <div class="relative flex items-center justify-center">
+          <div class="planet-sphere-wrap relative flex items-center justify-center">
             <div class="planet-sphere ${p.colorClass}" style="width:${p.size}px; height:${p.size}px;">${ringMarkup}</div>
           </div>
-          <span class="planet-lbl mt-1.5 px-2 py-0.5 rounded-full border border-theme text-[10px] sm:text-[11px] font-semibold text-theme-primary whitespace-nowrap shadow-md backdrop-blur-md" style="background: var(--bg-elevated);"></span>
+          <span class="planet-lbl hidden sm:inline-block mt-1.5 px-2 py-0.5 rounded-full border border-theme text-[10px] sm:text-[11px] font-semibold text-theme-primary whitespace-nowrap shadow-md backdrop-blur-md" style="background: var(--bg-elevated);"></span>
         `;
         node.addEventListener('mouseenter', () => { p.paused = true; });
         node.addEventListener('mouseleave', () => { p.paused = false; });
@@ -1969,7 +2104,7 @@
 
         const dockBtn = document.createElement('button');
         dockBtn.type = 'button';
-        dockBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-theme text-[11px] sm:text-xs font-medium text-theme-primary hover:opacity-90 transition-all';
+        dockBtn.className = 'flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl border border-theme text-[10px] sm:text-xs font-medium text-theme-primary hover:opacity-90 transition-all';
         dockBtn.style.background = 'var(--bg-chip)';
         dockBtn.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0" style="background:${p.dot}; box-shadow: 0 0 6px ${p.dot};"></span><span class="dock-lbl"></span>`;
         dockBtn.addEventListener('mouseenter', () => { p.paused = true; p.el.classList.add('is-highlighted'); });
@@ -2317,6 +2452,11 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
               </div>
             </div>
+            <div class="pt-1 flex justify-end">
+              <button type="button" onclick="window.__triggerPrintCV()" class="px-4 py-2 rounded-xl font-bold text-xs text-slate-950 transition-opacity hover:opacity-90" style="background: var(--accent-solar);">
+                ${t.railPrint}
+              </button>
+            </div>
           </div>
         `;
       }
@@ -2367,7 +2507,6 @@
        * 14. BOOTSTRAP & RESIZE
        * ------------------------------------------------------------------- */
       window.addEventListener('resize', () => {
-        resizeEntryCanvas();
         resizeMatrixCanvas();
         resizeStarsCanvas();
       });
@@ -2376,12 +2515,12 @@
         applyTheme(currentTheme);
         applyLang(currentLang);
         updateModeButtons();
-        resizeEntryCanvas();
+        updateDevMobileTabs();
         resizeMatrixCanvas();
         resizeStarsCanvas();
         renderOrbitTracks();
+        renderPrintCV();
 
-        animateEntry();
         animateMatrix(0);
         animateStars();
         animateOrbits();
