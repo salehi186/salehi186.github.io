@@ -1,23 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aliakbar Salehi — Engineering Manager | Berlin</title>
-  <meta name="description"
-    content="Interactive portfolio of Aliakbar Salehi, Engineering Manager at SAP in Berlin, Germany. Explore via Matrix CLI Terminal or Interactive Solar System." />
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="Interactive portfolio of Aliakbar Salehi, Engineering Manager at SAP in Berlin, Germany. Explore via Matrix Terminal, Solar System, System Architecture Blueprint, or Executive Bento Dashboard." />
 
   <!-- Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -41,46 +33,53 @@
     :root,
     [data-theme="dark"] {
       --bg-base: #090c12;
-      --bg-elevated: rgba(16, 21, 32, 0.86);
-      --bg-header: rgba(10, 14, 22, 0.88);
+      --bg-elevated: rgba(16, 21, 32, 0.88);
+      --bg-header: rgba(10, 14, 22, 0.90);
       --bg-panel-glass: rgba(11, 16, 26, 0.72);
-      --bg-panel-header: rgba(15, 22, 35, 0.84);
-      --bg-modal: rgba(14, 19, 31, 0.94);
-      --bg-card: rgba(17, 23, 36, 0.82);
-      --bg-chip: rgba(30, 41, 59, 0.72);
+      --bg-panel-header: rgba(15, 22, 35, 0.86);
+      --bg-modal: rgba(14, 19, 31, 0.96);
+      --bg-card: rgba(17, 23, 36, 0.84);
+      --bg-chip: rgba(30, 41, 59, 0.74);
       --border-subtle: rgba(148, 163, 184, 0.18);
-      --border-strong: rgba(148, 163, 184, 0.32);
+      --border-strong: rgba(148, 163, 184, 0.34);
       --text-primary: #f1f5f9;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --accent-dev: #10b981;
-      --accent-dev-soft: rgba(16, 185, 129, 0.14);
+      --accent-dev-soft: rgba(16, 185, 129, 0.15);
       --accent-solar: #f59e0b;
-      --accent-solar-soft: rgba(245, 158, 11, 0.14);
+      --accent-solar-soft: rgba(245, 158, 11, 0.15);
+      --accent-arch: #38bdf8;
+      --accent-arch-soft: rgba(56, 189, 248, 0.15);
+      --accent-bento: #a78bfa;
+      --accent-bento-soft: rgba(167, 139, 250, 0.15);
       --accent-cyan: #22d3ee;
-      --orbit-stroke: rgba(148, 163, 184, 0.18);
-      --grid-line: rgba(148, 163, 184, 0.045);
-      /* Code syntax */
+      --orbit-stroke: rgba(148, 163, 184, 0.20);
+      --grid-line: rgba(148, 163, 184, 0.05);
+      --bp-grid: rgba(56, 189, 248, 0.08);
+      --emblem-core-bg: radial-gradient(circle at 35% 35%, #1e293b 0%, #090c12 100%);
+      --emblem-ring-1: rgba(56, 189, 248, 0.65);
+      --emblem-ring-2: rgba(16, 185, 129, 0.55);
+      --emblem-glow: rgba(56, 189, 248, 0.38);
       --syn-kw: #38bdf8;
       --syn-type: #fbbf24;
       --syn-key: #7dd3fc;
       --syn-str: #34d399;
       --syn-num: #f472b6;
       --syn-comment: #64748b;
-      --syn-punct: #94a3b8;
     }
 
     [data-theme="light"] {
       --bg-base: #f1f5f9;
-      --bg-elevated: rgba(255, 255, 255, 0.88);
-      --bg-header: rgba(255, 255, 255, 0.90);
+      --bg-elevated: rgba(255, 255, 255, 0.90);
+      --bg-header: rgba(255, 255, 255, 0.92);
       --bg-panel-glass: rgba(255, 255, 255, 0.74);
-      --bg-panel-header: rgba(241, 245, 249, 0.88);
-      --bg-modal: rgba(255, 255, 255, 0.96);
-      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-panel-header: rgba(241, 245, 249, 0.90);
+      --bg-modal: rgba(255, 255, 255, 0.97);
+      --bg-card: rgba(255, 255, 255, 0.90);
       --bg-chip: rgba(226, 232, 240, 0.85);
       --border-subtle: rgba(15, 23, 42, 0.12);
-      --border-strong: rgba(15, 23, 42, 0.24);
+      --border-strong: rgba(15, 23, 42, 0.25);
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
@@ -88,30 +87,37 @@
       --accent-dev-soft: rgba(5, 150, 105, 0.12);
       --accent-solar: #d97706;
       --accent-solar-soft: rgba(217, 119, 6, 0.12);
+      --accent-arch: #0284c7;
+      --accent-arch-soft: rgba(2, 132, 199, 0.12);
+      --accent-bento: #7c3aed;
+      --accent-bento-soft: rgba(124, 58, 237, 0.12);
       --accent-cyan: #0284c7;
       --orbit-stroke: rgba(15, 23, 42, 0.18);
       --grid-line: rgba(15, 23, 42, 0.05);
-      /* Code syntax */
+      --bp-grid: rgba(2, 132, 199, 0.08);
+      --emblem-core-bg: radial-gradient(circle at 35% 35%, #ffffff 0%, #e2e8f0 100%);
+      --emblem-ring-1: rgba(2, 132, 199, 0.65);
+      --emblem-ring-2: rgba(5, 150, 105, 0.55);
+      --emblem-glow: rgba(2, 132, 199, 0.26);
       --syn-kw: #0284c7;
       --syn-type: #b45309;
       --syn-key: #1d4ed8;
       --syn-str: #047857;
       --syn-num: #be185d;
       --syn-comment: #64748b;
-      --syn-punct: #475569;
     }
 
     [data-theme="solar"] {
       --bg-base: #130d08;
-      --bg-elevated: rgba(29, 20, 12, 0.86);
-      --bg-header: rgba(22, 14, 8, 0.90);
-      --bg-panel-glass: rgba(26, 17, 10, 0.70);
-      --bg-panel-header: rgba(36, 23, 13, 0.84);
-      --bg-modal: rgba(28, 19, 11, 0.95);
-      --bg-card: rgba(34, 22, 13, 0.84);
-      --bg-chip: rgba(68, 44, 22, 0.65);
+      --bg-elevated: rgba(29, 20, 12, 0.88);
+      --bg-header: rgba(22, 14, 8, 0.92);
+      --bg-panel-glass: rgba(26, 17, 10, 0.72);
+      --bg-panel-header: rgba(36, 23, 13, 0.86);
+      --bg-modal: rgba(28, 19, 11, 0.96);
+      --bg-card: rgba(34, 22, 13, 0.86);
+      --bg-chip: rgba(68, 44, 22, 0.68);
       --border-subtle: rgba(245, 158, 11, 0.22);
-      --border-strong: rgba(251, 191, 36, 0.42);
+      --border-strong: rgba(251, 191, 36, 0.44);
       --text-primary: #fef3c7;
       --text-secondary: #d6b88d;
       --text-muted: #a1825a;
@@ -119,30 +125,32 @@
       --accent-dev-soft: rgba(245, 158, 11, 0.16);
       --accent-solar: #fb923c;
       --accent-solar-soft: rgba(251, 146, 60, 0.18);
+      --accent-arch: #fcd34d;
+      --accent-arch-soft: rgba(252, 211, 77, 0.16);
+      --accent-bento: #fb7185;
+      --accent-bento-soft: rgba(251, 113, 133, 0.16);
       --accent-cyan: #fcd34d;
-      --orbit-stroke: rgba(251, 191, 36, 0.22);
+      --orbit-stroke: rgba(251, 191, 36, 0.24);
       --grid-line: rgba(251, 191, 36, 0.055);
-      /* Code syntax */
+      --bp-grid: rgba(251, 191, 36, 0.09);
+      --emblem-core-bg: radial-gradient(circle at 35% 35%, #451a03 0%, #130d08 100%);
+      --emblem-ring-1: rgba(251, 191, 36, 0.75);
+      --emblem-ring-2: rgba(251, 146, 60, 0.65);
+      --emblem-glow: rgba(245, 158, 11, 0.45);
       --syn-kw: #fb923c;
       --syn-type: #fde047;
       --syn-key: #fdba74;
       --syn-str: #a3e635;
       --syn-num: #f472b6;
       --syn-comment: #9a7b56;
-      --syn-punct: #d6b88d;
     }
 
     /* =====================================================================
      * ZERO-SCROLL VIEWPORT LOCK & BASE STYLES
      * ===================================================================== */
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
-    html,
-    body {
+    html, body {
       margin: 0;
       padding: 0;
       width: 100%;
@@ -179,92 +187,115 @@
       overflow: hidden;
       width: 100%;
     }
-
-    .view-hidden {
-      display: none !important;
-    }
-
+    .view-hidden { display: none !important; }
     .view-active {
       display: flex !important;
+      animation: viewFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: scale(0.992); }
+      to { opacity: 1; transform: scale(1); }
     }
 
-    /* Subtle Internal Scrollbars (IDE / Terminal / Modal only) */
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
+    /* Internal Scrollbars */
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
 
-    .custom-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: var(--border-strong);
-      border-radius: 9999px;
-    }
-
-    /* Theme-aware surface helpers */
+    /* Surface Helpers */
     .surface-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
-
     .surface-glass-dev {
       background: var(--bg-panel-glass);
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
     }
-
     .surface-panel-header {
       background: var(--bg-panel-header);
       border-bottom: 1px solid var(--border-subtle);
     }
+    .text-theme-primary { color: var(--text-primary); }
+    .text-theme-secondary { color: var(--text-secondary); }
+    .text-theme-muted { color: var(--text-muted); }
+    .border-theme { border-color: var(--border-subtle); }
 
-    .text-theme-primary {
-      color: var(--text-primary);
-    }
-
-    .text-theme-secondary {
-      color: var(--text-secondary);
-    }
-
-    .text-theme-muted {
-      color: var(--text-muted);
-    }
-
-    .border-theme {
-      border-color: var(--border-subtle);
-    }
-
-    /* Background Grid */
+    /* Grids */
     .bg-grid-pattern {
       background-image:
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 42px 42px;
+      background-size: 40px 40px;
+    }
+    .bg-blueprint-grid {
+      background-image:
+        linear-gradient(to right, var(--bp-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bp-grid) 1px, transparent 1px);
+      background-size: 32px 32px;
     }
 
-    /* Entry Cards Hover */
+    /* =====================================================================
+     * FUTURISTIC GEOMETRIC 'AS' REACTOR EMBLEM (NO PHOTO)
+     * ===================================================================== */
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes corePulse {
+      0%, 100% { box-shadow: 0 0 22px var(--emblem-glow), inset 0 0 14px var(--emblem-glow); }
+      50% { box-shadow: 0 0 38px var(--emblem-glow), inset 0 0 22px var(--emblem-glow); }
+    }
+    .as-emblem {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      user-select: none;
+    }
+    .as-emblem-core {
+      position: relative;
+      z-index: 2;
+      width: 74%;
+      height: 74%;
+      border-radius: 9999px;
+      background: var(--emblem-core-bg);
+      border: 1.5px solid var(--emblem-ring-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: corePulse 4s ease-in-out infinite;
+    }
+    .as-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 1.5px dashed var(--emblem-ring-1);
+      animation: spinCW 20s linear infinite;
+      pointer-events: none;
+    }
+    .as-ring-inner {
+      position: absolute;
+      inset: 7%;
+      border-radius: 9999px;
+      border: 1.5px solid transparent;
+      border-top-color: var(--emblem-ring-2);
+      border-bottom-color: var(--emblem-ring-2);
+      animation: spinCCW 11s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Entry Cards */
     .entry-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
     }
-
-    .entry-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .entry-card-dev:hover {
-      border-color: var(--accent-dev);
-      box-shadow: 0 18px 40px -14px rgba(16, 185, 129, 0.28);
-    }
-
-    .entry-card-solar:hover {
-      border-color: var(--accent-solar);
-      box-shadow: 0 18px 40px -14px rgba(245, 158, 11, 0.28);
-    }
+    .entry-card:hover { transform: translateY(-3px); }
+    .entry-card-dev:hover { border-color: var(--accent-dev); box-shadow: 0 14px 32px -12px rgba(16, 185, 129, 0.30); }
+    .entry-card-solar:hover { border-color: var(--accent-solar); box-shadow: 0 14px 32px -12px rgba(245, 158, 11, 0.30); }
+    .entry-card-arch:hover { border-color: var(--accent-arch); box-shadow: 0 14px 32px -12px rgba(56, 189, 248, 0.30); }
+    .entry-card-bento:hover { border-color: var(--accent-bento); box-shadow: 0 14px 32px -12px rgba(167, 139, 250, 0.30); }
 
     /* =====================================================================
      * COMPACT IDE CODE STYLES (VS Code-like tight line spacing)
@@ -276,7 +307,6 @@
       margin: 0;
       padding: 10px 12px;
     }
-
     .code-line {
       display: flex;
       align-items: baseline;
@@ -285,12 +315,7 @@
       margin: 0;
       padding: 0;
     }
-
-    .code-line:hover {
-      background: rgba(148, 163, 184, 0.08);
-      border-radius: 3px;
-    }
-
+    .code-line:hover { background: rgba(148, 163, 184, 0.08); border-radius: 3px; }
     .code-ln {
       width: 26px;
       flex-shrink: 0;
@@ -302,69 +327,22 @@
       line-height: 1.38;
       font-size: 11px;
     }
+    .code-text { white-space: pre; line-height: 1.38; margin: 0; padding: 0; color: var(--text-primary); }
+    .syn-kw { color: var(--syn-kw); font-weight: 600; }
+    .syn-type { color: var(--syn-type); }
+    .syn-key { color: var(--syn-key); }
+    .syn-str { color: var(--syn-str); }
+    .syn-num { color: var(--syn-num); }
+    .syn-comment { color: var(--syn-comment); font-style: italic; }
 
-    .code-text {
-      white-space: pre;
-      line-height: 1.38;
-      margin: 0;
-      padding: 0;
-      color: var(--text-primary);
-    }
-
-    .syn-kw {
-      color: var(--syn-kw);
-      font-weight: 600;
-    }
-
-    .syn-type {
-      color: var(--syn-type);
-    }
-
-    .syn-key {
-      color: var(--syn-key);
-    }
-
-    .syn-str {
-      color: var(--syn-str);
-    }
-
-    .syn-num {
-      color: var(--syn-num);
-    }
-
-    .syn-comment {
-      color: var(--syn-comment);
-      font-style: italic;
-    }
-
-    .syn-punct {
-      color: var(--syn-punct);
-    }
-
-    /* Portrait Glow */
-    @keyframes portraitPulse {
-
-      0%,
-      100% {
-        box-shadow: 0 0 22px rgba(245, 158, 11, 0.42), 0 0 48px rgba(16, 185, 129, 0.18);
-      }
-
-      50% {
-        box-shadow: 0 0 34px rgba(245, 158, 11, 0.65), 0 0 70px rgba(99, 102, 241, 0.28);
-      }
-    }
-
-    .sun-glow {
-      animation: portraitPulse 4.5s ease-in-out infinite;
-    }
-
-    /* 3D Shaded Planets */
+    /* =====================================================================
+     * 3D SHADED PLANETS & SATURN RING
+     * ===================================================================== */
     .planet-sphere {
       border-radius: 9999px;
       position: relative;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     }
-
     .planet-sphere::after {
       content: '';
       position: absolute;
@@ -373,43 +351,16 @@
       background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(0, 0, 0, 0.52) 100%);
       pointer-events: none;
     }
-
     .planet-node:hover .planet-sphere,
-    .planet-node.is-highlighted .planet-sphere {
-      transform: scale(1.26);
-    }
+    .planet-node.is-highlighted .planet-sphere { transform: scale(1.26); }
 
-    .planet-amber {
-      background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b 55%, #92400e 100%);
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.55);
-    }
+    .planet-amber { background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b 55%, #92400e 100%); box-shadow: 0 0 18px rgba(245, 158, 11, 0.55); }
+    .planet-sapphire { background: radial-gradient(circle at 35% 35%, #93c5fd, #2563eb 55%, #1e3a8a 100%); box-shadow: 0 0 18px rgba(59, 130, 246, 0.55); }
+    .planet-emerald { background: radial-gradient(circle at 35% 35%, #6ee7b7, #10b981 55%, #065f46 100%); box-shadow: 0 0 18px rgba(16, 185, 129, 0.55); }
+    .planet-violet { background: radial-gradient(circle at 35% 35%, #d8b4fe, #8b5cf6 55%, #4c1d95 100%); box-shadow: 0 0 18px rgba(139, 92, 246, 0.55); }
+    .planet-coral { background: radial-gradient(circle at 35% 35%, #fda4af, #f43f5e 55%, #881337 100%); box-shadow: 0 0 18px rgba(244, 63, 94, 0.55); }
+    .planet-cyan { background: radial-gradient(circle at 35% 35%, #cffafe, #06b6d4 55%, #164e63 100%); box-shadow: 0 0 18px rgba(6, 182, 212, 0.55); }
 
-    .planet-sapphire {
-      background: radial-gradient(circle at 35% 35%, #93c5fd, #2563eb 55%, #1e3a8a 100%);
-      box-shadow: 0 0 18px rgba(59, 130, 246, 0.55);
-    }
-
-    .planet-emerald {
-      background: radial-gradient(circle at 35% 35%, #6ee7b7, #10b981 55%, #065f46 100%);
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
-    }
-
-    .planet-violet {
-      background: radial-gradient(circle at 35% 35%, #d8b4fe, #8b5cf6 55%, #4c1d95 100%);
-      box-shadow: 0 0 18px rgba(139, 92, 246, 0.55);
-    }
-
-    .planet-coral {
-      background: radial-gradient(circle at 35% 35%, #fda4af, #f43f5e 55%, #881337 100%);
-      box-shadow: 0 0 18px rgba(244, 63, 94, 0.55);
-    }
-
-    .planet-cyan {
-      background: radial-gradient(circle at 35% 35%, #cffafe, #06b6d4 55%, #164e63 100%);
-      box-shadow: 0 0 18px rgba(6, 182, 212, 0.55);
-    }
-
-    /* Saturn-style tilted ring for Contact planet */
     .saturn-ring {
       position: absolute;
       top: 50%;
@@ -423,60 +374,43 @@
       pointer-events: none;
     }
 
-    /* Modal Transition */
-    .modal-backdrop {
-      transition: opacity 0.24s ease;
+    /* =====================================================================
+     * SYSTEM ARCHITECTURE BLUEPRINT ANIMATIONS
+     * ===================================================================== */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -28; }
     }
+    .arch-edge {
+      transition: opacity 0.22s ease, stroke-width 0.22s ease, stroke 0.22s ease;
+    }
+    .arch-edge-active {
+      stroke-dasharray: 6 8;
+      animation: dashFlow 0.9s linear infinite;
+    }
+    .arch-node {
+      transition: transform 0.2s ease, opacity 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .arch-node:hover { transform: translate(-50%, -50%) scale(1.04); }
+    .arch-node.is-dimmed { opacity: 0.28; }
+    .arch-node.is-selected { box-shadow: 0 0 0 2px var(--accent-arch), 0 10px 26px -6px rgba(56, 189, 248, 0.4); }
 
+    /* Modal Transition */
+    .modal-backdrop { transition: opacity 0.24s ease; }
     .modal-panel {
       background: var(--bg-modal);
       border: 1px solid var(--border-strong);
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
     }
-
-    .modal-closed {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .modal-closed .modal-panel {
-      transform: scale(0.94) translateY(10px);
-      opacity: 0;
-    }
-
-    .modal-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal-open .modal-panel {
-      transform: scale(1) translateY(0);
-      opacity: 1;
-    }
-
-    /* Slow spin icon */
-    @keyframes slowSpin {
-      from {
-        transform: rotate(0deg);
-      }
-
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .spin-slow {
-      animation: slowSpin 14s linear infinite;
-    }
+    .modal-closed { opacity: 0; pointer-events: none; }
+    .modal-closed .modal-panel { transform: scale(0.94) translateY(10px); opacity: 0; }
+    .modal-open { opacity: 1; pointer-events: auto; }
+    .modal-open .modal-panel { transform: scale(1) translateY(0); opacity: 1; }
   </style>
 </head>
-
 <body>
 
-  <!-- Toast Notification (no alert/confirm) -->
-  <div id="toast"
-    class="fixed bottom-5 right-5 z-[100] px-3.5 py-2 rounded-xl border border-theme text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md transition-all duration-300 opacity-0 translate-y-3 pointer-events-none flex items-center gap-2"
-    style="background: var(--bg-modal); color: var(--text-primary);">
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] px-3.5 py-2 rounded-xl border border-theme text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md transition-all duration-300 opacity-0 translate-y-3 pointer-events-none flex items-center gap-2" style="background: var(--bg-modal); color: var(--text-primary);">
     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
     <span id="toast-msg">Copied</span>
   </div>
@@ -484,162 +418,138 @@
   <!-- ===================================================================== -->
   <!-- FIXED 56PX TOP NAVIGATION BAR                                         -->
   <!-- ===================================================================== -->
-  <header id="top-nav" class="px-3 sm:px-5 flex items-center justify-between gap-2">
-    <!-- Brand / Home Button -->
-    <button id="btn-nav-home" type="button"
-      class="flex items-center gap-2.5 group focus:outline-none rounded-xl px-1.5 py-1 hover:bg-slate-500/10 transition-colors">
-      <div
-        class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 via-emerald-400 to-cyan-500 flex items-center justify-center text-xs font-extrabold text-slate-950 shadow-md shrink-0">
+  <header id="top-nav" class="px-2.5 sm:px-5 flex items-center justify-between gap-2">
+    <!-- Left: Brand / Home Button -->
+    <button id="btn-nav-home" type="button" class="flex items-center gap-2 group focus:outline-none rounded-xl px-1.5 py-1 hover:bg-slate-500/10 transition-colors shrink-0">
+      <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-mono text-[11px] font-extrabold border" style="background: var(--emblem-core-bg); border-color: var(--emblem-ring-1); color: var(--text-primary);">
         AS
       </div>
-      <div class="text-left leading-tight hidden sm:block">
-        <div class="text-xs sm:text-sm font-bold text-theme-primary group-hover:text-emerald-400 transition-colors">
-          Aliakbar Salehi</div>
+      <div class="text-left leading-tight hidden md:block">
+        <div class="font-mono text-xs font-bold tracking-wide text-theme-primary group-hover:text-sky-400 transition-colors">AS // ALIAKBAR SALEHI</div>
         <div id="nav-subtitle" class="text-[10px] text-theme-secondary">Engineering Manager · Berlin</div>
       </div>
     </button>
 
-    <!-- Center/Right Controls: Mode Switcher + Theme Switcher + Language Switcher -->
-    <div class="flex items-center gap-1.5 sm:gap-2.5">
-      <!-- Mode Switcher (Dev / Solar) -->
-      <div class="flex items-center p-0.5 rounded-xl border border-theme" style="background: var(--bg-chip);">
-        <button id="btn-mode-dev" type="button"
-          class="font-mono text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-lg transition-all">
-          &gt;_ Dev
-        </button>
-        <button id="btn-mode-solar" type="button"
-          class="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-lg transition-all">
-          &#9737; Solar
-        </button>
-      </div>
+    <!-- Center: 4-Mode View Switcher Pills -->
+    <nav id="nav-mode-switcher" class="flex items-center p-0.5 rounded-xl border border-theme overflow-x-auto max-w-[52vw] sm:max-w-none" style="background: var(--bg-chip);" aria-label="View Modes">
+      <button data-view-btn="dev" type="button" class="mode-btn font-mono text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg transition-all whitespace-nowrap">&gt;_ Dev</button>
+      <button data-view-btn="solar" type="button" class="mode-btn text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg transition-all whitespace-nowrap">&#9737; Solar</button>
+      <button data-view-btn="arch" type="button" class="mode-btn text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg transition-all whitespace-nowrap">&#9672; Arch</button>
+      <button data-view-btn="bento" type="button" class="mode-btn text-[11px] font-semibold px-2 sm:px-2.5 py-1 rounded-lg transition-all whitespace-nowrap">&#9638; Bento</button>
+    </nav>
 
-      <!-- Global Theme Switcher (Dark / Light / Solar) -->
-      <div class="flex items-center p-0.5 rounded-xl border border-theme" style="background: var(--bg-chip);"
-        role="group" aria-label="Theme Switcher">
-        <button data-theme-btn="dark" type="button"
-          class="theme-btn text-[11px] font-medium px-2 py-1 rounded-lg transition-all">Dark</button>
-        <button data-theme-btn="light" type="button"
-          class="theme-btn text-[11px] font-medium px-2 py-1 rounded-lg transition-all">Light</button>
-        <button data-theme-btn="solar" type="button"
-          class="theme-btn text-[11px] font-medium px-2 py-1 rounded-lg transition-all">Solar</button>
+    <!-- Right: Global Theme Switcher + Language Toggle -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <div class="hidden sm:flex items-center p-0.5 rounded-xl border border-theme" style="background: var(--bg-chip);" role="group" aria-label="Theme">
+        <button data-theme-btn="dark" type="button" class="theme-btn text-[11px] font-medium px-2 py-1 rounded-lg transition-all">Dark</button>
+        <button data-theme-btn="light" type="button" class="theme-btn text-[11px] font-medium px-2 py-1 rounded-lg transition-all">Light</button>
+        <button data-theme-btn="solar" type="button" class="theme-btn text-[11px] font-medium px-2 py-1 rounded-lg transition-all">Solar</button>
       </div>
+      <!-- Compact mobile theme cycle -->
+      <button id="btn-theme-cycle-mobile" type="button" class="sm:hidden text-[11px] font-semibold px-2 py-1 rounded-lg border border-theme text-theme-primary" style="background: var(--bg-chip);">
+        Theme
+      </button>
 
-      <!-- Language Switcher (EN / DE) -->
-      <div class="flex items-center p-0.5 rounded-xl border border-theme" style="background: var(--bg-chip);"
-        role="group" aria-label="Language Switcher">
-        <button data-lang-btn="en" type="button"
-          class="lang-btn text-[11px] font-bold px-2 py-1 rounded-lg transition-all">EN</button>
-        <button data-lang-btn="de" type="button"
-          class="lang-btn text-[11px] font-bold px-2 py-1 rounded-lg transition-all">DE</button>
+      <div class="flex items-center p-0.5 rounded-xl border border-theme" style="background: var(--bg-chip);" role="group" aria-label="Language">
+        <button data-lang-btn="en" type="button" class="lang-btn text-[11px] font-bold px-2 py-1 rounded-lg transition-all">EN</button>
+        <button data-lang-btn="de" type="button" class="lang-btn text-[11px] font-bold px-2 py-1 rounded-lg transition-all">DE</button>
       </div>
     </div>
   </header>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: ENTRY SCREEN                                                  -->
+  <!-- VIEW 0: ANIMATED ENTRY SCREEN (2x2 GRID)                              -->
   <!-- ===================================================================== -->
   <section id="entryView" class="app-view view-active flex-col items-center justify-center px-4 py-3">
     <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
     <canvas id="entry-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
-    <div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
-      <!-- Glowing Portrait -->
-      <div
-        class="sun-glow w-20 h-20 sm:w-24 sm:h-24 rounded-full p-0.5 bg-gradient-to-tr from-amber-400 via-emerald-400 to-cyan-400 mb-3 sm:mb-4 overflow-hidden shrink-0">
-        <div class="w-full h-full rounded-full overflow-hidden flex items-center justify-center bg-slate-900">
-          <img src="https://salehi186.github.io/images/portrait.jpg" alt="Aliakbar Salehi"
-            class="w-full h-full object-cover"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div
-            class="hidden w-full h-full items-center justify-center text-2xl font-extrabold text-amber-300 bg-slate-900">
-            AS</div>
+    <div class="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center">
+      <!-- Futuristic Geometric AS Monogram Emblem (NO PHOTO) -->
+      <div class="as-emblem w-20 h-20 sm:w-24 sm:h-24 mb-2.5 sm:mb-3 shrink-0">
+        <div class="as-ring-outer"></div>
+        <div class="as-ring-inner"></div>
+        <div class="as-emblem-core">
+          <span class="font-mono text-2xl sm:text-3xl font-extrabold tracking-tighter bg-gradient-to-br from-sky-400 via-emerald-400 to-amber-400 bg-clip-text text-transparent">AS</span>
         </div>
       </div>
 
-      <!-- Identity & Headline -->
-      <div
-        class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme text-[11px] sm:text-xs font-medium text-theme-secondary mb-2"
-        style="background: var(--bg-elevated);">
+      <!-- Identity Badge & Prompt -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-theme text-[11px] sm:text-xs font-medium text-theme-secondary mb-1.5" style="background: var(--bg-elevated);">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="entry-badge">Aliakbar Salehi · Engineering Manager · Berlin, Germany</span>
+        <span id="entry-badge">Aliakbar Salehi · Engineering Manager @ SAP · Berlin, Germany</span>
       </div>
 
-      <h1 id="entry-title"
-        class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-theme-primary mb-2">
-        Who is exploring today?
+      <h1 id="entry-title" class="text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-theme-primary mb-1.5">
+        Who's visiting? Choose your experience
       </h1>
-      <p id="entry-desc" class="text-xs sm:text-sm text-theme-secondary max-w-xl mb-5 sm:mb-7 leading-relaxed">
-        Choose your preferred mode to explore 17+ years of software engineering, technical leadership, and cloud
-        architecture.
+      <p id="entry-desc" class="text-xs sm:text-sm text-theme-secondary max-w-2xl mb-4 sm:mb-5">
+        Explore 18+ years of software engineering, technical leadership, and cloud architecture across four interactive modes.
       </p>
 
-      <!-- Two Interactive Entry Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 w-full text-left">
-        <!-- Card 1: Developer / Engineer -->
-        <button id="btn-enter-dev" type="button"
-          class="entry-card entry-card-dev surface-card group rounded-2xl p-5 sm:p-6 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-emerald-400/70">
+      <!-- 2x2 Interactive Mode Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 w-full text-left">
+        <!-- 1. Developer / Engineer -->
+        <button data-enter-view="dev" type="button" class="entry-card entry-card-dev surface-card group rounded-2xl p-4 sm:p-5 flex flex-col justify-between focus:outline-none">
           <div>
-            <div class="flex items-center justify-between mb-3.5">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center border"
-                style="background: var(--accent-dev-soft); border-color: var(--accent-dev); color: var(--accent-dev);">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md border"
-                style="background: var(--accent-dev-soft); border-color: var(--accent-dev); color: var(--accent-dev);">
-                ./terminal.sh
-              </span>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md border" style="background: var(--accent-dev-soft); border-color: var(--accent-dev); color: var(--accent-dev);">&gt;_ CLI / IDE</span>
+              <span class="font-mono text-[11px] text-theme-muted">./terminal.sh</span>
             </div>
-            <h2 id="card-dev-title" class="text-lg sm:text-xl font-bold text-theme-primary mb-1">Developer / Engineer
-            </h2>
-            <p id="card-dev-sub" class="font-mono text-xs mb-2" style="color: var(--accent-dev);">Matrix IDE &amp;
-              Interactive CLI Terminal</p>
-            <p id="card-dev-desc" class="text-xs sm:text-sm text-theme-secondary leading-relaxed">
-              Inspect TypeScript profile specs over live Matrix rain, run shell commands, warp to planets, and uncover
-              easter eggs.
-            </p>
+            <h2 id="card-dev-title" class="text-base sm:text-lg font-bold text-theme-primary">Developer / Engineer</h2>
+            <p id="card-dev-desc" class="text-xs text-theme-secondary mt-1 leading-relaxed">Matrix rain, compact TypeScript IDE, interactive shell commands, and developer easter eggs.</p>
           </div>
-          <div
-            class="mt-4 pt-3 border-t border-theme flex items-center justify-between text-xs font-mono text-theme-secondary">
-            <span>&gt; init --mode=dev</span>
-            <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
+          <div class="mt-3 pt-2 border-t border-theme flex items-center justify-between font-mono text-[11px] text-theme-muted">
+            <span>init --mode=dev</span>
+            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
           </div>
         </button>
 
-        <!-- Card 2: Manager / HR / Visitor -->
-        <button id="btn-enter-solar" type="button"
-          class="entry-card entry-card-solar surface-card group rounded-2xl p-5 sm:p-6 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-amber-400/70">
+        <!-- 2. Solar Explorer -->
+        <button data-enter-view="solar" type="button" class="entry-card entry-card-solar surface-card group rounded-2xl p-4 sm:p-5 flex flex-col justify-between focus:outline-none">
           <div>
-            <div class="flex items-center justify-between mb-3.5">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center border"
-                style="background: var(--accent-solar-soft); border-color: var(--accent-solar); color: var(--accent-solar);">
-                <svg class="w-6 h-6 spin-slow" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="2.8" fill="currentColor" />
-                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-25 12 12)" />
-                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(35 12 12)" />
-                </svg>
-              </div>
-              <span id="card-solar-tag"
-                class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-md border"
-                style="background: var(--accent-solar-soft); border-color: var(--accent-solar); color: var(--accent-solar);">
-                Visual Explorer
-              </span>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md border" style="background: var(--accent-solar-soft); border-color: var(--accent-solar); color: var(--accent-solar);">&#9737; ORBITAL</span>
+              <span class="font-mono text-[11px] text-theme-muted">6 Planets</span>
             </div>
-            <h2 id="card-solar-title" class="text-lg sm:text-xl font-bold text-theme-primary mb-1">Manager / HR /
-              Visitor</h2>
-            <p id="card-solar-sub" class="text-xs font-semibold mb-2" style="color: var(--accent-solar);">Interactive
-              Solar System</p>
-            <p id="card-solar-desc" class="text-xs sm:text-sm text-theme-secondary leading-relaxed">
-              Navigate an animated orbital view of leadership impact, SAP &amp; Klarna milestones, skills, Dev.to
-              articles, and contact links.
-            </p>
+            <h2 id="card-solar-title" class="text-base sm:text-lg font-bold text-theme-primary">Solar Explorer</h2>
+            <p id="card-solar-desc" class="text-xs text-theme-secondary mt-1 leading-relaxed">Interactive 3D-styled orbital system around the glowing AS core with rich detail modals.</p>
           </div>
-          <div
-            class="mt-4 pt-3 border-t border-theme flex items-center justify-between text-xs font-medium text-theme-secondary">
+          <div class="mt-3 pt-2 border-t border-theme flex items-center justify-between text-[11px] font-medium text-theme-muted">
             <span id="card-solar-cta">Enter Orbital View</span>
-            <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
+            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </div>
+        </button>
+
+        <!-- 3. System Architecture -->
+        <button data-enter-view="arch" type="button" class="entry-card entry-card-arch surface-card group rounded-2xl p-4 sm:p-5 flex flex-col justify-between focus:outline-none">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md border" style="background: var(--accent-arch-soft); border-color: var(--accent-arch); color: var(--accent-arch);">&#9672; BLUEPRINT</span>
+              <span class="font-mono text-[11px] text-theme-muted">Node Graph</span>
+            </div>
+            <h2 id="card-arch-title" class="text-base sm:text-lg font-bold text-theme-primary">System Architecture</h2>
+            <p id="card-arch-desc" class="text-xs text-theme-secondary mt-1 leading-relaxed">Interactive technical blueprint mapping leadership, SAP BTP, AWS, and career layers with live inspector.</p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-theme flex items-center justify-between text-[11px] font-medium text-theme-muted">
+            <span id="card-arch-cta">Inspect Blueprint</span>
+            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </div>
+        </button>
+
+        <!-- 4. Executive Bento -->
+        <button data-enter-view="bento" type="button" class="entry-card entry-card-bento surface-card group rounded-2xl p-4 sm:p-5 flex flex-col justify-between focus:outline-none">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md border" style="background: var(--accent-bento-soft); border-color: var(--accent-bento); color: var(--accent-bento);">&#9638; EXECUTIVE</span>
+              <span class="font-mono text-[11px] text-theme-muted">10s Scan</span>
+            </div>
+            <h2 id="card-bento-title" class="text-base sm:text-lg font-bold text-theme-primary">Executive Bento</h2>
+            <p id="card-bento-desc" class="text-xs text-theme-secondary mt-1 leading-relaxed">High-signal management dashboard for CTOs, VPs &amp; HR: impact metrics, timeline, stack &amp; contact at a glance.</p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-theme flex items-center justify-between text-[11px] font-medium text-theme-muted">
+            <span id="card-bento-cta">Open Dashboard</span>
+            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
           </div>
         </button>
       </div>
@@ -647,135 +557,107 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: DEVELOPER MODE (Matrix Canvas + Frosted IDE + CLI Terminal)   -->
+  <!-- VIEW 1: DEVELOPER / TERMINAL MODE                                     -->
   <!-- ===================================================================== -->
   <section id="devView" class="app-view view-hidden flex-col p-2.5 sm:p-4">
-    <!-- Matrix Rain Canvas -->
     <canvas id="matrix-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <!-- Two-Column Responsive Grid locked to viewport -->
-    <div
-      class="relative z-10 flex-1 min-h-0 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
-
-      <!-- Left Column: IDE Panel (aliakbar.profile.ts) -->
+    <div class="relative z-10 flex-1 min-h-0 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
+      <!-- Left Panel: TypeScript IDE -->
       <div class="lg:col-span-5 surface-glass-dev rounded-2xl shadow-2xl flex flex-col min-h-0 overflow-hidden">
-        <!-- IDE Header -->
-        <div class="surface-panel-header px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
+        <div class="surface-panel-header px-3 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full bg-rose-500/85 shrink-0"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-amber-400/85 shrink-0"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/85 shrink-0"></span>
-            <span class="ml-1.5 font-mono text-xs font-semibold text-theme-primary truncate">aliakbar.profile.ts</span>
+            <span class="ml-1 font-mono text-xs font-semibold text-theme-primary truncate">aliakbar.profile.ts</span>
           </div>
-          <button id="btn-replay-decrypt" type="button"
-            class="font-mono text-[11px] px-2 py-0.5 rounded-md border border-theme text-theme-secondary hover:text-theme-primary transition-colors shrink-0">
-            [decrypt]
-          </button>
+          <div class="flex items-center gap-1.5">
+            <!-- Matrix Speed Toggle -->
+            <button id="btn-matrix-speed" type="button" class="font-mono text-[10px] px-2 py-0.5 rounded-md border border-theme text-theme-secondary hover:text-theme-primary transition-colors">
+              Matrix: Calm
+            </button>
+            <!-- Terminal Accent Toggle -->
+            <button id="btn-term-accent" type="button" class="font-mono text-[10px] px-2 py-0.5 rounded-md border border-theme text-theme-secondary hover:text-theme-primary transition-colors">
+              Accent: Green
+            </button>
+          </div>
         </div>
 
-        <!-- IDE Compact Code Body (Internal Scroll Only) -->
         <div id="ide-code-container" class="flex-1 min-h-0 overflow-auto custom-scroll"></div>
 
-        <!-- Compact Orbital Warp Bar at bottom of IDE -->
-        <div
-          class="surface-panel-header px-3 py-2 border-t border-theme shrink-0 flex flex-wrap items-center justify-between gap-1.5"
-          style="border-bottom: none;">
-          <span id="warp-label" class="font-mono text-[10px] uppercase tracking-wider text-theme-muted">Orbital
-            Warp:</span>
+        <div class="surface-panel-header px-3 py-2 border-t border-theme shrink-0 flex flex-wrap items-center justify-between gap-1.5" style="border-bottom: none;">
+          <span id="warp-label" class="font-mono text-[10px] uppercase tracking-wider text-theme-muted">Quick Modal:</span>
           <div id="ide-warp-buttons" class="flex flex-wrap items-center gap-1"></div>
         </div>
       </div>
 
-      <!-- Right Column: Interactive CLI Terminal -->
+      <!-- Right Panel: Interactive CLI Terminal -->
       <div class="lg:col-span-7 surface-glass-dev rounded-2xl shadow-2xl flex flex-col min-h-0 overflow-hidden">
-        <!-- Terminal Header -->
         <div class="surface-panel-header px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="font-mono text-xs font-semibold" style="color: var(--accent-cyan);">aliakbar@berlin:~</span>
-            <span id="term-hint" class="font-mono text-[11px] text-theme-muted hidden sm:inline">(Tab autocomplete · ↑/↓
-              history)</span>
+            <span id="term-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="term-host" class="font-mono text-xs font-semibold" style="color: var(--accent-cyan);">aliakbar@berlin:~</span>
+            <span id="term-hint" class="font-mono text-[11px] text-theme-muted hidden sm:inline">(Tab autocomplete · ↑/↓ history)</span>
           </div>
           <span class="font-mono text-[11px] text-theme-muted">zsh · EN cmds</span>
         </div>
 
-        <!-- Quick Command Chips -->
-        <div id="cli-chips" class="px-3 py-2 border-b border-theme flex flex-wrap gap-1.5 shrink-0"
-          style="background: rgba(0,0,0,0.08);"></div>
+        <div id="cli-chips" class="px-3 py-2 border-b border-theme flex flex-wrap gap-1.5 shrink-0" style="background: rgba(0,0,0,0.08);"></div>
+        <div id="terminal-output" class="flex-1 min-h-0 overflow-y-auto custom-scroll px-3.5 py-3 font-mono text-xs sm:text-[13px] space-y-2.5"></div>
 
-        <!-- Terminal Output Stream (Internal Scroll Only) -->
-        <div id="terminal-output"
-          class="flex-1 min-h-0 overflow-y-auto custom-scroll px-3.5 py-3 font-mono text-xs sm:text-[13px] space-y-2.5">
-        </div>
-
-        <!-- Terminal Input Form -->
-        <form id="terminal-form" class="px-3.5 py-2.5 border-t border-theme flex items-center gap-2 shrink-0"
-          style="background: var(--bg-panel-header);" autocomplete="off">
-          <span class="font-mono text-xs sm:text-[13px] font-semibold shrink-0"
-            style="color: var(--accent-dev);">guest@salehi:~$</span>
-          <input id="terminal-input" type="text" spellcheck="false"
-            placeholder="help, whoami, experience, open contact, sudo hire..."
-            class="w-full bg-transparent border-none outline-none font-mono text-xs sm:text-[13px] text-theme-primary placeholder:opacity-50" />
-          <button type="submit"
-            class="shrink-0 font-mono text-xs font-semibold px-3 py-1 rounded-lg border transition-colors"
-            style="background: var(--accent-dev-soft); border-color: var(--accent-dev); color: var(--accent-dev);">
+        <form id="terminal-form" class="px-3.5 py-2.5 border-t border-theme flex items-center gap-2 shrink-0" style="background: var(--bg-panel-header);" autocomplete="off">
+          <span id="term-prompt-lbl" class="font-mono text-xs sm:text-[13px] font-semibold shrink-0" style="color: var(--accent-dev);">guest@salehi:~$</span>
+          <input
+            id="terminal-input"
+            type="text"
+            spellcheck="false"
+            placeholder="help, whoami, experience, view arch, view bento, sudo hire..."
+            class="w-full bg-transparent border-none outline-none font-mono text-xs sm:text-[13px] text-theme-primary placeholder:opacity-50"
+          />
+          <button id="term-run-btn" type="submit" class="shrink-0 font-mono text-xs font-semibold px-3 py-1 rounded-lg border transition-colors" style="background: var(--accent-dev-soft); border-color: var(--accent-dev); color: var(--accent-dev);">
             Run
           </button>
         </form>
       </div>
-
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 3: SOLAR SYSTEM MODE                                             -->
+  <!-- VIEW 2: SOLAR SYSTEM EXPLORER (GEOMETRIC AS CORE, NO PHOTO)           -->
   <!-- ===================================================================== -->
   <section id="solarView" class="app-view view-hidden flex-col justify-between items-center px-3 py-2">
-    <!-- Starfield & Shooting Stars Canvas -->
     <canvas id="stars-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <!-- Subtle Hint Top -->
     <div class="relative z-10 text-center pt-1 shrink-0">
       <p id="solar-hint" class="text-[11px] sm:text-xs text-theme-secondary">
-        Hover a planet to pause · Click any planet to explore details
+        Hover a planet to pause · Click any planet to inspect details
       </p>
     </div>
 
-    <!-- Center Responsive Solar Stage -->
     <div class="relative z-10 flex-1 min-h-0 w-full flex items-center justify-center">
-      <div id="solar-stage"
-        class="relative aspect-square h-full max-h-[calc(100dvh-168px)] max-w-[calc(100vw-24px)] flex items-center justify-center select-none">
-        <!-- SVG Orbit Tracks -->
-        <svg id="orbit-tracks-svg" class="absolute inset-0 w-full h-full pointer-events-none"
-          viewBox="0 0 1000 1000"></svg>
+      <div id="solar-stage" class="relative aspect-square h-full max-h-[calc(100dvh-168px)] max-w-[calc(100vw-24px)] flex items-center justify-center select-none">
+        <svg id="orbit-tracks-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 1000"></svg>
 
-        <!-- Center Sun with Portrait -->
-        <button id="sun-center-btn" type="button" title="About Aliakbar Salehi"
-          class="sun-glow relative z-20 w-20 h-20 sm:w-28 sm:h-28 rounded-full p-0.5 bg-gradient-to-br from-amber-400 via-orange-400 to-indigo-500 cursor-pointer transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-amber-400 overflow-hidden">
-          <div class="w-full h-full rounded-full overflow-hidden flex items-center justify-center bg-slate-900">
-            <img src="https://salehi186.github.io/images/portrait.jpg" alt="Aliakbar Salehi"
-              class="w-full h-full object-cover"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div
-              class="hidden w-full h-full items-center justify-center text-xl sm:text-2xl font-extrabold text-amber-300 bg-slate-900">
-              AS</div>
+        <!-- Center Sun: Glowing Animated Geometric AS Monogram Core -->
+        <button id="sun-center-btn" type="button" title="About Aliakbar Salehi" class="as-emblem relative z-20 w-24 h-24 sm:w-32 sm:h-32 cursor-pointer transition-transform duration-300 hover:scale-105 focus:outline-none">
+          <div class="as-ring-outer"></div>
+          <div class="as-ring-inner"></div>
+          <div class="as-emblem-core flex-col">
+            <span class="font-mono text-2xl sm:text-3xl font-extrabold tracking-tighter bg-gradient-to-br from-amber-300 via-emerald-300 to-sky-400 bg-clip-text text-transparent">AS</span>
+            <span class="font-mono text-[8px] sm:text-[9px] tracking-widest uppercase text-theme-secondary mt-0.5">BERLIN</span>
           </div>
         </button>
 
-        <!-- Dynamic Orbiting Planets -->
         <div id="planets-layer" class="absolute inset-0 pointer-events-none"></div>
       </div>
     </div>
 
-    <!-- Bottom Quick-Access Planet Dock + Orbit Run/Pause Toggle -->
     <div class="relative z-20 pb-1.5 pt-1 shrink-0 w-full flex justify-center">
-      <div
-        class="flex flex-wrap items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-2xl border border-theme shadow-xl backdrop-blur-xl max-w-full"
-        style="background: var(--bg-elevated);">
+      <div class="flex flex-wrap items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-2xl border border-theme shadow-xl backdrop-blur-xl max-w-full" style="background: var(--bg-elevated);">
         <div id="solar-dock" class="flex flex-wrap items-center justify-center gap-1.5"></div>
         <div class="w-px h-5 mx-0.5 hidden sm:block" style="background: var(--border-strong);"></div>
-        <button id="btn-orbit-toggle" type="button"
-          class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-xl border border-theme text-theme-secondary hover:text-theme-primary transition-colors">
+        <button id="btn-orbit-toggle" type="button" class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-xl border border-theme text-theme-secondary hover:text-theme-primary transition-colors">
           Orbit: Running
         </button>
       </div>
@@ -783,14 +665,173 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- GLASSMORPHIC PLANET DETAIL MODAL                                      -->
+  <!-- VIEW 3: INTERACTIVE SYSTEM ARCHITECTURE BLUEPRINT                     -->
   <!-- ===================================================================== -->
-  <div id="planet-modal"
-    class="modal-backdrop modal-closed fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-sm"
-    role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div
-      class="modal-panel relative w-full max-w-3xl max-h-[86dvh] rounded-3xl shadow-2xl backdrop-blur-xl flex flex-col overflow-hidden">
-      <!-- Modal Header -->
+  <section id="archView" class="app-view view-hidden flex-col p-2.5 sm:p-4">
+    <div class="absolute inset-0 bg-blueprint-grid pointer-events-none"></div>
+
+    <div class="relative z-10 flex-1 min-h-0 w-full max-w-[1440px] mx-auto flex flex-col gap-2.5">
+      <!-- Top Filter Bar -->
+      <div class="surface-card rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+          <span id="arch-header-title" class="font-mono text-xs sm:text-sm font-bold text-theme-primary">SYSTEM ARCHITECTURE // LEADERSHIP &amp; PLATFORM TOPOLOGY</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5" id="arch-filters">
+          <button data-arch-filter="all" type="button" class="arch-filter-btn font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-theme transition-all">All</button>
+          <button data-arch-filter="leadership" type="button" class="arch-filter-btn font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-theme transition-all">Leadership</button>
+          <button data-arch-filter="cloud" type="button" class="arch-filter-btn font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-theme transition-all">Cloud &amp; DevOps</button>
+          <button data-arch-filter="engineering" type="button" class="arch-filter-btn font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-theme transition-all">Engineering</button>
+        </div>
+      </div>
+
+      <!-- Main Split: Interactive Node Graph + Right Inspector Drawer -->
+      <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <!-- Interactive Graph Canvas -->
+        <div class="lg:col-span-8 surface-card rounded-2xl relative min-h-[260px] overflow-hidden select-none">
+          <!-- Layer Watermarks -->
+          <div class="absolute left-3 top-2.5 font-mono text-[10px] uppercase tracking-widest text-theme-muted opacity-65 pointer-events-none">L1 // Strategy &amp; Leadership</div>
+          <div class="absolute left-3 top-[29%] font-mono text-[10px] uppercase tracking-widest text-theme-muted opacity-65 pointer-events-none">L2 // Platform &amp; Cloud</div>
+          <div class="absolute left-3 top-[55%] font-mono text-[10px] uppercase tracking-widest text-theme-muted opacity-65 pointer-events-none">L3 // Frontend &amp; Systems</div>
+          <div class="absolute left-3 top-[80%] font-mono text-[10px] uppercase tracking-widest text-theme-muted opacity-65 pointer-events-none">L4 // Career Foundation</div>
+
+          <!-- SVG Edges -->
+          <svg id="arch-edges-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 600" preserveAspectRatio="none"></svg>
+          <!-- HTML Nodes -->
+          <div id="arch-nodes-layer" class="absolute inset-0"></div>
+        </div>
+
+        <!-- Right Inspector Drawer -->
+        <aside class="lg:col-span-4 surface-card rounded-2xl flex flex-col min-h-0 overflow-hidden">
+          <div class="surface-panel-header px-4 py-2.5 flex items-center justify-between shrink-0">
+            <span id="arch-inspector-badge" class="font-mono text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-arch);">NODE INSPECTOR</span>
+            <span id="arch-inspector-layer" class="font-mono text-[10px] px-2 py-0.5 rounded border border-theme text-theme-secondary">LAYER</span>
+          </div>
+          <div id="arch-inspector-body" class="flex-1 min-h-0 overflow-y-auto custom-scroll p-4 space-y-4 text-xs sm:text-sm"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: EXECUTIVE BENTO DASHBOARD (ZERO-SCROLL AT-A-GLANCE)           -->
+  <!-- ===================================================================== -->
+  <section id="bentoView" class="app-view view-hidden flex-col p-2.5 sm:p-4">
+    <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
+
+    <div class="relative z-10 flex-1 min-h-0 w-full max-w-[1440px] mx-auto overflow-y-auto lg:overflow-hidden custom-scroll">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-6 gap-3 h-full min-h-0">
+
+        <!-- 1. Hero Identity Card (Top-Left, 5 cols x 3 rows) -->
+        <div class="lg:col-span-5 lg:row-span-3 surface-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-0 overflow-hidden">
+          <div class="flex items-start gap-3.5">
+            <div class="as-emblem w-14 h-14 sm:w-16 sm:h-16 shrink-0">
+              <div class="as-ring-outer"></div>
+              <div class="as-ring-inner"></div>
+              <div class="as-emblem-core">
+                <span class="font-mono text-lg sm:text-xl font-extrabold bg-gradient-to-br from-sky-400 via-emerald-400 to-amber-400 bg-clip-text text-transparent">AS</span>
+              </div>
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                <h2 class="text-lg sm:text-xl font-extrabold text-theme-primary truncate">Aliakbar Salehi</h2>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded-full border" style="background: var(--accent-dev-soft); border-color: var(--accent-dev); color: var(--accent-dev);">SAP</span>
+              </div>
+              <div id="bento-role" class="text-xs sm:text-sm font-semibold" style="color: var(--accent-arch);">Engineering Manager · Berlin, Germany</div>
+              <div id="bento-citizenship" class="text-[11px] text-theme-secondary mt-0.5">German Citizen (EU)</div>
+            </div>
+          </div>
+          <p id="bento-summary" class="text-xs sm:text-[13px] text-theme-secondary leading-relaxed mt-2.5 line-clamp-4"></p>
+          <div class="mt-3 pt-2.5 border-t border-theme flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-[11px] text-theme-muted">B.Sc. Software Engineering · ZAB Certified</span>
+            <button id="bento-open-about" type="button" class="text-xs font-semibold hover:underline" style="color: var(--accent-bento);">Full Bio &rarr;</button>
+          </div>
+        </div>
+
+        <!-- 2. Key Impact & Scope Metrics Card (Top-Mid, 4 cols x 3 rows) -->
+        <div class="lg:col-span-4 lg:row-span-3 surface-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-0">
+          <div class="flex items-center justify-between mb-2">
+            <span id="bento-metrics-title" class="font-mono text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-solar);">KEY IMPACT &amp; SCOPE</span>
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 flex-1">
+            <div class="rounded-xl border border-theme p-3 flex flex-col justify-center" style="background: var(--bg-chip);">
+              <div class="text-xl sm:text-2xl font-extrabold text-theme-primary">18+</div>
+              <div id="bento-m1" class="text-[11px] text-theme-secondary">Years Eng &amp; Leadership</div>
+            </div>
+            <div class="rounded-xl border border-theme p-3 flex flex-col justify-center" style="background: var(--bg-chip);">
+              <div class="text-base sm:text-lg font-extrabold" style="color: var(--accent-arch);">SAP &amp; Klarna</div>
+              <div id="bento-m2" class="text-[11px] text-theme-secondary">Enterprise &amp; FinTech Scale</div>
+            </div>
+            <div class="rounded-xl border border-theme p-3 flex flex-col justify-center" style="background: var(--bg-chip);">
+              <div class="text-base sm:text-lg font-extrabold" style="color: var(--accent-dev);">Cross-Country</div>
+              <div id="bento-m3" class="text-[11px] text-theme-secondary">Distributed Global Teams</div>
+            </div>
+            <div class="rounded-xl border border-theme p-3 flex flex-col justify-center" style="background: var(--bg-chip);">
+              <div class="text-base sm:text-lg font-extrabold" style="color: var(--accent-bento);">ZAB Certified</div>
+              <div id="bento-m4" class="text-[11px] text-theme-secondary">B.Sc. Software Eng.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Leadership Pillars Card (Top-Right, 3 cols x 3 rows) -->
+        <div class="lg:col-span-3 lg:row-span-3 surface-card rounded-2xl p-4 flex flex-col min-h-0 overflow-hidden">
+          <div class="flex items-center justify-between mb-2 shrink-0">
+            <span id="bento-pillars-title" class="font-mono text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-bento);">LEADERSHIP PILLARS</span>
+            <button id="bento-open-lead" type="button" class="text-[11px] text-theme-muted hover:text-theme-primary">&nearr;</button>
+          </div>
+          <div id="bento-pillars-list" class="flex-1 min-h-0 overflow-y-auto custom-scroll space-y-2"></div>
+        </div>
+
+        <!-- 4. Career Timeline Card (Bottom-Left, 5 cols x 3 rows) -->
+        <div class="lg:col-span-5 lg:row-span-3 surface-card rounded-2xl p-4 flex flex-col min-h-0 overflow-hidden">
+          <div class="flex items-center justify-between mb-2 shrink-0">
+            <span id="bento-timeline-title" class="font-mono text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-arch);">CAREER TIMELINE (CLICK FOR DETAILS)</span>
+            <span class="font-mono text-[10px] text-theme-muted">2008 – 2026</span>
+          </div>
+          <div id="bento-timeline-list" class="flex-1 min-h-0 overflow-y-auto custom-scroll space-y-1.5 pr-1"></div>
+        </div>
+
+        <!-- 5. Core Tech Stack Card (Bottom-Mid, 4 cols x 3 rows) -->
+        <div class="lg:col-span-4 lg:row-span-3 surface-card rounded-2xl p-4 flex flex-col min-h-0 overflow-hidden">
+          <div class="flex items-center justify-between mb-2 shrink-0">
+            <span id="bento-stack-title" class="font-mono text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-dev);">CORE TECH STACK</span>
+            <button id="bento-open-skills" type="button" class="text-[11px] text-theme-muted hover:text-theme-primary">&nearr;</button>
+          </div>
+          <div id="bento-stack-body" class="flex-1 min-h-0 overflow-y-auto custom-scroll space-y-2.5"></div>
+        </div>
+
+        <!-- 6. Languages, Articles & Direct Contact Card (Bottom-Right, 3 cols x 3 rows) -->
+        <div class="lg:col-span-3 lg:row-span-3 surface-card rounded-2xl p-4 flex flex-col justify-between min-h-0 overflow-hidden">
+          <div class="space-y-2.5 overflow-y-auto custom-scroll">
+            <div class="font-mono text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-cyan);" id="bento-contact-title">LANGUAGES &amp; CONTACT</div>
+            <div id="bento-langs" class="flex flex-wrap gap-1.5"></div>
+            <div class="grid grid-cols-2 gap-1.5 pt-1">
+              <a href="https://github.com/salehi186" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg border border-theme text-[11px] font-semibold text-theme-primary hover:opacity-85 text-center" style="background: var(--bg-chip);">GitHub &nearr;</a>
+              <a href="https://linkedin.com/in/salehi186/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg border border-theme text-[11px] font-semibold text-theme-primary hover:opacity-85 text-center" style="background: var(--bg-chip);">LinkedIn &nearr;</a>
+              <a href="https://dev.to/salehi186" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg border border-theme text-[11px] font-semibold text-theme-primary hover:opacity-85 text-center" style="background: var(--bg-chip);">Dev.to &nearr;</a>
+              <a href="https://codepen.io/salehi186" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg border border-theme text-[11px] font-semibold text-theme-primary hover:opacity-85 text-center" style="background: var(--bg-chip);">CodePen &nearr;</a>
+            </div>
+          </div>
+          <div class="pt-2.5 border-t border-theme flex items-center gap-1.5 shrink-0">
+            <button id="bento-copy-email" type="button" class="flex-1 py-1.5 px-3 rounded-xl font-semibold text-xs text-slate-950 transition-opacity hover:opacity-90" style="background: var(--accent-dev);">
+              Copy Email
+            </button>
+            <button id="bento-open-contact" type="button" class="py-1.5 px-2.5 rounded-xl border border-theme text-xs font-semibold text-theme-primary" style="background: var(--bg-chip);">
+              All
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- GLASSMORPHIC DETAIL MODAL (SHARED BY SOLAR, DEV, AND BENTO)           -->
+  <!-- ===================================================================== -->
+  <div id="planet-modal" class="modal-backdrop modal-closed fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel relative w-full max-w-3xl max-h-[86dvh] rounded-3xl shadow-2xl backdrop-blur-xl flex flex-col overflow-hidden">
       <div class="surface-panel-header px-5 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3 min-w-0">
           <div id="modal-planet-dot" class="w-7 h-7 rounded-full planet-sphere shrink-0"></div>
@@ -799,34 +840,22 @@
             <p id="modal-subtitle" class="text-xs text-theme-secondary truncate">Subtitle</p>
           </div>
         </div>
-        <button id="btn-modal-close" type="button" aria-label="Close"
-          class="w-8 h-8 rounded-xl border border-theme flex items-center justify-center text-theme-secondary hover:text-theme-primary transition-colors shrink-0"
-          style="background: var(--bg-chip);">
+        <button id="btn-modal-close" type="button" aria-label="Close" class="w-8 h-8 rounded-xl border border-theme flex items-center justify-center text-theme-secondary hover:text-theme-primary transition-colors shrink-0" style="background: var(--bg-chip);">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <!-- Modal Scrollable Body -->
-      <div id="modal-body"
-        class="flex-1 min-h-0 overflow-y-auto custom-scroll px-5 sm:px-6 py-4 sm:py-5 text-sm leading-relaxed text-theme-secondary">
-      </div>
+      <div id="modal-body" class="flex-1 min-h-0 overflow-y-auto custom-scroll px-5 sm:px-6 py-4 sm:py-5 text-sm leading-relaxed text-theme-secondary"></div>
 
-      <!-- Modal Footer -->
-      <div
-        class="surface-panel-header px-5 sm:px-6 py-3 border-t border-theme flex items-center justify-between gap-2 shrink-0"
-        style="border-bottom: none;">
-        <button id="btn-modal-prev" type="button"
-          class="px-3 py-1.5 rounded-xl border border-theme text-xs font-medium text-theme-primary hover:opacity-85 transition-opacity flex items-center gap-1.5"
-          style="background: var(--bg-chip);">
+      <div class="surface-panel-header px-5 sm:px-6 py-3 border-t border-theme flex items-center justify-between gap-2 shrink-0" style="border-bottom: none;">
+        <button id="btn-modal-prev" type="button" class="px-3 py-1.5 rounded-xl border border-theme text-xs font-medium text-theme-primary hover:opacity-85 transition-opacity flex items-center gap-1.5" style="background: var(--bg-chip);">
           <span>&larr;</span>
           <span id="modal-prev-label">Prev</span>
         </button>
         <span id="modal-step-indicator" class="font-mono text-xs text-theme-muted">1 / 6</span>
-        <button id="btn-modal-next" type="button"
-          class="px-3 py-1.5 rounded-xl border border-theme text-xs font-medium text-theme-primary hover:opacity-85 transition-opacity flex items-center gap-1.5"
-          style="background: var(--bg-chip);">
+        <button id="btn-modal-next" type="button" class="px-3 py-1.5 rounded-xl border border-theme text-xs font-medium text-theme-primary hover:opacity-85 transition-opacity flex items-center gap-1.5" style="background: var(--bg-chip);">
           <span id="modal-next-label">Next</span>
           <span>&rarr;</span>
         </button>
@@ -842,7 +871,7 @@
       'use strict';
 
       /* -------------------------------------------------------------------
-       * 1. STATE & PERSISTENCE (Theme & Language)
+       * 1. STATE & PERSISTENCE
        * ------------------------------------------------------------------- */
       let currentView = 'entry';
       let currentTheme = localStorage.getItem('as_theme') || 'dark';
@@ -853,25 +882,35 @@
       let orbitsRunning = true;
       let isModalOpen = false;
       let activePlanetIndex = 0;
+      let matrixTurbo = false;
+      const TERM_ACCENTS = [
+        { name: 'Green', color: '#10b981', soft: 'rgba(16, 185, 129, 0.15)' },
+        { name: 'Cyan',  color: '#22d3ee', soft: 'rgba(34, 211, 238, 0.15)' },
+        { name: 'Amber', color: '#f59e0b', soft: 'rgba(245, 158, 11, 0.15)' }
+      ];
+      let termAccentIdx = 0;
 
       /* -------------------------------------------------------------------
-       * 2. BILINGUAL UI & PROFILE DATA (EN / DE)
+       * 2. ACCURATE BILINGUAL PROFILE DATA (EN / DE)
        * ------------------------------------------------------------------- */
       const I18N = {
         en: {
           navSubtitle: 'Engineering Manager · Berlin',
-          entryBadge: 'Aliakbar Salehi · Engineering Manager · Berlin, Germany',
-          entryTitle: 'Who is exploring today?',
-          entryDesc: 'Choose your preferred experience to explore 17+ years of software engineering, technical leadership, and cloud architecture.',
+          entryBadge: 'Aliakbar Salehi · Engineering Manager @ SAP · Berlin, Germany',
+          entryTitle: "Who's visiting? Choose your experience",
+          entryDesc: 'Explore 18+ years of software engineering, technical leadership, and cloud architecture across four interactive modes.',
           cardDevTitle: 'Developer / Engineer',
-          cardDevSub: 'Matrix IDE & Interactive CLI Terminal',
-          cardDevDesc: 'Inspect TypeScript profile specs over live Matrix rain, run shell commands, warp to planets, and uncover easter eggs.',
-          cardSolarTag: 'Visual Explorer',
-          cardSolarTitle: 'Manager / HR / Visitor',
-          cardSolarSub: 'Interactive Solar System',
-          cardSolarDesc: 'Navigate an animated orbital view of leadership impact, SAP & Klarna milestones, skills, Dev.to articles, and contact links.',
+          cardDevDesc: 'Matrix rain, compact TypeScript IDE, interactive shell commands, and developer easter eggs.',
+          cardSolarTitle: 'Solar Explorer',
+          cardSolarDesc: 'Interactive 3D-styled orbital system around the glowing AS core with rich detail modals.',
           cardSolarCta: 'Enter Orbital View',
-          warpLabel: 'Orbital Warp:',
+          cardArchTitle: 'System Architecture',
+          cardArchDesc: 'Interactive technical blueprint mapping leadership, SAP BTP, AWS, and career layers with live inspector.',
+          cardArchCta: 'Inspect Blueprint',
+          cardBentoTitle: 'Executive Bento',
+          cardBentoDesc: 'High-signal management dashboard for CTOs, VPs & HR: impact metrics, timeline, stack & contact at a glance.',
+          cardBentoCta: 'Open Dashboard',
+          warpLabel: 'Quick Modal:',
           termHint: '(Tab autocomplete · ↑/↓ history)',
           solarHint: 'Hover a planet to pause · Click any planet to inspect details',
           orbitRun: 'Orbit: Running',
@@ -882,6 +921,7 @@
           locationLabel: 'Location',
           locationValue: 'Berlin, Germany',
           copyBtn: 'Copy',
+          copyEmailBtn: 'Copy Email',
           copiedPrefix: 'Copied: ',
           readMore: 'Read on Dev.to',
           languagesTitle: 'Languages',
@@ -889,19 +929,19 @@
           certsTitle: 'Leadership & Architecture Certifications',
           contactIntro: 'Open to connecting on engineering leadership, distributed architecture, and strategic tech roles in Berlin or remote.',
           planets: {
-            about: { name: 'About', subtitle: 'Executive Summary, Education & Languages' },
-            experience: { name: 'Experience', subtitle: '17+ Years Career Timeline' },
-            skills: { name: 'Skills', subtitle: 'Technical Stack & Architecture' },
-            leadership: { name: 'Leadership', subtitle: 'Management Philosophy & Certifications' },
-            articles: { name: 'Articles', subtitle: 'Technical Writing on Dev.to' },
-            contact: { name: 'Contact', subtitle: 'Direct Channels — Berlin, Germany' }
+            about:      { name: 'About', subtitle: 'Executive Summary, Education & Languages' },
+            experience: { name: 'Experience', subtitle: '18+ Years Career Timeline' },
+            leadership: { name: 'Leadership', subtitle: 'Management Philosophy & OKRs' },
+            skills:     { name: 'Tech Stack', subtitle: 'Frontend, Backend, Cloud & DevOps' },
+            articles:   { name: 'Articles & Certs', subtitle: 'Dev.to Writing & Certifications' },
+            contact:    { name: 'Contact', subtitle: 'Direct Channels — Berlin, Germany' }
           },
-          aboutSummary: 'Seasoned Engineering Manager at SAP in Berlin with 17+ years of hands-on software engineering and technical leadership across enterprise SaaS, FinTech (Klarna), and high-scale e-commerce.',
+          aboutSummary: 'SAP Engineering Manager leading process-driven software development in enterprise environments. Strong track record in OKR definition, goal setting, performance evaluation, cross-country team collaboration, DevOps practices, and SAP BTP, backed by deep hands-on engineering roots in TypeScript, React, Node.js, Java, and AWS Serverless.',
           leadershipPillars: [
-            { title: 'OKR-Driven Delivery', text: 'Aligning business strategy with measurable engineering outcomes via clear OKRs, transparent KPI dashboards, and predictable releases.' },
-            { title: 'Distributed Teams', text: 'Leading cross-country engineering teams with psychological safety, clear async communication, and strong end-to-end ownership.' },
-            { title: 'Mentorship & Coaching', text: 'Growing senior engineers and tech leads through structured 1:1s, performance reviews, and architectural sparring.' },
-            { title: 'Hands-On Architecture', text: 'Bridging Agile/Scrum execution with deep technical fluency in SAP BTP, AWS, TypeScript, React, Node.js, and Micro-Frontends.' }
+            { title: 'OKR-Driven Execution', text: 'Defining clear quarterly OKRs, measurable engineering KPIs, and aligning technical roadmaps directly with business goals.' },
+            { title: 'Cross-Country Teams', text: 'Leading distributed international engineering teams with psychological safety, clear async workflows, and strong ownership.' },
+            { title: 'DevOps & SAP BTP', text: 'Overseeing cloud development, CI/CD delivery pipelines, and resilient operations on SAP BTP and AWS.' },
+            { title: 'Coaching & Agile', text: 'Structured 1:1s, performance evaluations, conflict resolution, and growing senior engineers into tech leads.' }
           ],
           experience: [
             {
@@ -910,9 +950,9 @@
               period: '2025 – Present',
               location: 'Berlin, Germany',
               highlights: [
-                'Lead cross-functional, internationally distributed engineering teams delivering cloud enterprise solutions on SAP BTP.',
-                'Drive quarterly OKR alignment, performance evaluations, career coaching, and engineering KPI transparency.',
-                'Advance DevOps & CI/CD reliability, architectural governance, and Agile delivery excellence.'
+                'Ownership of OKRs, goal setting, and continuous performance evaluation across engineering teams.',
+                'Driving cross-team and cross-country collaboration in distributed international setups.',
+                'Aligning engineering execution with business goals, leading DevOps practices & delivery pipelines, and overseeing SAP BTP operations.'
               ]
             },
             {
@@ -921,9 +961,9 @@
               period: '2022 – 2025',
               location: 'Berlin, Germany',
               highlights: [
-                'Architected and scaled Value Accelerator using React, TypeScript, WebComponents, SAP UI5, and AWS Serverless.',
-                'Led Micro-Frontend architecture adoption with Webpack and Vite for modular, independently deployable UIs.',
-                'Owned quarterly release management, technical roadmaps, and cross-team engineering mentorship.'
+                'Architected Value Accelerator with React, WebComponents, SAP UI5, TypeScript, and AWS Serverless.',
+                'Led Micro-frontend architecture (Webpack, Vite), quarterly release management, and product alignment.',
+                'Built executive KPI dashboards and led conflict resolution & technical mentorship.'
               ]
             },
             {
@@ -932,9 +972,9 @@
               period: '2019 – 2022',
               location: 'Berlin, Germany',
               highlights: [
-                'Built Partner Master Data & Core Services using TypeScript, Node.js, Express, Kafka, and GraphQL.',
-                'Developed internal Back-Office platforms with Next.js and engineered resilient Salesforce Sync integrations.',
-                'Modernized Jenkins & AWS CI/CD pipelines and migrated secrets management to AWS SSM.'
+                'Built Partner Master Data, Core Services (Express.js, Kafka.js, GraphQL), Partner Back-Office (Next.js, React), Salesforce Sync, and Moonshot merchant upgrade.',
+                'Customized Jenkins/AWS CI/CD pipelines and applied TypeScript SOLID architecture.',
+                'Migrated secrets from git-crypt to on-the-fly AWS SSM with Docker.'
               ]
             },
             {
@@ -943,8 +983,8 @@
               period: '2018 – 2019',
               location: 'Berlin, Germany',
               highlights: [
-                'Engineered high-traffic e-commerce storefronts for Conrad Electronics (.fr, .se, .dk, .it) using React and Redux.',
-                'Improved storefront performance by optimizing Time to First Byte (TTFB) and critical rendering paths.'
+                'Supported B2B/B2C React, Redux, and FreeMarker platforms.',
+                'Engineered Conrad Electronics international storefronts (.fr, .se, .dk, .it) with web performance & TTFB optimization.'
               ]
             },
             {
@@ -953,8 +993,8 @@
               period: '2011 – 2018',
               location: 'Isfahan, Iran',
               highlights: [
-                'Led development of enterprise BPM systems, Employee Evaluation platforms, and a real-time Weather SPA.',
-                'Designed an internal JavaScript UI framework to standardize frontend architecture across teams.'
+                'Led BPM, Employee Evaluation System, and Weather SPA initiatives.',
+                'Built a custom JavaScript UI framework for ASP.NET engineering teams.'
               ]
             },
             {
@@ -963,35 +1003,49 @@
               period: '2008 – 2011',
               location: 'Isfahan, Iran',
               highlights: [
-                'Developed Enterprise Management System modules and reusable web UI components.'
+                'Developed Strategic Enterprise Management system modules and custom UI components.'
               ]
             }
           ],
           education: {
-            degree: 'B.S. in Software Engineering',
-            institution: 'Safahan Institute of Higher Education',
-            badge: 'ZAB Certified (Germany)'
+            degree: 'B.Sc. Software Engineering',
+            institution: 'Safahan College (2008)',
+            badge: 'Certified by ZAB (Germany)'
           },
           languages: [
-            { name: 'English', level: 'Fluent (B2 / IELTS)' },
+            { name: 'English', level: 'Fluent (B2 IELTS)' },
             { name: 'German', level: 'Intermediate (B1)' },
             { name: 'Persian', level: 'Native' }
-          ]
+          ],
+          bento: {
+            metricsTitle: 'KEY IMPACT & SCOPE',
+            m1: 'Years Eng & Leadership',
+            m2: 'Enterprise & FinTech Scale',
+            m3: 'Distributed Global Teams',
+            m4: 'B.Sc. Software Eng.',
+            pillarsTitle: 'LEADERSHIP PILLARS',
+            timelineTitle: 'CAREER TIMELINE (CLICK FOR DETAILS)',
+            stackTitle: 'CORE TECH STACK',
+            contactTitle: 'LANGUAGES & CONTACT'
+          }
         },
         de: {
           navSubtitle: 'Engineering Manager · Berlin',
-          entryBadge: 'Aliakbar Salehi · Engineering Manager · Berlin, Deutschland',
-          entryTitle: 'Wer erkundet heute das Profil?',
-          entryDesc: 'Wählen Sie Ihren bevorzugten Modus für über 17 Jahre Erfahrung in Software-Engineering, technischer Führung und Cloud-Architektur.',
+          entryBadge: 'Aliakbar Salehi · Engineering Manager @ SAP · Berlin, Deutschland',
+          entryTitle: 'Wer besucht die Seite? Wählen Sie Ihre Ansicht',
+          entryDesc: 'Entdecken Sie über 18 Jahre Erfahrung in Software-Engineering, technischer Führung und Cloud-Architektur in vier interaktiven Modi.',
           cardDevTitle: 'Entwickler / Engineer',
-          cardDevSub: 'Matrix-IDE & Interaktives CLI-Terminal',
-          cardDevDesc: 'TypeScript-Profil über Matrix-Regen analysieren, Shell-Befehle ausführen, direkt zu Planeten springen und Easter Eggs entdecken.',
-          cardSolarTag: 'Visueller Explorer',
-          cardSolarTitle: 'Manager / HR / Besucher',
-          cardSolarSub: 'Interaktives Sonnensystem',
-          cardSolarDesc: 'Entdecken Sie Führungserfahrung, Meilensteine bei SAP & Klarna, Tech-Stack, Dev.to-Artikel und direkte Kontaktwege im Orbit.',
+          cardDevDesc: 'Matrix-Regen, kompakte TypeScript-IDE, interaktive Shell-Befehle und Entwickler-Easter-Eggs.',
+          cardSolarTitle: 'Solar-Explorer',
+          cardSolarDesc: 'Interaktives 3D-Sonnensystem rund um den leuchtenden AS-Kern mit Detail-Dialogen.',
           cardSolarCta: 'Orbit-Ansicht öffnen',
-          warpLabel: 'Orbital-Sprung:',
+          cardArchTitle: 'System-Architektur',
+          cardArchDesc: 'Interaktiver Blueprint für Führung, SAP BTP, AWS und Karriere-Ebenen mit Live-Inspektor.',
+          cardArchCta: 'Blueprint inspizieren',
+          cardBentoTitle: 'Executive Bento',
+          cardBentoDesc: 'Kompaktes Management-Dashboard für CTOs, VPs & HR: Kennzahlen, Werdegang, Stack & Kontakt auf einen Blick.',
+          cardBentoCta: 'Dashboard öffnen',
+          warpLabel: 'Schnellzugriff:',
           termHint: '(Tab-Vervollständigung · ↑/↓ Verlauf)',
           solarHint: 'Maus über Planeten pausiert Orbit · Klick öffnet Details',
           orbitRun: 'Orbit: Aktiv',
@@ -1002,26 +1056,27 @@
           locationLabel: 'Standort',
           locationValue: 'Berlin, Deutschland',
           copyBtn: 'Kopieren',
+          copyEmailBtn: 'E-Mail kopieren',
           copiedPrefix: 'Kopiert: ',
           readMore: 'Auf Dev.to lesen',
           languagesTitle: 'Sprachen',
           educationTitle: 'Ausbildung',
           certsTitle: 'Führungs- & Architektur-Zertifikate',
-          contactIntro: 'Ich freue mich über den Austausch zu Engineering Leadership, verteilter Software-Architektur und strategischen Positionen in Berlin oder remote.',
+          contactIntro: 'Ich freue mich über den Austausch zu Engineering Leadership, verteilter Architektur und strategischen Positionen in Berlin oder remote.',
           planets: {
-            about: { name: 'Über mich', subtitle: 'Kurzprofil, Ausbildung & Sprachen' },
-            experience: { name: 'Erfahrung', subtitle: '17+ Jahre Karriereverlauf' },
-            skills: { name: 'Kompetenzen', subtitle: 'Tech-Stack & Architektur' },
-            leadership: { name: 'Führung', subtitle: 'Management-Philosophie & Zertifikate' },
-            articles: { name: 'Artikel', subtitle: 'Fachartikel auf Dev.to' },
-            contact: { name: 'Kontakt', subtitle: 'Direkte Kanäle — Berlin, Deutschland' }
+            about:      { name: 'Über mich', subtitle: 'Kurzprofil, Ausbildung & Sprachen' },
+            experience: { name: 'Erfahrung', subtitle: '18+ Jahre Karriereverlauf' },
+            leadership: { name: 'Führung', subtitle: 'Management-Philosophie & OKRs' },
+            skills:     { name: 'Tech-Stack', subtitle: 'Frontend, Backend, Cloud & DevOps' },
+            articles:   { name: 'Artikel & Zert.', subtitle: 'Dev.to Fachartikel & Zertifikate' },
+            contact:    { name: 'Kontakt', subtitle: 'Direkte Kanäle — Berlin, Deutschland' }
           },
-          aboutSummary: 'Erfahrener Engineering Manager bei SAP in Berlin mit über 17 Jahren praktischer Erfahrung in Software-Engineering und technischer Führung in Enterprise-SaaS, FinTech (Klarna) und E-Commerce.',
+          aboutSummary: 'SAP Engineering Manager für prozessorientierte Softwareentwicklung im Enterprise-Umfeld. Fundierte Erfahrung in OKR-Definition, Zielsetzung, Leistungsbeurteilung, länderübergreifender Teamarbeit, DevOps und SAP BTP — gestützt auf tiefe Engineering-Wurzeln in TypeScript, React, Node.js, Java und AWS Serverless.',
           leadershipPillars: [
-            { title: 'OKR-orientierte Umsetzung', text: 'Verbindung von Produktstrategie und messbaren Ergebnissen durch klare OKRs, transparente KPI-Dashboards und verlässliche Releases.' },
-            { title: 'Verteilte Teams', text: 'Führung internationaler Engineering-Teams mit psychologischer Sicherheit, klarer asynchroner Kommunikation und hoher Eigenverantwortung.' },
-            { title: 'Mentoring & Coaching', text: 'Weiterentwicklung von Senior Engineers und Tech Leads durch strukturierte 1:1s, Leistungsbeurteilungen und Architektur-Sparring.' },
-            { title: 'Praxisnahe Architektur', text: 'Verknüpfung von Agile/Scrum-Steuerung mit fundiertem Know-how in SAP BTP, AWS, TypeScript, React, Node.js und Micro-Frontends.' }
+            { title: 'OKR-orientierte Steuerung', text: 'Klare Quartals-OKRs, messbare Engineering-KPIs und direkte Ausrichtung technischer Roadmaps an Geschäftszielen.' },
+            { title: 'Internationale Teams', text: 'Führung verteilter Teams über Ländergrenzen hinweg mit psychologischer Sicherheit und klarer Eigenverantwortung.' },
+            { title: 'DevOps & SAP BTP', text: 'Steuerung von Cloud-Entwicklung, CI/CD-Pipelines und stabilem Betrieb auf SAP BTP und AWS.' },
+            { title: 'Coaching & Agile', text: 'Strukturierte 1:1s, Leistungsbeurteilungen, Konfliktlösung und Weiterentwicklung von Senior Engineers zu Tech Leads.' }
           ],
           experience: [
             {
@@ -1030,9 +1085,9 @@
               period: '2025 – Heute',
               location: 'Berlin, Deutschland',
               highlights: [
-                'Leitung funktionsübergreifender, international verteilter Engineering-Teams für Cloud-Enterprise-Lösungen auf SAP BTP.',
-                'Verantwortung für OKR-Ausrichtung, Leistungsbeurteilungen, Karriere-Coaching und transparente Engineering-KPIs.',
-                'Förderung von DevOps- & CI/CD-Stabilität, Architektur-Governance und agiler Lieferqualität.'
+                'Verantwortung für OKRs, Zielsetzung und kontinuierliche Leistungsbeurteilung in Engineering-Teams.',
+                'Förderung team- und länderübergreifender Zusammenarbeit in verteilten internationalen Strukturen.',
+                'Ausrichtung der Umsetzung an Geschäftszielen, Leitung von DevOps-Praktiken & Delivery-Pipelines sowie SAP BTP Betrieb.'
               ]
             },
             {
@@ -1041,9 +1096,9 @@
               period: '2022 – 2025',
               location: 'Berlin, Deutschland',
               highlights: [
-                'Architektur und Skalierung von Value Accelerator mit React, TypeScript, WebComponents, SAP UI5 und AWS Serverless.',
-                'Einführung einer Micro-Frontend-Architektur mit Webpack und Vite für modular deploybare Oberflächen.',
-                'Verantwortung für quartalsweises Release-Management, technische Roadmaps und teamübergreifendes Mentoring.'
+                'Architektur von Value Accelerator mit React, WebComponents, SAP UI5, TypeScript und AWS Serverless.',
+                'Leitung der Micro-Frontend-Architektur (Webpack, Vite), quartalsweises Release-Management & Produktabstimmung.',
+                'Aufbau von Executive-KPI-Dashboards sowie Konfliktlösung und technisches Mentoring.'
               ]
             },
             {
@@ -1052,9 +1107,9 @@
               period: '2019 – 2022',
               location: 'Berlin, Deutschland',
               highlights: [
-                'Entwicklung von Partner Master Data & Core Services mit TypeScript, Node.js, Express, Kafka und GraphQL.',
-                'Aufbau interner Back-Office-Plattformen mit Next.js sowie robuster Salesforce-Sync-Integrationen.',
-                'Modernisierung von Jenkins- & AWS-CI/CD-Pipelines und Migration des Secrets-Managements zu AWS SSM.'
+                'Entwicklung von Partner Master Data, Core Services (Express.js, Kafka.js, GraphQL), Partner Back-Office (Next.js, React), Salesforce Sync und Moonshot-Upgrade.',
+                'Anpassung von Jenkins/AWS CI/CD-Pipelines und TypeScript SOLID-Architektur.',
+                'Migration von Secrets von git-crypt zu On-the-Fly AWS SSM mit Docker.'
               ]
             },
             {
@@ -1063,8 +1118,8 @@
               period: '2018 – 2019',
               location: 'Berlin, Deutschland',
               highlights: [
-                'Entwicklung hochfrequentierter E-Commerce-Storefronts für Conrad Electronics (.fr, .se, .dk, .it) mit React und Redux.',
-                'Messbare Performance-Verbesserungen durch Optimierung von Time to First Byte (TTFB) und Critical Rendering Path.'
+                'Unterstützung von B2B/B2C React-, Redux- und FreeMarker-Plattformen.',
+                'Entwicklung internationaler Conrad Electronics Storefronts (.fr, .se, .dk, .it) mit Performance- & TTFB-Optimierung.'
               ]
             },
             {
@@ -1073,8 +1128,8 @@
               period: '2011 – 2018',
               location: 'Isfahan, Iran',
               highlights: [
-                'Leitung der Entwicklung von Enterprise-BPM-Systemen, Bewertungsplattformen und einer Echtzeit-Wetter-SPA.',
-                'Entwurf eines internen JavaScript-UI-Frameworks zur Standardisierung der Frontend-Architektur.'
+                'Leitung von BPM, Mitarbeiterbewertungssystem und Weather-SPA.',
+                'Entwicklung eines eigenen JavaScript-UI-Frameworks für ASP.NET-Teams.'
               ]
             },
             {
@@ -1083,50 +1138,64 @@
               period: '2008 – 2011',
               location: 'Isfahan, Iran',
               highlights: [
-                'Entwicklung von Modulen für Enterprise-Management-Systeme und wiederverwendbaren Web-UI-Komponenten.'
+                'Entwicklung von Modulen für strategisches Enterprise-Management und wiederverwendbaren UI-Komponenten.'
               ]
             }
           ],
           education: {
-            degree: 'B.S. in Software Engineering',
-            institution: 'Safahan Institute of Higher Education',
+            degree: 'B.Sc. Software Engineering',
+            institution: 'Safahan College (2008)',
             badge: 'ZAB-anerkannt (Deutschland)'
           },
           languages: [
-            { name: 'Englisch', level: 'Fließend (B2 / IELTS)' },
+            { name: 'Englisch', level: 'Fließend (B2 IELTS)' },
             { name: 'Deutsch', level: 'Mittelstufe (B1)' },
             { name: 'Persisch', level: 'Muttersprache' }
-          ]
+          ],
+          bento: {
+            metricsTitle: 'WIRKUNG & VERANTWORTUNG',
+            m1: 'Jahre Eng & Führung',
+            m2: 'Enterprise & FinTech',
+            m3: 'Internationale Teams',
+            m4: 'B.Sc. Software Eng.',
+            pillarsTitle: 'FÜHRUNGSPRINZIPIEN',
+            timelineTitle: 'KARRIEREVERLAUF (KLICK FÜR DETAILS)',
+            stackTitle: 'KERN-TECH-STACK',
+            contactTitle: 'SPRACHEN & KONTAKT'
+          }
         }
       };
 
       const STATIC_DATA = {
         email: 'Salehi186@gmail.com',
-        phone: '+491773008363',
-        linkedin: 'https://linkedin.com/in/salehi186/',
+        phone: '+49 177 300 8363',
         github: 'https://github.com/salehi186',
+        linkedin: 'https://linkedin.com/in/salehi186/',
         devto: 'https://dev.to/salehi186',
+        codepen: 'https://codepen.io/salehi186',
         skills: {
-          'Leadership & Strategy': ['OKRs', 'People Management', 'Distributed Teams', 'Agile / Scrum', 'Technical Architecture', 'Release Management'],
-          'Frontend': ['React', 'TypeScript', 'Micro-frontends', 'Next.js', 'WebComponents', 'SAP UI5'],
-          'Backend & Cloud': ['Node.js', 'Java', 'AWS', 'SAP BTP', 'GraphQL', 'Kafka'],
-          'DevOps & Quality': ['DevOps', 'CI/CD Pipelines', 'Docker', 'AWS SSM', 'Webpack / Vite', 'Jest / Cypress']
+          'Frontend': ['React', 'TypeScript', 'Micro-frontends', 'Next.js', 'WebComponents', 'SAP UI5', 'Webpack / Vite'],
+          'Backend & Data': ['Node.js', 'Express.js', 'Java', 'GraphQL', 'Kafka.js', 'SOLID Architecture'],
+          'Cloud & DevOps': ['SAP BTP', 'AWS Serverless', 'AWS SSM', 'Docker', 'Jenkins / CI/CD', 'DevOps']
         },
         articles: [
-          { title: 'Using AWS SSM Parameter Store in Offline / Local Mode', tag: 'AWS / DevOps', url: 'https://dev.to/salehi186' },
-          { title: 'Integrating Docker Containers Securely with AWS SSM', tag: 'Docker / Security', url: 'https://dev.to/salehi186' },
-          { title: 'Clean Dependency Injection in Node.js with Awilix', tag: 'Node.js', url: 'https://dev.to/salehi186' },
-          { title: 'Leveraging JavaScript Symbols for Clean Metadata Management', tag: 'JavaScript / TS', url: 'https://dev.to/salehi186' }
+          { title: 'How to use AWS SSM in offline mode for daily development', tag: 'AWS / DevOps', url: 'https://dev.to/salehi186' },
+          { title: 'Run Docker image with AWS SSM', tag: 'Docker / Security', url: 'https://dev.to/salehi186' },
+          { title: 'Dependency Injection in JavaScript (Awilix decorator)', tag: 'Node.js', url: 'https://dev.to/salehi186' },
+          { title: 'How JS Symbols help Frontend developers keep Metadata', tag: 'JavaScript / TS', url: 'https://dev.to/salehi186' }
         ],
         certs: [
-          'SAP — The Architecture Curriculum',
-          'SAP — Future Leader Development Program',
-          'SAP — Aspiring Leader Journey',
+          'The Architecture Curriculum (SAP)',
+          'Leadership Skills – Future Leader Development',
+          'Aspiring Leader Journey',
           'Managing in a Matrixed Organization',
+          'Demonstrating Accountability as a Leader',
+          'Setting Team & Employee Goals (SMART)',
           'Conflict Resolution Foundations',
-          'Setting Team and Employee Goals Using SMART Methodology',
+          'Negotiating with Agility',
           'Change Management Foundations',
-          'Negotiating with Agility'
+          'Data Visualization: Storytelling',
+          'Project Management Foundations'
         ]
       };
 
@@ -1134,16 +1203,159 @@
        * 3. PLANET DEFINITIONS (6 Planets; Contact has Saturn Ring)
        * ------------------------------------------------------------------- */
       const PLANET_DEFS = [
-        { id: 'about', colorClass: 'planet-amber', dot: '#f59e0b', radiusPct: 19.5, size: 28, speed: 0.0040, angle: 0.4, saturn: false },
+        { id: 'about',      colorClass: 'planet-amber',    dot: '#f59e0b', radiusPct: 19.5, size: 28, speed: 0.0040, angle: 0.4,  saturn: false },
         { id: 'experience', colorClass: 'planet-sapphire', dot: '#3b82f6', radiusPct: 26.0, size: 32, speed: 0.0031, angle: 1.85, saturn: false },
-        { id: 'skills', colorClass: 'planet-emerald', dot: '#10b981', radiusPct: 32.5, size: 30, speed: 0.0025, angle: 3.3, saturn: false },
-        { id: 'leadership', colorClass: 'planet-violet', dot: '#8b5cf6', radiusPct: 38.5, size: 28, speed: 0.0020, angle: 4.7, saturn: false },
-        { id: 'articles', colorClass: 'planet-coral', dot: '#f43f5e', radiusPct: 43.5, size: 26, speed: 0.0016, angle: 0.95, saturn: false },
-        { id: 'contact', colorClass: 'planet-cyan', dot: '#06b6d4', radiusPct: 48.0, size: 26, speed: 0.0013, angle: 2.6, saturn: true }
+        { id: 'leadership', colorClass: 'planet-violet',   dot: '#8b5cf6', radiusPct: 32.5, size: 30, speed: 0.0025, angle: 3.3,  saturn: false },
+        { id: 'skills',     colorClass: 'planet-emerald',  dot: '#10b981', radiusPct: 38.5, size: 28, speed: 0.0020, angle: 4.7,  saturn: false },
+        { id: 'articles',   colorClass: 'planet-coral',    dot: '#f43f5e', radiusPct: 43.5, size: 26, speed: 0.0016, angle: 0.95, saturn: false },
+        { id: 'contact',    colorClass: 'planet-cyan',     dot: '#06b6d4', radiusPct: 48.0, size: 26, speed: 0.0013, angle: 2.6,  saturn: true  }
       ];
 
       /* -------------------------------------------------------------------
-       * 4. TOAST & CLIPBOARD UTILITY (execCommand, no alert)
+       * 4. ARCHITECTURE BLUEPRINT NODES & EDGES
+       * ------------------------------------------------------------------- */
+      const ARCH_NODES = [
+        // L1: Strategy & Leadership (y: 15%)
+        {
+          id: 'sap-em', x: 22, y: 16, layer: 'leadership', badge: 'L1 · LEADERSHIP',
+          title: { en: 'SAP Engineering Manager', de: 'SAP Engineering Manager' },
+          sub: '2025 – Present · Berlin',
+          desc: {
+            en: 'Leading process-driven enterprise software development at SAP. Full ownership of OKRs, performance evaluations, cross-country collaboration, and aligning engineering delivery with business strategy.',
+            de: 'Leitung prozessorientierter Enterprise-Softwareentwicklung bei SAP. Verantwortung für OKRs, Leistungsbeurteilungen, länderübergreifende Zusammenarbeit und strategische Ausrichtung.'
+          },
+          tags: ['OKRs', 'People Management', 'SAP BTP', 'Agile Delivery']
+        },
+        {
+          id: 'okrs', x: 52, y: 16, layer: 'leadership', badge: 'L1 · STRATEGY',
+          title: { en: 'OKRs & KPI Metrics', de: 'OKRs & KPI-Metriken' },
+          sub: 'Goal Alignment & Dashboards',
+          desc: {
+            en: 'Translating executive product vision into measurable quarterly OKRs, SMART team goals, and transparent KPI dashboards for predictable enterprise releases.',
+            de: 'Übersetzung von Produktvisionen in messbare Quartals-OKRs, SMART-Ziele und transparente KPI-Dashboards für verlässliche Releases.'
+          },
+          tags: ['SMART Goals', 'Executive KPIs', 'Release Management']
+        },
+        {
+          id: 'teams', x: 82, y: 16, layer: 'leadership', badge: 'L1 · PEOPLE',
+          title: { en: 'Cross-Country Teams', de: 'Internationale Teams' },
+          sub: 'Distributed & Matrixed Orgs',
+          desc: {
+            en: 'Coaching senior engineers and tech leads across international time zones, fostering psychological safety, conflict resolution, and high engineering autonomy.',
+            de: 'Coaching von Senior Engineers und Tech Leads über Ländergrenzen hinweg mit Fokus auf Vertrauen, Konfliktlösung und Eigenverantwortung.'
+          },
+          tags: ['Mentorship', 'Conflict Resolution', 'Matrixed Org']
+        },
+        // L2: Platform & Cloud (y: 41%)
+        {
+          id: 'sap-btp', x: 22, y: 41, layer: 'cloud', badge: 'L2 · PLATFORM',
+          title: { en: 'SAP BTP', de: 'SAP BTP' },
+          sub: 'Enterprise Cloud Operations',
+          desc: {
+            en: 'Overseeing cloud-native development, architectural governance, and production operations on SAP Business Technology Platform.',
+            de: 'Steuerung von Cloud-Entwicklung, Architektur-Governance und Produktionsbetrieb auf der SAP Business Technology Platform.'
+          },
+          tags: ['SAP BTP', 'SAP UI5', 'Cloud Governance']
+        },
+        {
+          id: 'aws', x: 52, y: 41, layer: 'cloud', badge: 'L2 · CLOUD',
+          title: { en: 'AWS Serverless & SSM', de: 'AWS Serverless & SSM' },
+          sub: 'Cloud & Secrets Architecture',
+          desc: {
+            en: 'Hands-on architecture with AWS Serverless services, Docker containers, and secure on-the-fly secrets management via AWS SSM Parameter Store.',
+            de: 'Praxisnahe Architektur mit AWS Serverless, Docker-Containern und sicherem Secrets-Management via AWS SSM Parameter Store.'
+          },
+          tags: ['AWS Serverless', 'AWS SSM', 'Docker']
+        },
+        {
+          id: 'devops', x: 82, y: 41, layer: 'cloud', badge: 'L2 · DEVOPS',
+          title: { en: 'DevOps & CI/CD', de: 'DevOps & CI/CD' },
+          sub: 'Automated Delivery Pipelines',
+          desc: {
+            en: 'Driving DevOps culture, customized Jenkins & AWS CI/CD pipelines, automated testing, and reliable zero-downtime deployment workflows.',
+            de: 'Förderung von DevOps-Kultur, maßgeschneiderten Jenkins/AWS CI/CD-Pipelines und automatisierten Deployment-Prozessen.'
+          },
+          tags: ['CI/CD', 'Jenkins', 'DevOps', 'Automation']
+        },
+        // L3: Frontend & Systems (y: 66%)
+        {
+          id: 'mfe', x: 22, y: 66, layer: 'engineering', badge: 'L3 · ARCHITECTURE',
+          title: { en: 'Micro-Frontends', de: 'Micro-Frontends' },
+          sub: 'Webpack · Vite · WebComponents',
+          desc: {
+            en: 'Designed modular Micro-Frontend architectures enabling independent team deployments, shared design systems, and seamless SAP UI5 / WebComponents integration.',
+            de: 'Entwurf modularer Micro-Frontend-Architekturen für unabhängige Team-Deployments und Integration von WebComponents & SAP UI5.'
+          },
+          tags: ['Micro-frontends', 'Webpack', 'Vite', 'WebComponents']
+        },
+        {
+          id: 'react-ts', x: 52, y: 66, layer: 'engineering', badge: 'L3 · FRONTEND',
+          title: { en: 'React & TypeScript', de: 'React & TypeScript' },
+          sub: 'Next.js · SOLID · Performance',
+          desc: {
+            en: 'Deep expertise in React, TypeScript SOLID design, Next.js back-office platforms, and high-traffic e-commerce TTFB optimization.',
+            de: 'Tiefgreifende Expertise in React, TypeScript SOLID-Design, Next.js-Plattformen und Web-Performance/TTFB-Optimierung.'
+          },
+          tags: ['TypeScript', 'React', 'Next.js', 'Redux']
+        },
+        {
+          id: 'node-gql', x: 82, y: 66, layer: 'engineering', badge: 'L3 · BACKEND',
+          title: { en: 'Node.js / Kafka / GQL', de: 'Node.js / Kafka / GQL' },
+          sub: 'Core Services & Integrations',
+          desc: {
+            en: 'Built scalable Partner Master Data & Core Services with Express.js, Kafka.js event streams, GraphQL APIs, and Salesforce Sync.',
+            de: 'Entwicklung skalierbarer Core Services mit Express.js, Kafka.js Event-Streams, GraphQL-APIs und Salesforce-Sync.'
+          },
+          tags: ['Node.js', 'Express.js', 'Kafka.js', 'GraphQL']
+        },
+        // L4: Career Foundation (y: 89%)
+        {
+          id: 'sap-tl', x: 22, y: 89, layer: 'engineering', badge: 'L4 · 2022–2025',
+          title: { en: 'SAP Tech Lead', de: 'SAP Tech Lead' },
+          sub: 'Value Accelerator · Berlin',
+          desc: {
+            en: 'Led technical architecture and quarterly releases for SAP Value Accelerator across React, WebComponents, SAP UI5, and AWS Serverless.',
+            de: 'Technische Leitung und Quartals-Releases für SAP Value Accelerator mit React, WebComponents, SAP UI5 und AWS Serverless.'
+          },
+          tags: ['Tech Lead', 'Value Accelerator', 'SAP']
+        },
+        {
+          id: 'klarna', x: 52, y: 89, layer: 'engineering', badge: 'L4 · 2019–2022',
+          title: { en: 'Klarna Senior SWE', de: 'Klarna Senior SWE' },
+          sub: 'FinTech Core · Berlin',
+          desc: {
+            en: 'Engineered Partner Master Data, Back-Office, and Moonshot merchant upgrade in high-scale FinTech environments.',
+            de: 'Entwicklung von Partner Master Data, Back-Office und Moonshot-Upgrade im skalierenden FinTech-Umfeld.'
+          },
+          tags: ['Klarna', 'FinTech', 'AWS SSM', 'GraphQL']
+        },
+        {
+          id: 'early', x: 82, y: 89, layer: 'engineering', badge: 'L4 · 2008–2019',
+          title: { en: 'Pidoco · MSC · Irisa', de: 'Pidoco · MSC · Irisa' },
+          sub: '11 Years Engineering Roots',
+          desc: {
+            en: 'Built international Conrad Electronics storefronts at Pidoco (Berlin), led BPM & custom JS framework at MSC, and enterprise systems at Irisa.',
+            de: 'Internationale Conrad-Storefronts bei Pidoco (Berlin), BPM & eigenes JS-Framework bei MSC sowie Enterprise-Systeme bei Irisa.'
+          },
+          tags: ['Pidoco', 'MSC', 'Irisa', 'B.Sc. ZAB']
+        }
+      ];
+
+      const ARCH_EDGES = [
+        ['sap-em', 'okrs'], ['sap-em', 'teams'], ['sap-em', 'sap-btp'], ['sap-em', 'devops'],
+        ['okrs', 'sap-btp'], ['teams', 'devops'], ['sap-btp', 'aws'], ['aws', 'devops'],
+        ['sap-btp', 'mfe'], ['aws', 'react-ts'], ['aws', 'node-gql'], ['devops', 'node-gql'],
+        ['mfe', 'react-ts'], ['react-ts', 'node-gql'],
+        ['sap-tl', 'mfe'], ['sap-tl', 'sap-btp'], ['sap-tl', 'sap-em'],
+        ['klarna', 'react-ts'], ['klarna', 'node-gql'], ['klarna', 'aws'],
+        ['early', 'react-ts'], ['early', 'node-gql']
+      ];
+
+      let selectedArchNodeId = 'sap-em';
+      let activeArchFilter = 'all';
+
+      /* -------------------------------------------------------------------
+       * 5. TOAST & CLIPBOARD UTILITY (execCommand)
        * ------------------------------------------------------------------- */
       let toastTimer = null;
       function showToast(msg) {
@@ -1175,7 +1387,7 @@
       };
 
       /* -------------------------------------------------------------------
-       * 5. THEME & LANGUAGE APPLICATION
+       * 6. THEME & LANGUAGE APPLICATION
        * ------------------------------------------------------------------- */
       function applyTheme(theme) {
         if (!['dark', 'light', 'solar'].includes(theme)) return;
@@ -1189,7 +1401,9 @@
           btn.style.color = active ? '#0f172a' : 'var(--text-secondary)';
           btn.style.fontWeight = active ? '700' : '500';
         });
+        document.getElementById('btn-theme-cycle-mobile').textContent = theme.charAt(0).toUpperCase() + theme.slice(1);
         renderOrbitTracks();
+        renderArchGraph();
       }
 
       function applyLang(lang) {
@@ -1210,44 +1424,53 @@
         document.getElementById('entry-title').textContent = t.entryTitle;
         document.getElementById('entry-desc').textContent = t.entryDesc;
         document.getElementById('card-dev-title').textContent = t.cardDevTitle;
-        document.getElementById('card-dev-sub').textContent = t.cardDevSub;
         document.getElementById('card-dev-desc').textContent = t.cardDevDesc;
-        document.getElementById('card-solar-tag').textContent = t.cardSolarTag;
         document.getElementById('card-solar-title').textContent = t.cardSolarTitle;
-        document.getElementById('card-solar-sub').textContent = t.cardSolarSub;
         document.getElementById('card-solar-desc').textContent = t.cardSolarDesc;
         document.getElementById('card-solar-cta').textContent = t.cardSolarCta;
+        document.getElementById('card-arch-title').textContent = t.cardArchTitle;
+        document.getElementById('card-arch-desc').textContent = t.cardArchDesc;
+        document.getElementById('card-arch-cta').textContent = t.cardArchCta;
+        document.getElementById('card-bento-title').textContent = t.cardBentoTitle;
+        document.getElementById('card-bento-desc').textContent = t.cardBentoDesc;
+        document.getElementById('card-bento-cta').textContent = t.cardBentoCta;
         document.getElementById('warp-label').textContent = t.warpLabel;
         document.getElementById('term-hint').textContent = t.termHint;
         document.getElementById('solar-hint').textContent = t.solarHint;
         updateOrbitToggleLabel();
 
-        // Update IDE profile code, planet labels, dock, warp buttons, and open modal if any
         renderIDECode(false);
         updatePlanetLabels();
         renderIdeWarpButtons();
+        renderArchGraph();
+        renderArchInspector(selectedArchNodeId);
+        renderBentoDashboard();
         if (isModalOpen) openPlanetModal(activePlanetIndex);
       }
 
       function updateModeButtons() {
-        const devBtn = document.getElementById('btn-mode-dev');
-        const solarBtn = document.getElementById('btn-mode-solar');
-        devBtn.style.background = currentView === 'dev' ? 'var(--accent-dev)' : 'transparent';
-        devBtn.style.color = currentView === 'dev' ? '#0f172a' : 'var(--text-secondary)';
-        solarBtn.style.background = currentView === 'solar' ? 'var(--accent-solar)' : 'transparent';
-        solarBtn.style.color = currentView === 'solar' ? '#0f172a' : 'var(--text-secondary)';
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+          const v = btn.getAttribute('data-view-btn');
+          const active = currentView === v;
+          const colorMap = { dev: 'var(--accent-dev)', solar: 'var(--accent-solar)', arch: 'var(--accent-arch)', bento: 'var(--accent-bento)' };
+          btn.style.background = active ? colorMap[v] : 'transparent';
+          btn.style.color = active ? '#0f172a' : 'var(--text-secondary)';
+        });
       }
 
       /* -------------------------------------------------------------------
-       * 6. STRICT VIEWPORT-LOCKED VIEW SWITCHING
+       * 7. VIEW SWITCHING (STRICT ZERO-SCROLL)
        * ------------------------------------------------------------------- */
       const viewEls = {
         entry: document.getElementById('entryView'),
-        dev: document.getElementById('devView'),
-        solar: document.getElementById('solarView')
+        dev:   document.getElementById('devView'),
+        solar: document.getElementById('solarView'),
+        arch:  document.getElementById('archView'),
+        bento: document.getElementById('bentoView')
       };
 
       function switchView(target) {
+        if (!viewEls[target]) return;
         Object.keys(viewEls).forEach(k => {
           if (k === target) {
             viewEls[k].classList.remove('view-hidden');
@@ -1260,9 +1483,8 @@
         currentView = target;
         updateModeButtons();
 
-        if (target === 'entry') {
-          resizeEntryCanvas();
-        } else if (target === 'dev') {
+        if (target === 'entry') resizeEntryCanvas();
+        else if (target === 'dev') {
           resizeMatrixCanvas();
           renderIDECode(true);
           setTimeout(() => {
@@ -1272,39 +1494,37 @@
         } else if (target === 'solar') {
           resizeStarsCanvas();
           renderOrbitTracks();
+        } else if (target === 'arch') {
+          renderArchGraph();
+          renderArchInspector(selectedArchNodeId);
+        } else if (target === 'bento') {
+          renderBentoDashboard();
         }
       }
 
       document.getElementById('btn-nav-home').addEventListener('click', () => switchView('entry'));
-      document.getElementById('btn-mode-dev').addEventListener('click', () => switchView('dev'));
-      document.getElementById('btn-mode-solar').addEventListener('click', () => switchView('solar'));
-      document.getElementById('btn-enter-dev').addEventListener('click', () => switchView('dev'));
-      document.getElementById('btn-enter-solar').addEventListener('click', () => switchView('solar'));
-
-      document.querySelectorAll('.theme-btn').forEach(btn => {
-        btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-theme-btn')));
-      });
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang-btn')));
+      document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => switchView(b.getAttribute('data-view-btn'))));
+      document.querySelectorAll('[data-enter-view]').forEach(b => b.addEventListener('click', () => switchView(b.getAttribute('data-enter-view'))));
+      document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => applyTheme(b.getAttribute('data-theme-btn'))));
+      document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.getAttribute('data-lang-btn'))));
+      document.getElementById('btn-theme-cycle-mobile').addEventListener('click', () => {
+        const order = ['dark', 'light', 'solar'];
+        applyTheme(order[(order.indexOf(currentTheme) + 1) % order.length]);
       });
 
       /* -------------------------------------------------------------------
-       * 7. ENTRY SCREEN: MOUSE-REACTIVE PARTICLE NETWORK
+       * 8. ENTRY SCREEN: PARTICLE NETWORK
        * ------------------------------------------------------------------- */
       const entryCanvas = document.getElementById('entry-canvas');
       const entryCtx = entryCanvas.getContext('2d');
       let entryParticles = [];
       const mouse = { x: -9999, y: -9999 };
-
-      window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY - 56;
-      });
+      window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY - 56; });
 
       function resizeEntryCanvas() {
         entryCanvas.width = window.innerWidth;
         entryCanvas.height = Math.max(1, window.innerHeight - 56);
-        const count = Math.min(60, Math.floor((entryCanvas.width * entryCanvas.height) / 20000));
+        const count = Math.min(55, Math.floor((entryCanvas.width * entryCanvas.height) / 22000));
         entryParticles = Array.from({ length: count }, () => ({
           x: Math.random() * entryCanvas.width,
           y: Math.random() * entryCanvas.height,
@@ -1318,36 +1538,25 @@
         if (currentView === 'entry') {
           entryCtx.clearRect(0, 0, entryCanvas.width, entryCanvas.height);
           const rgb = currentTheme === 'light' ? '15, 23, 42' : (currentTheme === 'solar' ? '251, 191, 36' : '148, 163, 184');
-
           for (let i = 0; i < entryParticles.length; i++) {
             const p = entryParticles[i];
-            p.x += p.vx;
-            p.y += p.vy;
+            p.x += p.vx; p.y += p.vy;
             if (p.x < 0 || p.x > entryCanvas.width) p.vx *= -1;
             if (p.y < 0 || p.y > entryCanvas.height) p.vy *= -1;
-
-            // Gentle mouse attraction/repel
-            const mdx = mouse.x - p.x;
-            const mdy = mouse.y - p.y;
-            const mdist = Math.hypot(mdx, mdy);
-            if (mdist < 140 && mdist > 1) {
-              p.x -= (mdx / mdist) * 0.6;
-              p.y -= (mdy / mdist) * 0.6;
-            }
-
+            const mdx = mouse.x - p.x, mdy = mouse.y - p.y, mdist = Math.hypot(mdx, mdy);
+            if (mdist < 140 && mdist > 1) { p.x -= (mdx / mdist) * 0.6; p.y -= (mdy / mdist) * 0.6; }
             entryCtx.beginPath();
             entryCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             entryCtx.fillStyle = `rgba(${rgb}, 0.42)`;
             entryCtx.fill();
-
             for (let j = i + 1; j < entryParticles.length; j++) {
               const q = entryParticles[j];
               const d = Math.hypot(p.x - q.x, p.y - q.y);
-              if (d < 125) {
+              if (d < 120) {
                 entryCtx.beginPath();
                 entryCtx.moveTo(p.x, p.y);
                 entryCtx.lineTo(q.x, q.y);
-                entryCtx.strokeStyle = `rgba(${rgb}, ${(1 - d / 125) * 0.16})`;
+                entryCtx.strokeStyle = `rgba(${rgb}, ${(1 - d / 120) * 0.16})`;
                 entryCtx.lineWidth = 1;
                 entryCtx.stroke();
               }
@@ -1358,11 +1567,11 @@
       }
 
       /* -------------------------------------------------------------------
-       * 8. DEVELOPER MODE: MATRIX DIGITAL RAIN
+       * 9. DEVELOPER MODE: MATRIX RAIN + COMPACT IDE + CLI TERMINAL
        * ------------------------------------------------------------------- */
       const matrixCanvas = document.getElementById('matrix-canvas');
       const matrixCtx = matrixCanvas.getContext('2d');
-      const matrixChars = '01アイウエオカキクケコサシスセソ<>{}[]/*=+-;const=>TS';
+      const matrixChars = '01アイウエオカキクケコ<>{}[]/*=+-;const=>TS';
       let matrixDrops = [];
       const matrixFontSize = 14;
       let lastMatrixTime = 0;
@@ -1376,42 +1585,44 @@
 
       function animateMatrix(ts) {
         if (currentView === 'dev') {
-          if (ts - lastMatrixTime >= 48) {
+          const interval = matrixTurbo ? 24 : 50;
+          if (ts - lastMatrixTime >= interval) {
             lastMatrixTime = ts;
-            if (currentTheme === 'light') {
-              matrixCtx.fillStyle = 'rgba(241, 245, 249, 0.18)';
-            } else if (currentTheme === 'solar') {
-              matrixCtx.fillStyle = 'rgba(19, 13, 8, 0.18)';
-            } else {
-              matrixCtx.fillStyle = 'rgba(9, 12, 18, 0.18)';
-            }
+            matrixCtx.fillStyle = currentTheme === 'light'
+              ? 'rgba(241, 245, 249, 0.18)'
+              : (currentTheme === 'solar' ? 'rgba(19, 13, 8, 0.18)' : 'rgba(9, 12, 18, 0.18)');
             matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-
             matrixCtx.font = `${matrixFontSize}px "JetBrains Mono", monospace`;
+            const acc = TERM_ACCENTS[termAccentIdx].color;
             for (let i = 0; i < matrixDrops.length; i++) {
               const ch = matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
-              if (currentTheme === 'light') {
-                matrixCtx.fillStyle = Math.random() > 0.7 ? 'rgba(2, 132, 199, 0.34)' : 'rgba(5, 150, 105, 0.32)';
-              } else if (currentTheme === 'solar') {
-                matrixCtx.fillStyle = Math.random() > 0.7 ? 'rgba(251, 146, 60, 0.40)' : 'rgba(245, 158, 11, 0.36)';
-              } else {
-                matrixCtx.fillStyle = Math.random() > 0.72 ? 'rgba(34, 211, 238, 0.40)' : 'rgba(16, 185, 129, 0.38)';
-              }
+              matrixCtx.fillStyle = currentTheme === 'light' ? 'rgba(5, 150, 105, 0.34)' : acc + '66';
               matrixCtx.fillText(ch, i * matrixFontSize, matrixDrops[i] * matrixFontSize);
-
-              if (matrixDrops[i] * matrixFontSize > matrixCanvas.height && Math.random() > 0.975) {
-                matrixDrops[i] = 0;
-              }
-              matrixDrops[i] += 0.85;
+              if (matrixDrops[i] * matrixFontSize > matrixCanvas.height && Math.random() > 0.975) matrixDrops[i] = 0;
+              matrixDrops[i] += matrixTurbo ? 1.2 : 0.82;
             }
           }
         }
         requestAnimationFrame(animateMatrix);
       }
 
-      /* -------------------------------------------------------------------
-       * 9. DEVELOPER MODE: COMPACT IDE (aliakbar.profile.ts)
-       * ------------------------------------------------------------------- */
+      document.getElementById('btn-matrix-speed').addEventListener('click', (e) => {
+        matrixTurbo = !matrixTurbo;
+        e.target.textContent = matrixTurbo ? 'Matrix: Turbo' : 'Matrix: Calm';
+      });
+
+      document.getElementById('btn-term-accent').addEventListener('click', (e) => {
+        termAccentIdx = (termAccentIdx + 1) % TERM_ACCENTS.length;
+        const acc = TERM_ACCENTS[termAccentIdx];
+        e.target.textContent = `Accent: ${acc.name}`;
+        document.getElementById('term-prompt-lbl').style.color = acc.color;
+        document.getElementById('term-status-dot').style.background = acc.color;
+        const runBtn = document.getElementById('term-run-btn');
+        runBtn.style.color = acc.color;
+        runBtn.style.borderColor = acc.color;
+        runBtn.style.background = acc.soft;
+      });
+
       function getProfileCodeLines() {
         const isDe = currentLang === 'de';
         return [
@@ -1422,7 +1633,7 @@
           `  location: string;`,
           `  citizenship: string;`,
           `  experienceYears: number;`,
-          `  coreFocus: string[];`,
+          `  leadership: string[];`,
           `  stack: string[];`,
           `  languages: string[];`,
           `}`,
@@ -1432,16 +1643,14 @@
           `  role: "Engineering Manager @ SAP",`,
           `  location: "${isDe ? 'Berlin, Deutschland' : 'Berlin, Germany'}",`,
           `  citizenship: "${isDe ? 'Deutsch (EU)' : 'German Citizen (EU)'}",`,
-          `  experienceYears: 17,`,
-          `  coreFocus: [`,
-          `    "OKRs",`,
-          `    "Distributed Teams",`,
-          `    "Architecture",`,
-          `    "DevOps & CI/CD"`,
+          `  experienceYears: 18,`,
+          `  leadership: [`,
+          `    "OKRs", "Cross-Country Teams",`,
+          `    "DevOps & SAP BTP", "Coaching"`,
           `  ],`,
           `  stack: [`,
           `    "TypeScript", "React", "Node.js",`,
-          `    "Java", "AWS", "SAP BTP", "Micro-frontends"`,
+          `    "Java", "AWS Serverless", "Micro-frontends"`,
           `  ],`,
           `  languages: [`,
           `    "${isDe ? 'Englisch (Fließend)' : 'English (Fluent)'}",`,
@@ -1454,15 +1663,13 @@
 
       function highlightTSLine(line) {
         const esc = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        if (esc.trim().startsWith('//')) {
-          return `<span class="syn-comment">${esc}</span>`;
-        }
+        if (esc.trim().startsWith('//')) return `<span class="syn-comment">${esc}</span>`;
         return esc
           .replace(/(".*?")/g, '<span class="syn-str">$1</span>')
           .replace(/\b(export|interface|const|string|number)\b/g, '<span class="syn-kw">$1</span>')
           .replace(/\b(EngineeringManager)\b/g, '<span class="syn-type">$1</span>')
-          .replace(/\b(17)\b/g, '<span class="syn-num">$1</span>')
-          .replace(/\b(name|role|location|citizenship|experienceYears|coreFocus|stack|languages|aliakbar)(?=:|\s=)/g, '<span class="syn-key">$1</span>');
+          .replace(/\b(18)\b/g, '<span class="syn-num">$1</span>')
+          .replace(/\b(name|role|location|citizenship|experienceYears|leadership|stack|languages|aliakbar)(?=:|\s=)/g, '<span class="syn-key">$1</span>');
       }
 
       let decryptTimer = null;
@@ -1470,37 +1677,29 @@
         clearInterval(decryptTimer);
         const container = document.getElementById('ide-code-container');
         const lines = getProfileCodeLines();
-
         if (!animate) {
           container.innerHTML = lines.map((line, i) =>
             `<div class="code-line"><span class="code-ln">${i + 1}</span><span class="code-text">${highlightTSLine(line) || ' '}</span></div>`
           ).join('');
           return;
         }
-
         const pool = '!<>-_\\/[]{}*#01';
-        let revealedLines = 0;
+        let revealed = 0;
         container.innerHTML = lines.map((_, i) =>
           `<div class="code-line"><span class="code-ln">${i + 1}</span><span class="code-text"> </span></div>`
         ).join('');
-        const textNodes = container.querySelectorAll('.code-text');
-
+        const nodes = container.querySelectorAll('.code-text');
         decryptTimer = setInterval(() => {
-          if (revealedLines < lines.length) {
-            textNodes[revealedLines].innerHTML = highlightTSLine(lines[revealedLines]) || ' ';
-            if (revealedLines + 1 < lines.length) {
-              const raw = lines[revealedLines + 1];
-              const scrambled = raw.replace(/\S/g, () => pool[Math.floor(Math.random() * pool.length)]);
-              textNodes[revealedLines + 1].innerHTML = `<span class="syn-comment">${scrambled.replace(/</g, '&lt;')}</span>`;
+          if (revealed < lines.length) {
+            nodes[revealed].innerHTML = highlightTSLine(lines[revealed]) || ' ';
+            if (revealed + 1 < lines.length) {
+              const s = lines[revealed + 1].replace(/\S/g, () => pool[Math.floor(Math.random() * pool.length)]);
+              nodes[revealed + 1].innerHTML = `<span class="syn-comment">${s.replace(/</g, '&lt;')}</span>`;
             }
-            revealedLines++;
-          } else {
-            clearInterval(decryptTimer);
-          }
-        }, 24);
+            revealed++;
+          } else clearInterval(decryptTimer);
+        }, 20);
       }
-
-      document.getElementById('btn-replay-decrypt').addEventListener('click', () => renderIDECode(true));
 
       function renderIdeWarpButtons() {
         const wrap = document.getElementById('ide-warp-buttons');
@@ -1516,24 +1715,20 @@
         });
       }
 
-      /* -------------------------------------------------------------------
-       * 10. DEVELOPER MODE: INTERACTIVE CLI TERMINAL (English Commands)
-       * ------------------------------------------------------------------- */
+      // Interactive Terminal
       const terminalOutput = document.getElementById('terminal-output');
       const terminalInput = document.getElementById('terminal-input');
-      const terminalForm = document.getElementById('terminal-form');
       const cmdHistory = [];
       let historyIdx = -1;
 
       const ALL_COMMANDS = [
-        'help', 'whoami', 'experience', 'skills', 'articles', 'certs',
-        'contact', 'planets', 'open about', 'open experience', 'open skills',
-        'open leadership', 'open articles', 'open contact', 'solar',
-        'theme dark', 'theme light', 'theme solar', 'lang en', 'lang de',
-        'clear', 'sudo hire', 'coffee', 'vim'
+        'help', 'whoami', 'experience', 'skills', 'articles', 'certs', 'contact',
+        'planets', 'open about', 'open experience', 'open leadership', 'open skills', 'open articles', 'open contact',
+        'view solar', 'view arch', 'view bento', 'theme dark', 'theme light', 'theme solar',
+        'lang en', 'lang de', 'sudo hire', 'coffee', 'vim', 'clear'
       ];
 
-      const QUICK_CHIPS = ['help', 'whoami', 'experience', 'skills', 'planets', 'contact', 'solar', 'sudo hire', 'clear'];
+      const QUICK_CHIPS = ['help', 'whoami', 'experience', 'skills', 'view arch', 'view bento', 'contact', 'sudo hire', 'clear'];
       const chipsWrap = document.getElementById('cli-chips');
       QUICK_CHIPS.forEach(cmd => {
         const b = document.createElement('button');
@@ -1541,10 +1736,7 @@
         b.className = 'font-mono text-[11px] px-2 py-0.5 rounded-md border border-theme text-theme-secondary hover:text-theme-primary transition-colors';
         b.style.background = 'var(--bg-chip)';
         b.textContent = cmd;
-        b.addEventListener('click', () => {
-          executeCommand(cmd);
-          if (window.innerWidth >= 1024) terminalInput.focus();
-        });
+        b.addEventListener('click', () => { executeCommand(cmd); if (window.innerWidth >= 1024) terminalInput.focus(); });
         chipsWrap.appendChild(b);
       });
 
@@ -1558,8 +1750,8 @@
 
       function printWelcome() {
         appendTerm(`
-          <div style="color: var(--accent-dev);" class="font-semibold">Aliakbar Salehi Interactive Shell v3.0 — Berlin Node</div>
-          <div class="text-theme-secondary text-xs mt-0.5">Type <span style="color: var(--accent-cyan);">help</span> for commands (always English), press <span style="color: var(--accent-cyan);">Tab</span> to autocomplete, or click a chip above.</div>
+          <div style="color: var(--accent-dev);" class="font-semibold">Aliakbar Salehi Interactive Shell v4.0 — Berlin Node</div>
+          <div class="text-theme-secondary text-xs mt-0.5">Type <span style="color: var(--accent-cyan);">help</span> for commands (always English), try <span style="color: var(--accent-cyan);">view arch</span> or <span style="color: var(--accent-cyan);">view bento</span>, or press <span style="color: var(--accent-cyan);">Tab</span>.</div>
         `);
       }
       printWelcome();
@@ -1569,31 +1761,25 @@
         if (!trimmed) return;
         cmdHistory.push(trimmed);
         historyIdx = cmdHistory.length;
-
         const safe = trimmed.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        appendTerm(`<div><span style="color: var(--accent-dev);" class="font-semibold">guest@salehi:~$</span> <span class="text-theme-primary">${safe}</span></div>`);
+        const promptColor = TERM_ACCENTS[termAccentIdx].color;
+        appendTerm(`<div><span style="color:${promptColor};" class="font-semibold">guest@salehi:~$</span> <span class="text-theme-primary">${safe}</span></div>`);
 
         const cmd = trimmed.toLowerCase();
         const t = I18N[currentLang];
 
-        if (cmd === 'clear') {
-          terminalOutput.innerHTML = '';
-          printWelcome();
-          return;
-        }
-
+        if (cmd === 'clear') { terminalOutput.innerHTML = ''; printWelcome(); return; }
         if (cmd === 'help') {
           appendTerm(`
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 pl-2.5 border-l-2 text-xs" style="border-color: var(--accent-dev);">
               <div><span style="color: var(--accent-cyan);">whoami</span> — Profile &amp; citizenship</div>
-              <div><span style="color: var(--accent-cyan);">experience</span> — 17+ yr career timeline</div>
+              <div><span style="color: var(--accent-cyan);">experience</span> — 18+ yr career timeline</div>
               <div><span style="color: var(--accent-cyan);">skills</span> — Tech &amp; leadership stack</div>
               <div><span style="color: var(--accent-cyan);">articles</span> — Dev.to technical articles</div>
               <div><span style="color: var(--accent-cyan);">certs</span> — Education (ZAB) &amp; certs</div>
               <div><span style="color: var(--accent-cyan);">contact</span> — Email, phone, social</div>
-              <div><span style="color: var(--accent-cyan);">planets</span> — List Solar System planets</div>
-              <div><span style="color: var(--accent-cyan);">open &lt;planet&gt;</span> — Open planet modal</div>
-              <div><span style="color: var(--accent-cyan);">solar</span> — Switch to Solar System</div>
+              <div><span style="color: var(--accent-cyan);">planets / open &lt;section&gt;</span> — Open modal</div>
+              <div><span style="color: var(--accent-cyan);">view solar|arch|bento</span> — Switch mode</div>
               <div><span style="color: var(--accent-cyan);">theme dark|light|solar</span> — Set theme</div>
               <div><span style="color: var(--accent-cyan);">lang en|de</span> — Switch language</div>
               <div><span style="color: var(--accent-solar);">easter eggs</span> — sudo hire, coffee, vim</div>
@@ -1601,182 +1787,99 @@
           `);
           return;
         }
-
         if (cmd === 'whoami') {
-          appendTerm(`
-            <div class="pl-2.5 border-l-2 space-y-1 text-xs sm:text-[13px]" style="border-color: var(--accent-cyan);">
-              <div><strong class="text-theme-primary">Aliakbar Salehi</strong> — Engineering Manager @ SAP (${t.locationValue})</div>
-              <div class="text-theme-secondary">${t.aboutSummary}</div>
-              <div style="color: var(--accent-dev);">${t.citizenshipLine} · Languages: EN (Fluent), DE (B1), FA (Native)</div>
-            </div>
-          `);
+          appendTerm(`<div class="pl-2.5 border-l-2 space-y-1 text-xs sm:text-[13px]" style="border-color: var(--accent-cyan);"><div><strong class="text-theme-primary">Aliakbar Salehi</strong> — Engineering Manager @ SAP (${t.locationValue})</div><div class="text-theme-secondary">${t.aboutSummary}</div><div style="color: var(--accent-dev);">${t.citizenshipLine} · EN (Fluent), DE (B1), FA (Native)</div></div>`);
           return;
         }
-
         if (cmd === 'experience') {
-          const rows = t.experience.map(j => `
-            <div class="mb-1.5">
-              <span style="color: var(--accent-solar);" class="font-semibold">[${j.period}]</span>
-              <strong class="text-theme-primary"> ${j.role}</strong>
-              <span style="color: var(--accent-cyan);"> @ ${j.company}</span>
-              <div class="text-xs text-theme-secondary pl-3">&bull; ${j.highlights[0]}</div>
-            </div>
-          `).join('');
+          const rows = t.experience.map(j => `<div class="mb-1.5"><span style="color: var(--accent-solar);" class="font-semibold">[${j.period}]</span> <strong class="text-theme-primary">${j.role}</strong> <span style="color: var(--accent-cyan);">@ ${j.company}</span><div class="text-xs text-theme-secondary pl-3">&bull; ${j.highlights[0]}</div></div>`).join('');
           appendTerm(`<div class="pl-2.5 border-l-2" style="border-color: var(--accent-solar);">${rows}</div>`);
           return;
         }
-
         if (cmd === 'skills') {
-          const rows = Object.entries(STATIC_DATA.skills).map(([cat, list]) =>
-            `<div class="mb-1"><span style="color: var(--accent-dev);" class="font-semibold">${cat}:</span> <span class="text-theme-secondary">${list.join(' · ')}</span></div>`
-          ).join('');
+          const rows = Object.entries(STATIC_DATA.skills).map(([cat, list]) => `<div class="mb-1"><span style="color: var(--accent-dev);" class="font-semibold">${cat}:</span> <span class="text-theme-secondary">${list.join(' · ')}</span></div>`).join('');
           appendTerm(`<div class="pl-2.5 border-l-2 text-xs sm:text-[13px]" style="border-color: var(--accent-dev);">${rows}</div>`);
           return;
         }
-
         if (cmd === 'articles') {
-          const rows = STATIC_DATA.articles.map(a =>
-            `<div class="mb-1"><span style="color: var(--accent-solar);">[${a.tag}]</span> <a href="${a.url}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);" class="hover:underline">${a.title} &nearr;</a></div>`
-          ).join('');
+          const rows = STATIC_DATA.articles.map(a => `<div class="mb-1"><span style="color: var(--accent-solar);">[${a.tag}]</span> <a href="${a.url}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);" class="hover:underline">${a.title} &nearr;</a></div>`).join('');
           appendTerm(`<div class="pl-2.5 border-l-2 text-xs sm:text-[13px]" style="border-color: var(--accent-cyan);">${rows}</div>`);
           return;
         }
-
         if (cmd === 'certs') {
           const list = STATIC_DATA.certs.map(c => `<div class="text-theme-secondary">&bull; ${c}</div>`).join('');
-          appendTerm(`
-            <div class="pl-2.5 border-l-2 space-y-1.5 text-xs sm:text-[13px]" style="border-color: var(--accent-solar);">
-              <div><strong class="text-theme-primary">${t.education.degree}</strong> — ${t.education.institution} <span style="color: var(--accent-dev);">(${t.education.badge})</span></div>
-              <div>${list}</div>
-            </div>
-          `);
+          appendTerm(`<div class="pl-2.5 border-l-2 space-y-1 text-xs sm:text-[13px]" style="border-color: var(--accent-solar);"><div><strong class="text-theme-primary">${t.education.degree}</strong> — ${t.education.institution} <span style="color: var(--accent-dev);">(${t.education.badge})</span></div><div>${list}</div></div>`);
           return;
         }
-
         if (cmd === 'contact') {
-          appendTerm(`
-            <div class="pl-2.5 border-l-2 space-y-1 text-xs sm:text-[13px]" style="border-color: var(--accent-cyan);">
-              <div>Email: <a href="mailto:${STATIC_DATA.email}" style="color: var(--accent-dev);" class="hover:underline">${STATIC_DATA.email}</a> <button type="button" onclick="window.__copyText('${STATIC_DATA.email}')" class="ml-1 px-1.5 py-0.5 rounded border border-theme text-[10px]">[copy]</button></div>
-              <div>Phone: <a href="tel:${STATIC_DATA.phone}" style="color: var(--accent-cyan);" class="hover:underline">${STATIC_DATA.phone}</a></div>
-              <div>LinkedIn: <a href="${STATIC_DATA.linkedin}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);" class="hover:underline">linkedin.com/in/salehi186</a></div>
-              <div>GitHub: <a href="${STATIC_DATA.github}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);" class="hover:underline">github.com/salehi186</a></div>
-              <div>Dev.to: <a href="${STATIC_DATA.devto}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);" class="hover:underline">dev.to/salehi186</a></div>
-              <div class="text-theme-secondary">${t.citizenshipLine} · ${t.locationValue}</div>
-            </div>
-          `);
+          appendTerm(`<div class="pl-2.5 border-l-2 space-y-1 text-xs sm:text-[13px]" style="border-color: var(--accent-cyan);"><div>Email: <a href="mailto:${STATIC_DATA.email}" style="color: var(--accent-dev);" class="hover:underline">${STATIC_DATA.email}</a> <button type="button" onclick="window.__copyText('${STATIC_DATA.email}')" class="ml-1 px-1.5 py-0.5 rounded border border-theme text-[10px]">[copy]</button></div><div>Phone: ${STATIC_DATA.phone}</div><div>GitHub: <a href="${STATIC_DATA.github}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);" class="hover:underline">github.com/salehi186</a> · LinkedIn: <a href="${STATIC_DATA.linkedin}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);" class="hover:underline">in/salehi186</a> · CodePen: <a href="${STATIC_DATA.codepen}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);" class="hover:underline">codepen.io/salehi186</a></div><div class="text-theme-secondary">${t.citizenshipLine} · ${t.locationValue}</div></div>`);
           return;
         }
-
         if (cmd === 'planets') {
           const list = PLANET_DEFS.map(p => `<span class="inline-flex items-center gap-1 mr-3"><span class="w-2 h-2 rounded-full inline-block" style="background:${p.dot};"></span><span style="color: var(--accent-cyan);">${p.id}</span></span>`).join('');
-          appendTerm(`<div class="pl-2.5 border-l-2 text-xs sm:text-[13px]" style="border-color: var(--accent-solar);"><div>${list}</div><div class="text-theme-muted mt-1">Run <span style="color: var(--accent-cyan);">open &lt;planet&gt;</span> (e.g. <span style="color: var(--accent-cyan);">open contact</span>) to inspect.</div></div>`);
+          appendTerm(`<div class="pl-2.5 border-l-2 text-xs sm:text-[13px]" style="border-color: var(--accent-solar);"><div>${list}</div><div class="text-theme-muted mt-1">Run <span style="color: var(--accent-cyan);">open &lt;section&gt;</span> to inspect.</div></div>`);
           return;
         }
-
         if (cmd.startsWith('open ')) {
           const target = cmd.slice(5).trim();
           const idx = PLANET_DEFS.findIndex(p => p.id === target);
-          if (idx !== -1) {
-            appendTerm(`<div style="color: var(--accent-dev);">Opening modal for planet: <strong>${target}</strong>...</div>`);
-            openPlanetModal(idx);
-          } else {
-            appendTerm(`<div class="text-rose-400">Unknown planet "${target}". Try: ${PLANET_DEFS.map(p => p.id).join(', ')}</div>`);
-          }
+          if (idx !== -1) { appendTerm(`<div style="color: var(--accent-dev);">Opening <strong>${target}</strong>...</div>`); openPlanetModal(idx); }
+          else appendTerm(`<div class="text-rose-400">Unknown section "${target}". Try: ${PLANET_DEFS.map(p => p.id).join(', ')}</div>`);
           return;
         }
-
-        if (cmd === 'solar') {
-          appendTerm(`<div style="color: var(--accent-solar);">Engaging orbital view... Switching to Solar System &#9737;</div>`);
-          setTimeout(() => switchView('solar'), 350);
+        if (cmd.startsWith('view ') || cmd === 'solar' || cmd === 'arch' || cmd === 'bento') {
+          const v = cmd.startsWith('view ') ? cmd.slice(5).trim() : cmd;
+          if (['solar', 'arch', 'bento'].includes(v)) {
+            appendTerm(`<div style="color: var(--accent-solar);">Switching to <strong>${v}</strong> view...</div>`);
+            setTimeout(() => switchView(v), 280);
+          } else appendTerm(`<div class="text-rose-400">Usage: view solar | arch | bento</div>`);
           return;
         }
-
         if (cmd.startsWith('theme ')) {
           const th = cmd.slice(6).trim();
-          if (['dark', 'light', 'solar'].includes(th)) {
-            applyTheme(th);
-            appendTerm(`<div style="color: var(--accent-dev);">Theme switched to <strong>${th}</strong>.</div>`);
-          } else {
-            appendTerm(`<div class="text-rose-400">Usage: theme dark | light | solar</div>`);
-          }
+          if (['dark', 'light', 'solar'].includes(th)) { applyTheme(th); appendTerm(`<div style="color: var(--accent-dev);">Theme set to <strong>${th}</strong>.</div>`); }
+          else appendTerm(`<div class="text-rose-400">Usage: theme dark | light | solar</div>`);
           return;
         }
-
         if (cmd.startsWith('lang ')) {
           const lg = cmd.slice(5).trim();
-          if (['en', 'de'].includes(lg)) {
-            applyLang(lg);
-            appendTerm(`<div style="color: var(--accent-dev);">Language switched to <strong>${lg.toUpperCase()}</strong> (CLI commands remain English).</div>`);
-          } else {
-            appendTerm(`<div class="text-rose-400">Usage: lang en | de</div>`);
-          }
+          if (['en', 'de'].includes(lg)) { applyLang(lg); appendTerm(`<div style="color: var(--accent-dev);">Language set to <strong>${lg.toUpperCase()}</strong>.</div>`); }
+          else appendTerm(`<div class="text-rose-400">Usage: lang en | de</div>`);
           return;
         }
-
-        // Easter Eggs
         if (cmd === 'sudo hire' || cmd === 'sudo hire aliakbar') {
           appendTerm(`<div style="color: var(--accent-dev);" class="font-semibold">[ACCESS GRANTED] Executive handshake initiated!</div><div class="text-theme-secondary text-xs">Reach out at <a href="mailto:${STATIC_DATA.email}" style="color: var(--accent-cyan);" class="underline">${STATIC_DATA.email}</a> — Berlin specialty coffee is on me.</div>`);
           return;
         }
-        if (cmd === 'coffee') {
-          appendTerm(`<div style="color: var(--accent-solar);">HTTP 418: Brewing Berlin espresso &#9749; — powering OKRs and clean TypeScript since 2008.</div>`);
-          return;
-        }
-        if (cmd === 'vim' || cmd === 'vi') {
-          appendTerm(`<div class="text-rose-400">You entered Vim. Type <span style="color: var(--accent-cyan);">:q!</span> to escape safely!</div>`);
-          return;
-        }
-        if (cmd === ':q!' || cmd === ':wq') {
-          appendTerm(`<div style="color: var(--accent-dev);">Escaped Vim cleanly. Welcome back!</div>`);
-          return;
-        }
+        if (cmd === 'coffee') { appendTerm(`<div style="color: var(--accent-solar);">HTTP 418: Brewing Berlin espresso &#9749; — powering OKRs and clean TypeScript since 2008.</div>`); return; }
+        if (cmd === 'vim' || cmd === 'vi') { appendTerm(`<div class="text-rose-400">You entered Vim. Type <span style="color: var(--accent-cyan);">:q!</span> to escape!</div>`); return; }
+        if (cmd === ':q!' || cmd === ':wq') { appendTerm(`<div style="color: var(--accent-dev);">Escaped Vim cleanly. Welcome back!</div>`); return; }
 
         appendTerm(`<div class="text-rose-400">zsh: command not found: ${safe}. Type <span style="color: var(--accent-cyan);">help</span>.</div>`);
       }
 
-      terminalForm.addEventListener('submit', (e) => {
+      document.getElementById('terminal-form').addEventListener('submit', (e) => {
         e.preventDefault();
         executeCommand(terminalInput.value);
         terminalInput.value = '';
       });
-
       terminalInput.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          if (historyIdx > 0) {
-            historyIdx--;
-            terminalInput.value = cmdHistory[historyIdx];
-          }
-        } else if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          if (historyIdx < cmdHistory.length - 1) {
-            historyIdx++;
-            terminalInput.value = cmdHistory[historyIdx];
-          } else {
-            historyIdx = cmdHistory.length;
-            terminalInput.value = '';
-          }
-        } else if (e.key === 'Tab') {
-          e.preventDefault();
-          const val = terminalInput.value.trim().toLowerCase();
-          if (!val) return;
-          const match = ALL_COMMANDS.find(c => c.startsWith(val));
-          if (match) terminalInput.value = match;
-        }
+        if (e.key === 'ArrowUp') { e.preventDefault(); if (historyIdx > 0) { historyIdx--; terminalInput.value = cmdHistory[historyIdx]; } }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); if (historyIdx < cmdHistory.length - 1) { historyIdx++; terminalInput.value = cmdHistory[historyIdx]; } else { historyIdx = cmdHistory.length; terminalInput.value = ''; } }
+        else if (e.key === 'Tab') { e.preventDefault(); const val = terminalInput.value.trim().toLowerCase(); if (!val) return; const match = ALL_COMMANDS.find(c => c.startsWith(val)); if (match) terminalInput.value = match; }
       });
 
       /* -------------------------------------------------------------------
-       * 11. SOLAR SYSTEM MODE: STARFIELD, SHOOTING STARS & ORBITS
+       * 10. SOLAR SYSTEM MODE
        * ------------------------------------------------------------------- */
       const starsCanvas = document.getElementById('stars-canvas');
       const starsCtx = starsCanvas.getContext('2d');
       let stars = [];
-      let shootingStar = null;
 
       function resizeStarsCanvas() {
         starsCanvas.width = window.innerWidth;
         starsCanvas.height = Math.max(1, window.innerHeight - 56);
-        const count = Math.min(130, Math.floor((starsCanvas.width * starsCanvas.height) / 10500));
+        const count = Math.min(125, Math.floor((starsCanvas.width * starsCanvas.height) / 11000));
         stars = Array.from({ length: count }, () => ({
           x: Math.random() * starsCanvas.width,
           y: Math.random() * starsCanvas.height,
@@ -1790,7 +1893,6 @@
         if (currentView === 'solar') {
           starsCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
           const starRGB = currentTheme === 'light' ? '30, 41, 59' : (currentTheme === 'solar' ? '254, 243, 199' : '226, 232, 240');
-
           for (let i = 0; i < stars.length; i++) {
             const s = stars[i];
             s.phase += s.speed;
@@ -1800,36 +1902,13 @@
             starsCtx.fillStyle = `rgba(${starRGB}, ${alpha})`;
             starsCtx.fill();
           }
-
-          // Subtle occasional shooting star
-          if (!shootingStar && Math.random() < 0.006) {
-            shootingStar = {
-              x: Math.random() * starsCanvas.width * 0.7,
-              y: Math.random() * starsCanvas.height * 0.4,
-              vx: 7 + Math.random() * 4,
-              vy: 3 + Math.random() * 2,
-              life: 1
-            };
-          }
-          if (shootingStar) {
-            starsCtx.beginPath();
-            starsCtx.moveTo(shootingStar.x, shootingStar.y);
-            starsCtx.lineTo(shootingStar.x - shootingStar.vx * 5, shootingStar.y - shootingStar.vy * 5);
-            starsCtx.strokeStyle = `rgba(${starRGB}, ${shootingStar.life * 0.65})`;
-            starsCtx.lineWidth = 1.4;
-            starsCtx.stroke();
-            shootingStar.x += shootingStar.vx;
-            shootingStar.y += shootingStar.vy;
-            shootingStar.life -= 0.03;
-            if (shootingStar.life <= 0) shootingStar = null;
-          }
         }
         requestAnimationFrame(animateStars);
       }
 
       const orbitSvg = document.getElementById('orbit-tracks-svg');
       function renderOrbitTracks() {
-        const stroke = getComputedStyle(document.documentElement).getPropertyValue('--orbit-stroke').trim() || 'rgba(148,163,184,0.18)';
+        const stroke = getComputedStyle(document.documentElement).getPropertyValue('--orbit-stroke').trim() || 'rgba(148,163,184,0.20)';
         orbitSvg.innerHTML = PLANET_DEFS.map(p =>
           `<circle cx="500" cy="500" r="${p.radiusPct * 10}" fill="none" stroke="${stroke}" stroke-width="1.3" stroke-dasharray="4 6" />`
         ).join('');
@@ -1837,20 +1916,12 @@
 
       const planetsLayer = document.getElementById('planets-layer');
       const solarDock = document.getElementById('solar-dock');
-      const planetState = PLANET_DEFS.map((p, idx) => ({
-        ...p,
-        index: idx,
-        paused: false,
-        el: null,
-        labelEl: null,
-        dockLabelEl: null
-      }));
+      const planetState = PLANET_DEFS.map((p, idx) => ({ ...p, index: idx, paused: false, el: null, labelEl: null, dockLabelEl: null }));
 
       planetState.forEach(p => {
         const node = document.createElement('button');
         node.type = 'button';
         node.className = 'planet-node pointer-events-auto absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group focus:outline-none z-30';
-
         const ringMarkup = p.saturn ? '<span class="saturn-ring"></span>' : '';
         node.innerHTML = `
           <div class="relative flex items-center justify-center">
@@ -1861,25 +1932,17 @@
         node.addEventListener('mouseenter', () => { p.paused = true; });
         node.addEventListener('mouseleave', () => { p.paused = false; });
         node.addEventListener('click', () => openPlanetModal(p.index));
-
         planetsLayer.appendChild(node);
         p.el = node;
         p.labelEl = node.querySelector('.planet-lbl');
 
-        // Bottom Dock Pill
         const dockBtn = document.createElement('button');
         dockBtn.type = 'button';
         dockBtn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-theme text-[11px] sm:text-xs font-medium text-theme-primary hover:opacity-90 transition-all';
         dockBtn.style.background = 'var(--bg-chip)';
         dockBtn.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0" style="background:${p.dot}; box-shadow: 0 0 6px ${p.dot};"></span><span class="dock-lbl"></span>`;
-        dockBtn.addEventListener('mouseenter', () => {
-          p.paused = true;
-          p.el.classList.add('is-highlighted');
-        });
-        dockBtn.addEventListener('mouseleave', () => {
-          p.paused = false;
-          p.el.classList.remove('is-highlighted');
-        });
+        dockBtn.addEventListener('mouseenter', () => { p.paused = true; p.el.classList.add('is-highlighted'); });
+        dockBtn.addEventListener('mouseleave', () => { p.paused = false; p.el.classList.remove('is-highlighted'); });
         dockBtn.addEventListener('click', () => openPlanetModal(p.index));
         solarDock.appendChild(dockBtn);
         p.dockLabelEl = dockBtn.querySelector('.dock-lbl');
@@ -1896,30 +1959,19 @@
       }
 
       function updateOrbitToggleLabel() {
-        const btn = document.getElementById('btn-orbit-toggle');
-        btn.textContent = orbitsRunning ? I18N[currentLang].orbitRun : I18N[currentLang].orbitPause;
+        document.getElementById('btn-orbit-toggle').textContent = orbitsRunning ? I18N[currentLang].orbitRun : I18N[currentLang].orbitPause;
       }
-
-      document.getElementById('btn-orbit-toggle').addEventListener('click', () => {
-        orbitsRunning = !orbitsRunning;
-        updateOrbitToggleLabel();
-      });
-
+      document.getElementById('btn-orbit-toggle').addEventListener('click', () => { orbitsRunning = !orbitsRunning; updateOrbitToggleLabel(); });
       document.getElementById('sun-center-btn').addEventListener('click', () => openPlanetModal(0));
 
       function animateOrbits() {
         if (currentView === 'solar') {
           const stage = document.getElementById('solar-stage');
           const rect = stage.getBoundingClientRect();
-          const cx = rect.width / 2;
-          const cy = rect.height / 2;
-          const minDim = Math.min(rect.width, rect.height);
-
+          const cx = rect.width / 2, cy = rect.height / 2, minDim = Math.min(rect.width, rect.height);
           for (let i = 0; i < planetState.length; i++) {
             const p = planetState[i];
-            if (orbitsRunning && !p.paused && !isModalOpen) {
-              p.angle += p.speed;
-            }
+            if (orbitsRunning && !p.paused && !isModalOpen) p.angle += p.speed;
             const r = (p.radiusPct / 100) * minDim;
             p.el.style.left = `${cx + Math.cos(p.angle) * r}px`;
             p.el.style.top = `${cy + Math.sin(p.angle) * r}px`;
@@ -1929,7 +1981,170 @@
       }
 
       /* -------------------------------------------------------------------
-       * 12. MODAL CONTENT BUILDER & CONTROLLER
+       * 11. SYSTEM ARCHITECTURE BLUEPRINT VIEW
+       * ------------------------------------------------------------------- */
+      function getConnectedIds(nodeId) {
+        const set = new Set([nodeId]);
+        ARCH_EDGES.forEach(([a, b]) => {
+          if (a === nodeId) set.add(b);
+          if (b === nodeId) set.add(a);
+        });
+        return set;
+      }
+
+      function renderArchGraph(hoverId = null) {
+        const focusId = hoverId || selectedArchNodeId;
+        const connected = getConnectedIds(focusId);
+        const svg = document.getElementById('arch-edges-svg');
+        const layer = document.getElementById('arch-nodes-layer');
+
+        const accentArch = getComputedStyle(document.documentElement).getPropertyValue('--accent-arch').trim() || '#38bdf8';
+        const subtleBorder = getComputedStyle(document.documentElement).getPropertyValue('--border-strong').trim() || 'rgba(148,163,184,0.3)';
+
+        // Render SVG edges
+        svg.innerHTML = ARCH_EDGES.map(([aId, bId]) => {
+          const a = ARCH_NODES.find(n => n.id === aId);
+          const b = ARCH_NODES.find(n => n.id === bId);
+          const isFocusEdge = (aId === focusId || bId === focusId);
+          const filterMatch = activeArchFilter === 'all' || a.layer === activeArchFilter || b.layer === activeArchFilter;
+          const opacity = !filterMatch ? 0.08 : (isFocusEdge ? 0.95 : 0.25);
+          return `<line x1="${a.x * 10}" y1="${a.y * 6}" x2="${b.x * 10}" y2="${b.y * 6}" stroke="${isFocusEdge ? accentArch : subtleBorder}" stroke-width="${isFocusEdge ? 2.4 : 1.3}" opacity="${opacity}" class="arch-edge ${isFocusEdge ? 'arch-edge-active' : ''}" />`;
+        }).join('');
+
+        // Render HTML Nodes
+        layer.innerHTML = '';
+        ARCH_NODES.forEach(n => {
+          const isSelected = n.id === selectedArchNodeId;
+          const isConnected = connected.has(n.id);
+          const filterMatch = activeArchFilter === 'all' || n.layer === activeArchFilter;
+          const dimmed = !filterMatch || (!isConnected && focusId);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.style.left = `${n.x}%`;
+          btn.style.top = `${n.y}%`;
+          btn.style.background = 'var(--bg-elevated)';
+          btn.className = `arch-node absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-theme text-left shadow-lg backdrop-blur-md max-w-[130px] sm:max-w-[185px] focus:outline-none ${isSelected ? 'is-selected' : ''} ${dimmed ? 'is-dimmed' : ''}`;
+          btn.innerHTML = `
+            <div class="font-mono text-[8px] sm:text-[9px] uppercase tracking-wider truncate" style="color: var(--accent-arch);">${n.badge}</div>
+            <div class="text-[11px] sm:text-xs font-bold text-theme-primary truncate">${n.title[currentLang]}</div>
+            <div class="text-[9px] sm:text-[10px] text-theme-muted truncate hidden sm:block">${n.sub}</div>
+          `;
+          btn.addEventListener('mouseenter', () => { renderArchGraph(n.id); renderArchInspector(n.id); });
+          btn.addEventListener('mouseleave', () => { renderArchGraph(null); renderArchInspector(selectedArchNodeId); });
+          btn.addEventListener('click', () => { selectedArchNodeId = n.id; renderArchGraph(null); renderArchInspector(n.id); });
+          layer.appendChild(btn);
+        });
+
+        // Update filter buttons
+        document.querySelectorAll('.arch-filter-btn').forEach(b => {
+          const active = b.getAttribute('data-arch-filter') === activeArchFilter;
+          b.style.background = active ? 'var(--accent-arch)' : 'var(--bg-chip)';
+          b.style.color = active ? '#0f172a' : 'var(--text-secondary)';
+        });
+      }
+
+      function renderArchInspector(nodeId) {
+        const n = ARCH_NODES.find(x => x.id === nodeId) || ARCH_NODES[0];
+        const connected = Array.from(getConnectedIds(n.id)).filter(id => id !== n.id).map(id => ARCH_NODES.find(x => x.id === id));
+        document.getElementById('arch-inspector-layer').textContent = n.badge;
+        document.getElementById('arch-inspector-body').innerHTML = `
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-theme-primary">${n.title[currentLang]}</h3>
+            <div class="font-mono text-xs text-theme-muted mt-0.5">${n.sub}</div>
+          </div>
+          <p class="text-theme-secondary leading-relaxed">${n.desc[currentLang]}</p>
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-theme-muted mb-1.5">Stack &amp; Focus</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${n.tags.map(tg => `<span class="px-2.5 py-1 rounded-lg border border-theme text-xs font-medium text-theme-primary" style="background: var(--bg-chip);">${tg}</span>`).join('')}
+            </div>
+          </div>
+          <div class="pt-2 border-t border-theme">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-theme-muted mb-2">Connected Nodes (${connected.length})</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${connected.map(c => `<button type="button" data-jump-node="${c.id}" class="px-2.5 py-1 rounded-lg border border-theme text-xs font-semibold hover:opacity-85 transition-opacity" style="background: var(--accent-arch-soft); border-color: var(--accent-arch); color: var(--accent-arch);">${c.title[currentLang]}</button>`).join('')}
+            </div>
+          </div>
+        `;
+        document.querySelectorAll('[data-jump-node]').forEach(b => {
+          b.addEventListener('click', () => {
+            selectedArchNodeId = b.getAttribute('data-jump-node');
+            renderArchGraph(null);
+            renderArchInspector(selectedArchNodeId);
+          });
+        });
+      }
+
+      document.querySelectorAll('.arch-filter-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          activeArchFilter = b.getAttribute('data-arch-filter');
+          renderArchGraph(null);
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 12. EXECUTIVE BENTO DASHBOARD RENDERER
+       * ------------------------------------------------------------------- */
+      function renderBentoDashboard() {
+        const t = I18N[currentLang];
+        document.getElementById('bento-role').textContent = `Engineering Manager · ${t.locationValue}`;
+        document.getElementById('bento-citizenship').textContent = t.citizenshipLine;
+        document.getElementById('bento-summary').textContent = t.aboutSummary;
+        document.getElementById('bento-metrics-title').textContent = t.bento.metricsTitle;
+        document.getElementById('bento-m1').textContent = t.bento.m1;
+        document.getElementById('bento-m2').textContent = t.bento.m2;
+        document.getElementById('bento-m3').textContent = t.bento.m3;
+        document.getElementById('bento-m4').textContent = t.bento.m4;
+        document.getElementById('bento-pillars-title').textContent = t.bento.pillarsTitle;
+        document.getElementById('bento-timeline-title').textContent = t.bento.timelineTitle;
+        document.getElementById('bento-stack-title').textContent = t.bento.stackTitle;
+        document.getElementById('bento-contact-title').textContent = t.bento.contactTitle;
+        document.getElementById('bento-copy-email').textContent = t.copyEmailBtn;
+
+        document.getElementById('bento-pillars-list').innerHTML = t.leadershipPillars.map(p => `
+          <div class="p-2.5 rounded-xl border border-theme" style="background: var(--bg-chip);">
+            <div class="text-xs font-bold text-theme-primary">${p.title}</div>
+            <div class="text-[11px] text-theme-secondary line-clamp-2 mt-0.5">${p.text}</div>
+          </div>
+        `).join('');
+
+        document.getElementById('bento-timeline-list').innerHTML = t.experience.map((job, idx) => `
+          <button type="button" data-bento-exp="${idx}" class="w-full text-left px-3 py-2 rounded-xl border border-theme hover:border-sky-400/60 transition-colors flex items-center justify-between gap-2" style="background: var(--bg-chip);">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-theme-primary truncate">${job.role} <span style="color: var(--accent-arch);">@ ${job.company}</span></div>
+              <div class="text-[10px] text-theme-muted truncate">${job.highlights[0]}</div>
+            </div>
+            <span class="font-mono text-[10px] text-theme-secondary shrink-0">${job.period}</span>
+          </button>
+        `).join('');
+
+        document.querySelectorAll('[data-bento-exp]').forEach(btn => {
+          btn.addEventListener('click', () => openPlanetModal(1));
+        });
+
+        document.getElementById('bento-stack-body').innerHTML = Object.entries(STATIC_DATA.skills).map(([cat, list]) => `
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-theme-muted mb-1">${cat}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${list.map(s => `<span class="px-2 py-0.5 rounded-lg border border-theme text-[11px] font-medium text-theme-primary" style="background: var(--bg-chip);">${s}</span>`).join('')}
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('bento-langs').innerHTML = t.languages.map(l => `
+          <span class="px-2 py-1 rounded-lg border border-theme text-[11px] font-semibold text-theme-primary" style="background: var(--bg-chip);">${l.name} · <span class="text-theme-secondary font-normal">${l.level.split(' ')[0]}</span></span>
+        `).join('');
+      }
+
+      document.getElementById('bento-open-about').addEventListener('click', () => openPlanetModal(0));
+      document.getElementById('bento-open-lead').addEventListener('click', () => openPlanetModal(2));
+      document.getElementById('bento-open-skills').addEventListener('click', () => openPlanetModal(3));
+      document.getElementById('bento-open-contact').addEventListener('click', () => openPlanetModal(5));
+      document.getElementById('bento-copy-email').addEventListener('click', () => window.__copyText(STATIC_DATA.email));
+
+      /* -------------------------------------------------------------------
+       * 13. SHARED DETAIL MODAL
        * ------------------------------------------------------------------- */
       function buildPlanetModalHTML(id) {
         const t = I18N[currentLang];
@@ -1943,7 +2158,7 @@
               <div class="flex flex-wrap gap-2">
                 <span class="px-3 py-1 rounded-full text-xs font-semibold border border-theme text-theme-primary" style="background: var(--bg-chip);">${t.locationValue}</span>
                 <span class="px-3 py-1 rounded-full text-xs font-semibold border" style="background: var(--accent-dev-soft); border-color: var(--accent-dev); color: var(--accent-dev);">${t.citizenshipLine}</span>
-                <span class="px-3 py-1 rounded-full text-xs font-semibold border border-theme text-theme-primary" style="background: var(--bg-chip);">17+ Years</span>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold border border-theme text-theme-primary" style="background: var(--bg-chip);">18+ Years</span>
               </div>
               <div class="p-4 rounded-2xl border border-theme" style="background: var(--bg-chip);">
                 <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--accent-solar);">${t.educationTitle}</div>
@@ -1956,12 +2171,7 @@
               <div>
                 <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--accent-solar);">${t.languagesTitle}</div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  ${t.languages.map(l => `
-                    <div class="p-3 rounded-xl border border-theme" style="background: var(--bg-chip);">
-                      <div class="font-bold text-theme-primary text-xs sm:text-sm">${l.name}</div>
-                      <div class="text-xs text-theme-secondary">${l.level}</div>
-                    </div>
-                  `).join('')}
+                  ${t.languages.map(l => `<div class="p-3 rounded-xl border border-theme" style="background: var(--bg-chip);"><div class="font-bold text-theme-primary text-xs sm:text-sm">${l.name}</div><div class="text-xs text-theme-secondary">${l.level}</div></div>`).join('')}
                 </div>
               </div>
             </div>
@@ -1988,6 +2198,19 @@
           `;
         }
 
+        if (id === 'leadership') {
+          return `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${t.leadershipPillars.map(p => `
+                <div class="p-4 rounded-2xl border border-theme" style="background: var(--bg-chip);">
+                  <h4 class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--accent-solar);">${p.title}</h4>
+                  <p class="text-xs sm:text-sm text-theme-secondary">${p.text}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
         if (id === 'skills') {
           return `
             <div class="space-y-4">
@@ -2003,47 +2226,26 @@
           `;
         }
 
-        if (id === 'leadership') {
+        if (id === 'articles') {
           return `
             <div class="space-y-5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${t.leadershipPillars.map(p => `
-                  <div class="p-3.5 rounded-2xl border border-theme" style="background: var(--bg-chip);">
-                    <h4 class="text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--accent-solar);">${p.title}</h4>
-                    <p class="text-xs sm:text-sm text-theme-secondary">${p.text}</p>
-                  </div>
+                ${STATIC_DATA.articles.map(a => `
+                  <a href="${a.url}" target="_blank" rel="noopener noreferrer" class="group p-3.5 rounded-2xl border border-theme hover:border-rose-400/60 transition-all flex flex-col justify-between gap-2" style="background: var(--bg-chip);">
+                    <div>
+                      <span class="inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded border border-theme text-theme-secondary mb-1.5">${a.tag}</span>
+                      <div class="text-xs sm:text-sm font-bold text-theme-primary group-hover:underline">${a.title}</div>
+                    </div>
+                    <div class="text-xs flex items-center justify-between" style="color: var(--accent-cyan);"><span>${t.readMore}</span><span>&nearr;</span></div>
+                  </a>
                 `).join('')}
               </div>
               <div>
                 <h4 class="text-xs font-bold uppercase tracking-wider mb-2.5" style="color: var(--accent-cyan);">${t.certsTitle}</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  ${STATIC_DATA.certs.map(c => `
-                    <div class="flex items-start gap-2 p-2.5 rounded-xl border border-theme text-xs text-theme-primary" style="background: var(--bg-chip);">
-                      <span style="color: var(--accent-dev);">&#10003;</span>
-                      <span>${c}</span>
-                    </div>
-                  `).join('')}
+                  ${STATIC_DATA.certs.map(c => `<div class="flex items-start gap-2 p-2.5 rounded-xl border border-theme text-xs text-theme-primary" style="background: var(--bg-chip);"><span style="color: var(--accent-dev);">&#10003;</span><span>${c}</span></div>`).join('')}
                 </div>
               </div>
-            </div>
-          `;
-        }
-
-        if (id === 'articles') {
-          return `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${STATIC_DATA.articles.map(a => `
-                <a href="${a.url}" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-2xl border border-theme hover:border-rose-400/60 transition-all flex flex-col justify-between gap-2.5" style="background: var(--bg-chip);">
-                  <div>
-                    <span class="inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded border border-theme text-theme-secondary mb-2">${a.tag}</span>
-                    <div class="text-sm font-bold text-theme-primary group-hover:underline">${a.title}</div>
-                  </div>
-                  <div class="text-xs flex items-center justify-between" style="color: var(--accent-cyan);">
-                    <span>${t.readMore}</span>
-                    <span>&nearr;</span>
-                  </div>
-                </a>
-              `).join('')}
             </div>
           `;
         }
@@ -2060,45 +2262,28 @@
                 </div>
                 <button type="button" onclick="window.__copyText('${STATIC_DATA.email}')" class="px-2.5 py-1 rounded-lg border border-theme text-xs font-semibold text-theme-primary shrink-0">${t.copyBtn}</button>
               </div>
-
               <div class="p-3.5 rounded-2xl border border-theme flex items-center justify-between gap-2" style="background: var(--bg-chip);">
                 <div class="min-w-0">
                   <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-cyan);">Phone</div>
-                  <a href="tel:${STATIC_DATA.phone}" class="text-sm font-bold text-theme-primary hover:underline block">${STATIC_DATA.phone}</a>
+                  <a href="tel:${STATIC_DATA.phone.replace(/\s+/g, '')}" class="text-sm font-bold text-theme-primary hover:underline block">${STATIC_DATA.phone}</a>
                 </div>
                 <button type="button" onclick="window.__copyText('${STATIC_DATA.phone}')" class="px-2.5 py-1 rounded-lg border border-theme text-xs font-semibold text-theme-primary shrink-0">${t.copyBtn}</button>
               </div>
-
               <a href="${STATIC_DATA.linkedin}" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl border border-theme hover:opacity-90 flex items-center justify-between" style="background: var(--bg-chip);">
-                <div>
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">LinkedIn</div>
-                  <div class="text-sm font-bold text-theme-primary">linkedin.com/in/salehi186</div>
-                </div>
+                <div><div class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">LinkedIn</div><div class="text-sm font-bold text-theme-primary">linkedin.com/in/salehi186</div></div>
                 <span style="color: var(--accent-cyan);">&nearr;</span>
               </a>
-
               <a href="${STATIC_DATA.github}" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl border border-theme hover:opacity-90 flex items-center justify-between" style="background: var(--bg-chip);">
-                <div>
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">GitHub</div>
-                  <div class="text-sm font-bold text-theme-primary">github.com/salehi186</div>
-                </div>
+                <div><div class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">GitHub</div><div class="text-sm font-bold text-theme-primary">github.com/salehi186</div></div>
                 <span style="color: var(--accent-cyan);">&nearr;</span>
               </a>
-
+              <a href="${STATIC_DATA.codepen}" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl border border-theme hover:opacity-90 flex items-center justify-between" style="background: var(--bg-chip);">
+                <div><div class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">CodePen</div><div class="text-sm font-bold text-theme-primary">codepen.io/salehi186</div></div>
+                <span style="color: var(--accent-cyan);">&nearr;</span>
+              </a>
               <div class="p-3.5 rounded-2xl border border-theme flex items-center justify-between" style="background: var(--bg-chip);">
-                <div>
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">${t.citizenshipLabel}</div>
-                  <div class="text-sm font-bold text-theme-primary">${t.citizenshipValue}</div>
-                </div>
+                <div><div class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">${t.citizenshipLabel}</div><div class="text-sm font-bold text-theme-primary">${t.citizenshipValue}</div></div>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              </div>
-
-              <div class="p-3.5 rounded-2xl border border-theme flex items-center justify-between" style="background: var(--bg-chip);">
-                <div>
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">${t.locationLabel}</div>
-                  <div class="text-sm font-bold text-theme-primary">${t.locationValue}</div>
-                </div>
-                <span class="font-mono text-xs text-theme-muted">CET</span>
               </div>
             </div>
           </div>
@@ -2148,7 +2333,7 @@
       });
 
       /* -------------------------------------------------------------------
-       * 13. BOOTSTRAP & RESIZE
+       * 14. BOOTSTRAP & RESIZE
        * ------------------------------------------------------------------- */
       window.addEventListener('resize', () => {
         resizeEntryCanvas();
@@ -2173,5 +2358,4 @@
     })();
   </script>
 </body>
-
 </html>
